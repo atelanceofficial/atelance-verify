@@ -6,6 +6,10 @@ AI coding assistants can make changes faster than people can review them. Atelan
 
 **v0.2.0 · Early preview · Apache 2.0 · English / Türkçe**
 
+## Browser tool v1.0.0
+
+[Open Verify](https://verify.atelance.com/#review) in English, Turkish, German, French, Spanish, Simplified Chinese or Arabic. Compare two selected folders locally or review pasted Git porcelain v1 status (use `git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all`) or a Verify CLI JSON report. No account, API key, uploads or runtime network requests are needed for analysis. Folder comparison uses SHA-256 for equal-size files, excludes .git and node_modules, and does not compare empty directories, permissions or Git history. The browser must support folder selection and Web Crypto. Limits: 10,000 paths, 64 MiB per file, 512 MiB combined folder size and 8 MiB input status. A quoted path in textual Git output is rejected; use a UTF-8 NUL-separated status file or CLI JSON instead. Browser reports are advisory and do not run tests or inspect code semantics. Folder reports use a separate JSON schema. Git input is supplied by the user and not independently authenticated. The CLI remains v0.2.0 with English and Turkish reports.
+
 ## What it does
 
 - Highlights deleted or changed tests, source changes without detected test changes, dependency changes, sensitive-looking paths and Git conflicts.

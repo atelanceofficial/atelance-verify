@@ -1,6 +1,5 @@
 """Read Git status; do not run tests or infer test success. Use trusted repositories."""
 import argparse
-import html
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -8,6 +7,7 @@ import re
 import subprocess
 import sys
 from . import __version__
+from .presentation import render
 
 MESSAGES = {
     'en': {
@@ -111,9 +111,26 @@ def visible_path(s):
     import unicodedata
     return ''.join(c if unicodedata.category(c) not in {'Cc','Cf','Cs'} else ('\\u%04x'%ord(c)) for c in s)
 
-def report(changes, lang):
+def select_changes(changes, mode):
+    if mode == 'all':
+        return changes
+    selected = []
+    for c in changes:
+        status = c['status']
+        if status in CONFLICTS:
+            selected.append(c)
+        elif mode == 'staged' and status != '??' and status[0] != ' ':
+            selected.append(dict(c, status=status[0]+' '))
+        elif mode == 'working' and (status == '??' or status[1] != ' '):
+            selected.append(c if status == '??' else dict(c, status=' '+status[1]))
+    return selected
+
+
+def report(changes, lang, mode='all'):
     m=MESSAGES[lang]
-    return {'schema_version':1,'version':__version__,'language':lang,'scope':m['scope'],'test_status':'not_run','test_notice':m['tests'],'changes':changes,'findings':[dict(f,title=m[f['id']][0],next_step=m[f['id']][1]) for f in analyze(changes)]}
+    changes=select_changes(changes, mode)
+    suffix = {'en': {'all':' All changes.', 'staged':' Staged changes only; conflicts also included.', 'working':' Working-copy changes and untracked paths only; conflicts also included.'}, 'tr': {'all':' Tüm değişiklikler.', 'staged':' Yalnız hazırlanan değişiklikler; çakışmalar da dahil.', 'working':' Yalnız çalışma alanı ve yeni yollar; çakışmalar da dahil.'}}[lang][mode]
+    return {'schema_version':1,'version':__version__,'language':lang,'review_mode':mode,'scope':m['scope']+suffix,'test_status':'not_run','test_notice':m['tests'],'changes':changes,'findings':[dict(f,title=m[f['id']][0],next_step=m[f['id']][1]) for f in analyze(changes)]}
 
 def text_report(r):
     m=MESSAGES[r['language']]; lines=[m['title'],f"{m['count']}: {len(r['changes'])} | {m['findings']}: {len(r['findings'])}",r['test_notice'],r['scope'],'']
@@ -124,28 +141,30 @@ def text_report(r):
     return '\n'.join(lines)+'\n'
 
 def html_report(r):
-    m=MESSAGES[r['language']]; e=html.escape
-    cards=''.join('<section><h2>'+e(f['title'])+'</h2><ul>'+''.join('<li><code>'+e(visible_path(p))+'</code></li>' for p in f['paths'])+'</ul><p>'+e(f['next_step'])+'</p></section>' for f in r['findings']) or '<p>'+e(m['none'])+'</p>'
-    rows=''.join('<tr><td><code>'+e(c['status'])+'</code></td><td><code>'+e(visible_path(c['path']))+'</code></td></tr>' for c in r['changes'])
-    return f'''<!doctype html><html lang="{r['language']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>{e(m['title'])}</title><style>body{{font:16px/1.6 system-ui,sans-serif;color:#202124;background:#f6f5f2;margin:0}}main{{max-width:850px;margin:0 auto;padding:32px 20px}}header{{border-bottom:1px solid #bbb;margin-bottom:24px}}h1{{font-size:clamp(26px,5vw,42px);letter-spacing:-1px;line-height:1.1}}h2{{font-size:19px}}section{{background:white;border:1px solid #d5d3cd;border-radius:10px;padding:12px 20px;margin:12px 0}}code{{overflow-wrap:anywhere;white-space:pre-wrap}}table{{width:100%;border-collapse:collapse;background:white}}td,th{{padding:10px;text-align:left;border-bottom:1px solid #ddd}}small{{color:#444}}.notice{{border-left:4px solid #80631d;padding:10px 14px;background:#fff8e6}}.brand{{font-weight:700;letter-spacing:.14em;text-transform:uppercase}}</style></head><body><main><header><p class="brand">Atelance / Verify</p><h1>{e(m['title'])}</h1><p>{e(m['count'])}: <strong>{len(r['changes'])}</strong> · {e(m['findings'])}: <strong>{len(r['findings'])}</strong></p></header><p class="notice">{e(r['test_notice'])}</p><p><small>{e(r['scope'])}</small></p>{cards}<h2>{e(m['changes'])}</h2><p><small>{e(m['legend'])}</small></p><table><tbody>{rows}</tbody></table><p><small>Atelance Verify v{__version__} · Apache-2.0</small></p></main></body></html>\n'''
+    return render(r, MESSAGES[r['language']], visible_path, __version__)
 
 def main(argv=None):
     p=argparse.ArgumentParser(description='Inspect uncommitted Git paths and explain review priorities. Does not run tests.')
     p.add_argument('--repo',type=Path,default=Path.cwd(),help='Git working tree path')
+    p.add_argument('--scope',choices=['all','staged','working'],default='all',help='Choose which uncommitted changes to review')
+    p.add_argument('--output',type=Path,help='Save report to a new file (never overwrite)')
     p.add_argument('--lang',choices=MESSAGES,default='en')
     p.add_argument('--format',choices=['text','json','html'],default='text')
     p.add_argument('--fail-on-findings',action='store_true',help='Exit 1 if any review finding exists')
     p.add_argument('--version',action='version',version=__version__)
     args=p.parse_args(argv)
     try:
-        r=report(git_status(args.repo),args.lang)
+        r=report(git_status(args.repo),args.lang,args.scope)
     except ReviewError as exc:
         print(f'Atelance Verify: {exc}',file=sys.stderr);return 2
     out={'text':text_report,'json':lambda r:json.dumps(r,ensure_ascii=True,indent=2)+'\n','html':html_report}[args.format](r)
     try:
         # Explicit UTF-8 also works when stdout is redirected on Windows.
-        if hasattr(sys.stdout,'buffer'): sys.stdout.buffer.write(out.encode('utf-8'))
+        if args.output is not None:
+            with args.output.open('x',encoding='utf-8',newline='') as dest: dest.write(out)
+        elif hasattr(sys.stdout,'buffer'): sys.stdout.buffer.write(out.encode('utf-8'))
         else: sys.stdout.write(out)
-    except BrokenPipeError:
+    except OSError:
+        print('Atelance Verify: Could not write output (the file may already exist).',file=sys.stderr)
         return 2
     return int(args.fail_on_findings and bool(r['findings']))

@@ -4,7 +4,7 @@
 
 AI coding assistants can make changes faster than people can review them. Atelance Verify turns uncommitted Git changes into a plain-language review brief, with file paths and concrete next steps. It works with changes made by any coding tool or person. No API key, account, model, or runtime Python package is required.
 
-**Early preview · Apache 2.0 · English / Türkçe**
+**v0.2.0 · Early preview · Apache 2.0 · English / Türkçe**
 
 ## What it does
 
@@ -21,15 +21,25 @@ Install [Python 3.10+](https://www.python.org/downloads/) and [Git](https://git-
 python -m atelance_verify --repo "/path/to/project"
 ```
 
-If your computer uses `python3` or `py` instead of `python`, substitute that command. For a visual report in your browser:
+If your computer uses `python3` or `py` instead of `python`, substitute that command. For a visual report in your browser (saved as a new file; existing files are never overwritten):
 
 ```sh
-python -m atelance_verify --repo "/path/to/project" --format html > review.html
+python -m atelance_verify --repo "/path/to/project" --format html --output review.html
 ```
 
-Open `review.html`. For Turkish output, append `--lang tr`. Keep output files outside the project being reviewed so that reports do not become untracked changes themselves. In Windows PowerShell 5.1, use `cmd` for the redirection or a UTF-8-aware output command.
+Open `review.html`. For Turkish output, append `--lang tr`. Keep output files outside the project being reviewed so that reports do not become untracked changes themselves.
 
 For optional local installation, from this directory run `python -m pip install .` (may require internet access to fetch build tools). The command `atelance-verify` will then be available wherever your Python scripts are on PATH. This release is not published to PyPI.
+
+## Review your way
+
+- `--scope all` (default): all uncommitted changes.
+- `--scope staged`: only changes prepared for the next commit.
+- `--scope working`: only working-copy changes and new paths.
+
+Conflicts appear in every scope. The HTML report includes a prioritized review checklist, expandable evidence, automatic light/dark appearance and a print layout. Its checkboxes are temporary marks, not verification results. Counts for staged and working paths may overlap; unresolved conflicts are excluded from both counts. No scripts or external assets are required.
+
+[Preview the sample HTML report](examples/review-en.html) (fictional data; download the file and open it in your browser).
 
 ## Example
 
@@ -45,7 +55,7 @@ The paths are evidence from Git status, not AI-generated guesses.
 
 ## Automation
 
-Use `--format json` for integrations. Exit codes: `0` on a completed review; `1` when `--fail-on-findings` is enabled and at least one finding exists; `2` on an input or Git error. Findings are advisory, not proof of defects. No automatic blocking is enabled by default.
+Use `--format json` for integrations. Exit codes: `0` on a completed review; `1` when `--fail-on-findings` is enabled and at least one finding exists; `2` on an input, Git or output error. JSON adds a `review_mode` field; existing fields remain. Findings are advisory, not proof of defects. No automatic blocking is enabled by default.
 
 Run the included tests with `python -m unittest discover -s tests -v`.
 

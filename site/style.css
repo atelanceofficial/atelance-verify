@@ -86,34 +86,29 @@ html[lang="tr"] .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .review-pattern::after {
   content: "";
   position: absolute;
-  inset: -95% -13% -112% 38%;
-  transform-origin: 79% 52%;
 }
 
 .review-pattern::before {
-  background:
-    repeating-radial-gradient(ellipse 73% 31% at 76% 53%,
-      transparent 0 8px, #c7a366ac 9px, #efcd93be 9.7px, transparent 11px 14px);
-  transform: rotate(-26deg);
-  animation: review-pattern-engraving 22s ease-in-out infinite alternate;
+  inset: -39% -18% -43% 16%;
+  background: url("/verify-waves.png") center / 100% 100% no-repeat;
+  transform: rotate(-9deg);
+  animation: review-wave-drift 17s ease-in-out infinite alternate;
 }
 
 .review-pattern::after {
-  inset: -86% -21% -98% 44%;
-  background:
-    repeating-radial-gradient(ellipse 64% 34% at 68% 49%,
-      transparent 0 10px, #b1bd88b0 11px, transparent 12px 17px);
-  opacity: .42;
-  transform: rotate(24deg);
-  animation: review-pattern-weave 29s ease-in-out infinite alternate;
+  inset: -50% -11% -55% 26%;
+  background: radial-gradient(ellipse at 65% 56%, #e6c89538, transparent 58%);
+  mix-blend-mode: screen;
+  animation: review-wave-shimmer 21s ease-in-out infinite alternate;
 }
 
-@keyframes review-pattern-engraving {
-  to { transform: translate3d(-4%, 4%, 0) rotate(-14deg) scale(1.07); }
+@keyframes review-wave-drift {
+  to { transform: translate3d(-9%, 5%, 0) rotate(-4deg) scale(1.05); }
 }
 
-@keyframes review-pattern-weave {
-  to { transform: translate3d(6%, -6%, 0) rotate(10deg) scale(1.1); }
+@keyframes review-wave-shimmer {
+  from { transform: translate3d(-15%, 0, 0); opacity: .42; }
+  to { transform: translate3d(12%, -8%, 0); opacity: .9; }
 }
 
 .review-motion-control {
@@ -377,7 +372,8 @@ html[lang="tr"] .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     -webkit-mask-image: linear-gradient(98deg, transparent 24%, #0002 51%, #000b 100%);
     mask-image: linear-gradient(98deg, transparent 24%, #0002 51%, #000b 100%);
   }
-  .review-pattern::before, .review-pattern::after { inset-inline-start: 20%; }
+  .review-pattern::before { inset-inline: -18% -28%; }
+  .review-pattern::after { inset-inline-start: 12%; }
   .review-motion-control { inset-inline-end: 3px; inset-block-end: 5px; }
   .review-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 17px; }
   .review-modes .button { min-height: 44px; }

@@ -112,6 +112,35 @@ const formCopy = {
  let busy = false;
  let result = null;
 
+ const changeCopy=({"en":["AI change verification","Expected paths (optional; one per line, folders end with /)","Local pattern checks; no AI model or tests run. Hints are not proof of defects or intent.","Scanned","Skipped","No additional hints in scanned files","Possible credential or private key","Potentially unsafe HTML operation","Possible dynamic code execution","Possible unused variable","Function removed","Function added","Class removed","Class added","Export removed","Test declaration removed","Fewer assertion lines","Outside expected paths","Merge conflict marker","Results limited","Line"],"tr":["Yapay zekâ değişikliklerini doğrula","Beklenen dosya yolları (isteğe bağlı; her satıra bir yol, klasörler / ile biter)","Yerel kod kalıbı kontrolleri; yapay zekâ modeli veya test çalıştırılmaz. Bulgular kesin hata veya niyet kanıtı değildir.","İncelenen","Atlanan","İncelenen dosyalarda ek bulgu yok","Olası erişim anahtarı veya özel anahtar","Potansiyel güvensiz HTML işlemi","Olası dinamik kod çalıştırma","Olası kullanılmayan değişken","İşlev kaldırıldı","İşlev eklendi","Sınıf kaldırıldı","Sınıf eklendi","Dışa aktarma kaldırıldı","Test tanımı kaldırıldı","Doğrulama satırları azaldı","Beklenen yolların dışında","Birleştirme çakışması işareti","Sonuçlar sınırlandırıldı","Satır"],"de":["KI-Änderungen prüfen","Erwartete Pfade (optional; einer pro Zeile, Ordner enden mit /)","Lokale Musterprüfung; kein KI-Modell und keine Tests. Hinweise sind keine Beweise.","Geprüft","Übersprungen","Keine weiteren Hinweise","Möglicher Zugangsschlüssel","Potenziell unsichere HTML-Operation","Mögliche dynamische Codeausführung","Möglicherweise ungenutzte Variable","Funktion entfernt","Funktion hinzugefügt","Klasse entfernt","Klasse hinzugefügt","Export entfernt","Test entfernt","Weniger Assertions","Außerhalb erwarteter Pfade","Merge-Konfliktmarker","Ergebnisse begrenzt","Zeile"],"fr":["Vérifier les changements IA","Chemins attendus (facultatif ; un par ligne, dossiers terminés par /)","Analyse locale de motifs, sans modèle IA ni tests. Les indices ne sont pas des preuves.","Analysés","Ignorés","Aucun autre indice","Identifiant ou clé privée possible","Opération HTML potentiellement dangereuse","Exécution dynamique possible","Variable potentiellement inutilisée","Fonction supprimée","Fonction ajoutée","Classe supprimée","Classe ajoutée","Export supprimé","Test supprimé","Moins d’assertions","Hors des chemins attendus","Marqueur de conflit","Résultats limités","Ligne"],"es":["Verificar cambios de IA","Rutas esperadas (opcional; una por línea, carpetas terminadas en /)","Análisis local de patrones, sin modelo de IA ni pruebas. Los indicios no son pruebas de defectos.","Analizados","Omitidos","Sin indicios adicionales","Posible credencial o clave privada","Operación HTML potencialmente insegura","Posible ejecución dinámica","Posible variable sin uso","Función eliminada","Función añadida","Clase eliminada","Clase añadida","Exportación eliminada","Prueba eliminada","Menos aserciones","Fuera de las rutas esperadas","Marcador de conflicto","Resultados limitados","Línea"],"zh":["验证 AI 代码变更","预期路径（可选；每行一个，目录以 / 结尾）","仅在本地检查代码模式，不调用 AI 或运行测试。提示并非缺陷或意图的证明。","已扫描","已跳过","未发现其他提示","可能的凭据或私钥","可能不安全的 HTML 操作","可能动态执行代码","可能未使用的变量","函数已删除","函数已添加","类已删除","类已添加","导出已删除","测试声明已删除","断言行减少","超出预期路径","合并冲突标记","结果受限","行"],"ar":["التحقق من تغييرات الذكاء الاصطناعي","المسارات المتوقعة (اختياري؛ مسار لكل سطر، المجلدات تنتهي بـ /)","فحص أنماط محلي دون نموذج ذكاء اصطناعي أو اختبارات. النتائج مؤشرات وليست أدلة قاطعة.","تم الفحص","تم التخطي","لا مؤشرات إضافية","بيانات اعتماد أو مفتاح خاص محتمل","عملية HTML قد تكون غير آمنة","تنفيذ ديناميكي محتمل","متغير قد يكون غير مستخدم","حُذفت دالة","أضيفت دالة","حُذفت فئة","أضيفت فئة","حُذف تصدير","حُذف تعريف اختبار","انخفضت أسطر التأكيد","خارج المسارات المتوقعة","علامة تعارض دمج","النتائج محدودة","السطر"]})[lang]||(["AI change verification","Expected paths (optional; one per line, folders end with /)","Local pattern checks; no AI model or tests run. Hints are not proof of defects or intent.","Scanned","Skipped","No additional hints in scanned files","Possible credential or private key","Potentially unsafe HTML operation","Possible dynamic code execution","Possible unused variable","Function removed","Function added","Class removed","Class added","Export removed","Test declaration removed","Fewer assertion lines","Outside expected paths","Merge conflict marker","Results limited","Line"]);
+ const changeIds=["secret","unsafe_html","dynamic_execution","unused_variable","removed_function","added_function","removed_class","added_class","removed_export","removed_test","reduced_assertions","outside_scope","conflict"];
+ const scopeBox=elem("div",undefined,"review-panel");
+ const scopeLabel=elem("label",changeCopy[1]);scopeLabel.htmlFor="expected-paths";
+ const scopeInput=elem("textarea");scopeInput.id="expected-paths";scopeInput.rows=3;scopeInput.maxLength=8192;
+ scopeBox.append(scopeLabel,scopeInput,elem("p",changeCopy[2],"fine"));
+ run.parentElement.before(scopeBox);lockable.push(scopeInput);scopeInput.addEventListener("input",inputChanged);
+ function expectedScope(){return [...new Set(scopeInput.value.split(/\r\n|\n|\r/).map(x=>x.trim()).filter(Boolean))];}
+ function evidenceLabel(id){return changeCopy[6+changeIds.indexOf(id)]||id;}
+ function evidenceLines(review){
+  const lines=[changeCopy[0],changeCopy[2],changeCopy[3]+": "+review.scanned_files+" · "+changeCopy[4]+": "+review.skipped_paths.length];
+  if(review.truncated)lines.push(changeCopy[19]);
+  for(const f of review.findings){lines.push(evidenceLabel(f.id)+" — "+E.visible(f.path)+(f.line===null?"":" · "+changeCopy[20]+" "+f.line)+(f.subject?" · "+E.visible(f.subject):""));}
+  if(!review.findings.length&&review.scanned_files)lines.push(changeCopy[5]);
+  for(const path of review.skipped_paths)lines.push(changeCopy[4]+": "+E.visible(path));
+  return lines;
+ }
+ function renderEvidence(review,target){
+  result.code_review=review;
+  const section=elem("section",undefined,"review-finding");
+  section.append(elem("h4",changeCopy[0]),elem("p",changeCopy[2]),elem("p",changeCopy[3]+": "+review.scanned_files+" · "+changeCopy[4]+": "+review.skipped_paths.length));
+  if(review.truncated)section.append(elem("p",changeCopy[19]));
+  if(!review.findings.length&&review.scanned_files)section.append(elem("p",changeCopy[5]));
+  const ul=elem("ul");for(const f of review.findings){const li=elem("li"),code=elem("code",E.visible(f.path)+(f.line===null?"":" · "+changeCopy[20]+" "+f.line));code.dir="auto";li.append(elem("strong",evidenceLabel(f.id)), " — ",code);if(f.subject)li.append(" · ",elem("bdi",E.visible(f.subject)));ul.append(li);}if(review.findings.length)section.append(ul);
+  if(review.skipped_paths.length){const detail=elem("details"),list=elem("ul");for(const path of review.skipped_paths)list.append(elem("li",E.visible(path)));detail.append(elem("summary",changeCopy[4]+" ("+review.skipped_paths.length+")"),list);section.append(detail);}
+  target.append(section);
+ }
+
+
  function missingInput() {
   if (mode === "single") return singleFile.files.length ? "" : q[2];
   if (mode === "files") return $("files-old").files.length && $("files-new").files.length ? "" : copy.missingFiles;
@@ -153,6 +182,7 @@ const formCopy = {
  function setMode(value) {
   if (busy) return;
   mode = value;
+  scopeBox.hidden = mode !== "files" && mode !== "folder";
   for (const name of modeNames) {
    $(`mode-${name}`).setAttribute("aria-pressed", String(name === mode));
    $(`${name}-panel`).hidden = name !== mode;
@@ -231,7 +261,7 @@ const formCopy = {
 function renderSingle(r){
  const lookup={empty:17,signature:19,json:21,conflict:23,json_unchecked:25,sensitive:27};
  const findings=r.findings.map(id=>({id,title:q[lookup[id]],next_step:q[lookup[id]+1]}));
- result={schema_version:"verify-single-1",version:"1.1.0",language:lang,source:"single",test_status:"not_run",file:{...r,findings:undefined},findings};
+ result={schema_version:"verify-single-1",version:"1.1.0",language:lang,source:"single",test_status:"not_run",file:{...r,findings:undefined,code_review:undefined},findings};
  $("result-title").textContent=q[3];$("example-notice").hidden=true;$("comparison-details").hidden=true;$("single-details").hidden=false;
  const box=$("single-details");box.replaceChildren();
  const dl=elem("dl",undefined,"single-facts");
@@ -288,6 +318,7 @@ function renderSingle(r){
    lines.push("", finding.title, finding.next_step);
    for (const path of finding.paths || []) lines.push(`- ${E.visible(path)}`);
   }
+  if(result.code_review)lines.push("",...evidenceLines(result.code_review));
   lines.push("", a[16]);
   return lines.join("\r\n") + "\r\n";
  }
@@ -356,12 +387,16 @@ function renderSingle(r){
    if (mode === "single") {
     const data = await E.inspect(singleFile.files[0], hashBytes, bytes => new TextDecoder("utf-8", {fatal: true}).decode(bytes));
     renderSingle(data);
+    renderEvidence(data.code_review,$("single-details"));
    } else if (mode === "files" || mode === "folder") {
     const prefix = mode === "files" ? "files" : "folder";
     const before = Array.from($(`${prefix}-old`).files);
     const after = Array.from($(`${prefix}-new`).files);
     const data = await E.compare(before, after, digest, mode);
     render(data.changes, mode, false, data.excluded);
+     const review=await E.verifyChanges(before,after,data.changes,mode,expectedScope());
+     renderEvidence(review,$("finding-list"));
+     $("finding-count").textContent=String(result.findings.length+review.findings.length);
    } else {
     const file = hasGitSourceSwitch && gitSource === "text" ? null : gitFile.files[0];
     if (file && file.size > E.BYTES) throw Error("limit");
@@ -404,6 +439,7 @@ function renderSingle(r){
    pickerFeedback.get(input)();
   }
   gitText.value = "";
+  scopeInput.value = "";
   inputChanged();
  });
  $("save-report").addEventListener("click", () => {

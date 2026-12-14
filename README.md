@@ -76,3 +76,7 @@ The tool has no network calls or telemetry of its own and does not intentionally
 See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and reproducible examples are welcome. Please do not submit private code or credentials.
 
 Built by **Atelance**. Independent of SearchUnveil. Licensed under [Apache 2.0](LICENSE).
+
+## Local AI change verification (web)
+
+Compare earlier and newer files or folders to see possible removed/added named functions and classes, removed exports or tests, reduced assertion lines, new credential-like literals, unsafe HTML operations, dynamic execution, merge conflicts, and possible unused JavaScript variables. An optional expected-path list flags changes outside exact paths or folder prefixes (trailing `/`). Single-file analysis also checks supported text for risk patterns. The engine is heuristic, does not run code/tests or call AI, and does not establish behavioral correctness or prompt compliance. Reports omit matched secret values and record scanned/skipped files. Limits: 512 KiB per source file, 200 attempted changed files, 16 MiB text budget, 100 hints per file and 1,000 per review. Run `node --test tests/test_change_review.js` for regression checks.

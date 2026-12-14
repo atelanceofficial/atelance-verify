@@ -340,6 +340,17 @@ html[lang="tr"] .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .review-workspace #review-message:empty { display: none; }
 .review-workspace #review-result { border-color: var(--seam); background: var(--paper); }
+.review-workspace #review-message[data-error="true"] {
+  color: #f0ab9e;
+  border-inline-start: 2px solid currentColor;
+  padding: 9px 12px;
+}
+.review-result-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.review-result-downloads .button { min-height: 44px; padding: 9px 13px; }
 
 .review-workspace button:focus-visible,
 .review-workspace input:focus-visible,
@@ -360,6 +371,7 @@ html[lang="tr"] .trust { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   body { background: radial-gradient(ellipse 85% 32rem at 65% 0%, #fffdf8 0%, transparent 100%), var(--bg); }
+  .review-workspace #review-message[data-error="true"] { color: #972e22; }
 }
 
 @media (max-width: 640px) {

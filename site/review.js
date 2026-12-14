@@ -21,11 +21,15 @@ const formCopy = {
   reviewGit: "Git durumunu incele",
   missingFiles: "Eski ve yeni dosyaları seç.",
   missingFolders: "Eski ve yeni klasörleri seç.",
-  missingGit: "Git çıktısını veya Verify raporunu ekle.",
-  missingGitText: "Git çıktısını veya Verify raporunu yapıştır.",
-  missingGitFile: "Git çıktısını veya Verify raporunu dosyadan aç.",
+  missingGit: "Git çıktısını veya Verify Git raporunu ekle.",
+  missingGitText: "Git çıktısını veya Verify Git raporunu yapıştır.",
+  missingGitFile: "Git çıktısını veya Verify Git raporunu dosyadan aç.",
   folderError: "Klasörler karşılaştırılamadı. İki klasörde de .git ve node_modules dışında dosya olmalı.",
-  gitError: "Git çıktısı okunamadı. Yardım bölümündeki komutu kullan. Dosya yolları tırnak içindeyse Verify raporu veya NUL ayrımlı Git çıktısı kullan.",
+  gitError: "Git verisi tanınmadı. Git durum çıktısı veya Verify Git raporu (JSON) kullan.",
+  singleLimit: "Dosya 64 MiB sınırını aşıyor. Daha küçük bir dosya seç.",
+  gitLimit: "Git çıktısı çok büyük. En çok 8 MiB ve 10.000 dosya yolu kullan.",
+  unchangedFiles: "Karşılaştırılan dosyalarda fark yok.",
+  unchangedGit: "Bu Git çıktısında değişiklik yok.",
   fileCount: n => `${n} dosya`,
   commandCopied: "Komut kopyalandı.",
   copyFailed: "Komut kopyalanamadı. Metni seçip kopyala.",
@@ -90,22 +94,26 @@ const formCopy = {
  const actions = {single: copy.inspect, files: b[0], folder: a[1], git: copy.reviewGit};
  const pickerIds = ["single-file", "files-old", "files-new", "folder-old", "folder-new", "git-file"];
  const pickers = pickerIds.map($);
+ const singleFile = $("single-file");
  const run = $("run-review");
  const message = $("review-message");
+ const resultPanel = $("review-result");
+ const resultTitle = $("result-title");
+ const readableDownload = $("save-readable-report");
  const gitText = $("git-input");
  const gitFile = $("git-file");
  const gitSourceIds = ["git-source-text", "git-source-file", "git-text-panel", "git-file-panel"];
  const hasGitSourceSwitch = gitSourceIds.every(id => $(id));
  const number = new Intl.NumberFormat(formCopy[lang] ? lang : "en", {maximumFractionDigits: 1});
  const lockable = [...pickers, gitText, ...modeNames.map(value => $(`mode-${value}`)),
-  ...["try-example", "clear-review", "save-report", "git-source-text", "git-source-file", "copy-git-command"].map($).filter(Boolean)];
+  ...["try-example", "clear-review", "save-report", "save-readable-report", "git-source-text", "git-source-file", "copy-git-command"].map($).filter(Boolean)];
  let mode = "single";
  let gitSource = "text";
  let busy = false;
  let result = null;
 
  function missingInput() {
-  if (mode === "single") return $("single-file").files.length ? "" : q[2];
+  if (mode === "single") return singleFile.files.length ? "" : q[2];
   if (mode === "files") return $("files-old").files.length && $("files-new").files.length ? "" : copy.missingFiles;
   if (mode === "folder") return $("folder-old").files.length && $("folder-new").files.length ? "" : copy.missingFolders;
   if (hasGitSourceSwitch) {
@@ -127,7 +135,14 @@ const formCopy = {
   updateAction();
  }
 
- function clearResult(){result=null;$("review-result").hidden=true;$("review-message").textContent="";$("finding-list").replaceChildren();$("changed-list").replaceChildren();}
+ function clearResult() {
+  result = null;
+  resultPanel.hidden = true;
+  message.textContent = "";
+  message.removeAttribute("data-error");
+  $("finding-list").replaceChildren();
+  $("changed-list").replaceChildren();
+ }
  function inputChanged() {
   clearResult();
   const missing = missingInput();
@@ -187,12 +202,32 @@ const formCopy = {
   $("single-details").hidden=true;$("comparison-details").hidden=false;
   const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.1.0",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
   $("result-title").textContent=source==="files"?b[4]:source==="folder"?a[21]:a[22];$("example-notice").hidden=!example;$("changed-count").textContent=String(rows.length);$("finding-count").textContent=String(findings.length);$("excluded-count").textContent=source==="folder"?a[23]+": "+excluded:"";
-  const list=document.createDocumentFragment();if(!findings.length)list.append(elem("p",a[15],"fine"));
+  const list=document.createDocumentFragment();
+  const emptyMessage = source === "git" ? copy.unchangedGit : copy.unchangedFiles;
+  if (!findings.length) list.append(elem("p", !rows.length && emptyMessage ? emptyMessage : a[15], "fine"));
   for(const finding of result.findings){const card=elem("article",undefined,"review-finding"),title=elem("h4",finding.title),step=elem("p",finding.next_step),detail=elem("details"),summary=elem("summary",a[27]+" · "+finding.paths.length),ul=elem("ul");for(const path of finding.paths){const li=elem("li"),code=elem("code",E.visible(path));code.dir="ltr";li.append(code);ul.append(li);}detail.append(summary,ul);card.append(title,step,detail);list.append(card);}
   $("finding-list").replaceChildren(list);
-  const table=document.createDocumentFragment();for(const row of rows){const tr=elem("tr"),status=source!=="git"?(row.status==="A "?a[24]:row.status===" D"?a[25]:a[26]):row.status.replace(/ /g,"·"),td=elem("td",status),p=elem("td"),code=elem("code",E.visible(row.path));code.dir="ltr";p.append(code);tr.append(td,p);table.append(tr);}
-  $("changed-list").replaceChildren(table);$("review-result").hidden=false;$("review-message").textContent=a[32];
+  const table=document.createDocumentFragment();for(const row of rows){const tr=elem("tr"),td=elem("td",statusLabel(row.status,source)),p=elem("td"),code=elem("code",E.visible(row.path));code.dir="ltr";p.append(code);tr.append(td,p);table.append(tr);}
+  $("changed-list").replaceChildren(table);
+  $("changed-list").closest(".review-table-wrap").hidden = !rows.length;
  }
+
+ function statusLabel(status, source) {
+  if (source === "git") return status.replace(/ /g, "·");
+  return status === "A " ? a[24] : status === " D" ? a[25] : a[26];
+ }
+
+ function singleFacts(file) {
+  return [
+   [q[4], E.visible(file.name)],
+   [q[5], number.format(file.size)],
+   [q[6], file.format === "unknown" ? q[13] : file.format],
+   [q[8], file.lines === null ? q[12] : number.format(file.lines)],
+   [q[9], q[file.json === "valid" ? 10 : file.json === "invalid" ? 11 : 12]],
+   [q[7], file.sha256],
+  ];
+ }
+
 function renderSingle(r){
  const lookup={empty:17,signature:19,json:21,conflict:23,json_unchecked:25,sensitive:27};
  const findings=r.findings.map(id=>({id,title:q[lookup[id]],next_step:q[lookup[id]+1]}));
@@ -200,12 +235,61 @@ function renderSingle(r){
  $("result-title").textContent=q[3];$("example-notice").hidden=true;$("comparison-details").hidden=true;$("single-details").hidden=false;
  const box=$("single-details");box.replaceChildren();
  const dl=elem("dl",undefined,"single-facts");
- const facts=[[q[4],E.visible(r.name)],[q[5],String(r.size)],[q[6],r.format==="unknown"?q[13]:r.format],[q[7],r.sha256],[q[8],r.lines===null?q[12]:String(r.lines)],[q[9],q[r.json==="valid"?10:r.json==="invalid"?11:12]]];
- for(const [key,val] of facts){const dt=elem("dt",key),dd=elem("dd",val);dd.dir="auto";dl.append(dt,dd);}
- box.append(dl,elem("p",q[16],"fine"));
+ for(const [key,val] of singleFacts(r)){const dt=elem("dt",key),dd=elem("dd",val);dd.dir="auto";dl.append(dt,dd);}
+ box.append(dl);
  if(!findings.length)box.append(elem("p",q[14],"fine"));
  for(const f of findings){const card=elem("article",undefined,"review-finding");card.append(elem("h4",f.title),elem("p",f.next_step));box.append(card);}
- $("review-result").hidden=false;$("review-message").textContent=a[32];
+ }
+
+ function showResult() {
+  resultPanel.hidden = false;
+  message.textContent = a[32];
+  resultTitle.focus({preventScroll: true});
+  resultPanel.scrollIntoView({block: "start", behavior: "instant"});
+ }
+
+ function showError(text) {
+  clearResult();
+  message.textContent = text;
+  message.dataset.error = "true";
+  message.focus({preventScroll: true});
+  message.scrollIntoView({block: "nearest", behavior: "instant"});
+ }
+
+ function downloadReport(content, type, filename) {
+  const url = URL.createObjectURL(new Blob([content], {type}));
+  const link = elem("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+ }
+
+ function reportAsText() {
+  const lines = ["Atelance Verify", resultTitle.textContent, ""];
+  if (result.example) lines.push(a[20], "");
+  if (result.source === "single") {
+   for (const [label, value] of singleFacts(result.file)) lines.push(`${label}: ${value}`);
+  } else {
+   lines.push(`${a[13]}: ${number.format(result.changes.length)}`);
+   lines.push(`${a[14]}: ${number.format(result.findings.length)}`);
+   if (result.source === "folder") lines.push(`${a[23]}: ${number.format(result.excluded_files)}`);
+   for (const row of result.changes) {
+    lines.push(`${statusLabel(row.status, result.source)}  ${E.visible(row.path)}`);
+   }
+   if (!result.changes.length) {
+    const emptyMessage = result.source === "git" ? copy.unchangedGit : copy.unchangedFiles;
+    if (emptyMessage) lines.push(emptyMessage);
+   }
+  }
+  for (const finding of result.findings) {
+   lines.push("", finding.title, finding.next_step);
+   for (const path of finding.paths || []) lines.push(`- ${E.visible(path)}`);
+  }
+  lines.push("", a[16]);
+  return lines.join("\r\n") + "\r\n";
  }
  async function hashBytes(bytes){const hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");}
  async function digest(file) {
@@ -219,6 +303,10 @@ function renderSingle(r){
    if (!hasGitSourceSwitch && input === gitFile && gitFile.files.length) gitText.value = "";
    pickerFeedback.get(input)();
    inputChanged();
+   if ((mode === "single" && input === singleFile) ||
+       (mode === "git" && input === gitFile && (!hasGitSourceSwitch || gitSource === "file"))) {
+    runReview();
+   }
   });
  }
 
@@ -254,11 +342,11 @@ function renderSingle(r){
   });
  }
 
- const resultTitle = $("result-title");
  resultTitle.tabIndex = -1;
+ message.tabIndex = -1;
  run.setAttribute("aria-describedby", [run.getAttribute("aria-describedby"), message.id].filter(Boolean).join(" "));
 
- run.addEventListener("click", async () => {
+ async function runReview() {
   if (busy || missingInput()) return;
   clearResult();
   lock(true);
@@ -266,8 +354,7 @@ function renderSingle(r){
 
   try {
    if (mode === "single") {
-    const file = $("single-file").files[0];
-    const data = await E.inspect(file, hashBytes, bytes => new TextDecoder("utf-8", {fatal: true}).decode(bytes));
+    const data = await E.inspect(singleFile.files[0], hashBytes, bytes => new TextDecoder("utf-8", {fatal: true}).decode(bytes));
     renderSingle(data);
    } else if (mode === "files" || mode === "folder") {
     const prefix = mode === "files" ? "files" : "folder";
@@ -278,28 +365,36 @@ function renderSingle(r){
    } else {
     const file = hasGitSourceSwitch && gitSource === "text" ? null : gitFile.files[0];
     if (file && file.size > E.BYTES) throw Error("limit");
-    const input = file ? new TextDecoder("utf-8", {fatal: true}).decode(await file.arrayBuffer()) : gitText.value;
-    const changes = E.parse(input);
+    let input = gitText.value;
+    if (file) {
+     const bytes = await file.arrayBuffer().catch(() => { throw Error("unreadable"); });
+     input = new TextDecoder("utf-8", {fatal: true}).decode(bytes);
+    }
+    const changes = file && !input.trim() ? [] : E.parse(input);
     const importedExample = input.trimStart().startsWith("{") && JSON.parse(input).example === true;
     render(changes, "git", importedExample);
    }
   } catch (error) {
    const readErrors = {single: q[15], files: b[5], folder: copy.folderError, git: copy.gitError};
-   message.textContent = error?.message === "limit" ? a[19] : readErrors[mode];
+   const limits = {single: copy.singleLimit, git: copy.gitLimit};
+   const help = error?.message === "limit" ? limits[mode] || a[19] :
+    error?.message === "unreadable" ? q[15] : readErrors[mode];
+   showError(help);
   } finally {
    lock(false);
   }
 
-  if (result) resultTitle.focus();
-  else run.focus();
- });
+  if (result) showResult();
+ }
+
+ run.addEventListener("click", runReview);
 
  $("try-example").addEventListener("click", () => {
   if (busy) return;
   setMode("git");
   const example = " M src/checkout.ts\n D tests/checkout.test.ts\n M package.json\n?? docs/notes.md\n";
   render(E.parse(example), "git", true);
-  resultTitle.focus();
+  showResult();
  });
 
  $("clear-review").addEventListener("click", () => {
@@ -311,6 +406,11 @@ function renderSingle(r){
   gitText.value = "";
   inputChanged();
  });
- $("save-report").addEventListener("click",()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+"\n"],{type:"application/json"})),link=elem("a");link.href=url;link.download="verify-review.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);});
+ $("save-report").addEventListener("click", () => {
+  if (result) downloadReport(JSON.stringify(result, null, 2) + "\n", "application/json", "verify-review.json");
+ });
+ readableDownload?.addEventListener("click", () => {
+  if (result) downloadReport("\uFEFF" + reportAsText(), "text/plain;charset=utf-8", "verify-rapor.txt");
+ });
  setMode("single");controls.hidden=false;
 })();

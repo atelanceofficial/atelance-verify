@@ -6,7 +6,9 @@ AI coding assistants can make changes faster than people can review them. Atelan
 
 **v0.2.0 · Early preview · Apache 2.0 · English / Türkçe**
 
-## Browser tool v1.0.1
+## Browser tool v1.1.0
+
+Single-file mode accepts any file type up to 64 MiB, computes SHA-256, recognizes selected magic-byte signatures, checks extension mismatches, and checks UTF-8 text up to 4 MiB for line count, JSON syntax (for .json), and possible merge markers. It does not unpack archives, validate whole documents, scan malware, run code or infer changes from a single version. All processing is local.
 
 [Open Verify](https://verify.atelance.com/#review) in English, Turkish, German, French, Spanish, Simplified Chinese or Arabic. Compare two sets of individual files (any extension, matched by file name), two selected folders locally or review pasted Git porcelain v1 status (use `git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all`) or a Verify CLI JSON report. No account, API key, uploads or runtime network requests are needed for analysis. Folder comparison uses SHA-256 for equal-size files, excludes .git and node_modules, and does not compare empty directories, permissions or Git history. File comparison works with ordinary multi-file pickers and Web Crypto. Duplicate names on one side are rejected. Archives such as ZIP are compared as opaque files, not extracted. Folder mode additionally requires folder selection support. Limits: 10,000 paths, 64 MiB per file, 512 MiB combined folder size and 8 MiB input status. A quoted path in textual Git output is rejected; use a UTF-8 NUL-separated status file or CLI JSON instead. Browser reports are advisory and do not run tests or inspect code semantics. Folder reports use a separate JSON schema. Git input is supplied by the user and not independently authenticated. The CLI remains v0.2.0 with English and Turkish reports.
 

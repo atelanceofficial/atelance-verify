@@ -19,7 +19,30 @@ function makeEngine(){
  function indexFiles(files,mode="folder"){if(files.length>MAX)limited();const map=new Map();let total=0,excluded=0;for(const file of files){const parts=mode==="files"?[file.name]: (file.webkitRelativePath||"").split("/");if(parts.length<(mode==="files"?1:2)||parts.some(p=>typeof p!=="string"||!p||p==="."||p===".."||p.includes("\0")||(mode==="files"&&p.includes("/"))))fail();if(mode==="folder")parts.shift();if(mode==="folder"&&parts.some(p=>p===".git"||p==="node_modules")){excluded++;continue;}const path=parts.join("/");if(map.has(path)||path.length>8192)fail();if(!Number.isSafeInteger(file.size)||file.size<0||file.size>MAXFILE)limited();total+=file.size;if(total>MAXTOTAL)limited();map.set(path,file);}return {map,total,excluded};}
  async function compare(before,after,digest,mode="folder"){if(mode!=="folder"&&mode!=="files")fail();const a=indexFiles(before,mode),b=indexFiles(after,mode);if(!a.map.size||!b.map.size)fail();if(a.total+b.total>MAXTOTAL||new Set([...a.map.keys(),...b.map.keys()]).size>MAX)limited();const rows=[];for(const [path,f] of a.map){const g=b.map.get(path);if(!g)rows.push({path,status:" D"});else if(f.size!==g.size||await digest(f)!==await digest(g))rows.push({path,status:" M"});}for(const path of b.map.keys())if(!a.map.has(path))rows.push({path,status:"A "});return {changes:validate(rows),excluded:a.excluded+b.excluded};}
  function visible(s){return s.replace(/[\p{Cc}\p{Cf}\p{Cs}]/gu,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"))}
- return {parse,analyze,compare,visible,validate,MAX,BYTES};
+ async function inspect(file,hash,decode){
+ if(!file||typeof file.name!=="string"||!file.name||!Number.isSafeInteger(file.size)||file.size<0)throw Error("invalid");
+ if(file.size>64*1024*1024)throw Error("limit");
+ const bytes=new Uint8Array(await file.arrayBuffer());if(bytes.length!==file.size)throw Error("invalid");
+ const sha256=await hash(bytes);const starts=(arr)=>arr.every((v,i)=>bytes[i]===v);
+ const signatures=[["PDF",[37,80,68,70,45]],["ZIP",[80,75,3,4]],["ZIP",[80,75,5,6]],["ZIP",[80,75,7,8]],["PNG",[137,80,78,71,13,10,26,10]],["JPEG",[255,216,255]],["GIF",[71,73,70,56]],["GZIP",[31,139]],["ELF",[127,69,76,70]]];
+ let format=signatures.find(x=>starts(x[1]))?.[0]||null;
+ const extension=file.name.includes(".")?file.name.split(".").pop().toLowerCase():"";
+ const findings=[];let lines=null,json="not_checked",textChecked=false;
+ if(!bytes.length)findings.push("empty");
+ const expected={pdf:"PDF",zip:"ZIP",docx:"ZIP",xlsx:"ZIP",pptx:"ZIP",png:"PNG",jpg:"JPEG",jpeg:"JPEG",gif:"GIF",gz:"GZIP"}[extension];
+ if(expected&&format!==expected)findings.push("signature");
+ if(!format&&bytes.length<=4*1024*1024){
+  let text=null;try{text=decode(bytes);if(/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text))text=null;}catch{}
+  if(text!==null){format="UTF-8";textChecked=true;lines=text.length===0?0:text.split(/\r\n|\n|\r/).length-( /(?:\r\n|\n|\r)$/.test(text)?1:0);
+   if(extension==="json"){try{JSON.parse(text);json="valid";}catch{json="invalid";findings.push("json");}}
+   if(/^(?:<{7}(?: |$)|={7}$|>{7}(?: |$))/m.test(text))findings.push("conflict");
+  }
+ }
+ if(extension==="json"&&json==="not_checked")findings.push("json_unchecked");
+ if(/^\.env(?:\.|$)/i.test(file.name)||/\.(?:pem|key|p12|pfx)$/i.test(file.name))findings.push("sensitive");
+ return {name:file.name,size:bytes.length,sha256,format:format||"unknown",lines,json,text_checked:textChecked,findings};
+}
+ return {parse,analyze,compare,visible,validate,inspect,MAX,BYTES};
 }
 const VerifyEngine=makeEngine();
 if(typeof module!=="undefined")module.exports=VerifyEngine;

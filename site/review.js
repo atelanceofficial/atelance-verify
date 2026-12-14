@@ -5,14 +5,183 @@ const translations={"en":[["Git conflict","Resolve the conflict before committin
 const ids=["conflict","test_removed","sensitive","manifest","lock_only","no_test_change","partial","test_changed","untracked"];
 const fileCopy={"en":["Compare files","Select any file type. Choose the earlier and newer files to compare. Multiple files are matched by name; use folder mode to preserve subfolders. ZIP files are compared as files, not extracted.","Earlier files","Newer files","File comparison","Select at least one file on each side. Duplicate file names are not supported in file mode. Each file must be at most 64 MiB.","Choose a Git status or Verify JSON file (any extension). Other file contents cannot be read as Git status.","Compare files or folders to see changes. For Git-specific checks, choose Git review."],"tr":["Dosyaları karşılaştır","Her türlü dosya biçimini seçebilirsiniz. Karşılaştırmak için eski ve yeni dosyaları seçin. Birden fazla dosya ada göre eşleştirilir; alt klasörleri korumak için klasör modunu kullanın. ZIP dosyaları açılmaz, dosya olarak karşılaştırılır.","Eski dosyalar","Yeni dosyalar","Dosya karşılaştırması","Her iki tarafta en az bir dosya seçin. Dosya modunda aynı isimli birden fazla dosya desteklenmez. Her dosya en fazla 64 MiB olabilir.","Git durum çıktısı veya Verify JSON dosyası seçin (uzantı fark etmez). Diğer dosya içerikleri Git çıktısı olarak okunamaz.","Değişiklikleri görmek için dosyaları veya klasörleri karşılaştırın. Git'e özel kontroller için Git incelemesini seçin."],"de":["Dateien vergleichen","Wählen Sie beliebige Dateitypen. Wählen Sie ältere und neuere Dateien. Mehrere Dateien werden nach Namen zugeordnet; für Unterordner nutzen Sie den Ordnermodus. ZIP-Dateien werden nicht entpackt.","Ältere Dateien","Neuere Dateien","Dateivergleich","Wählen Sie auf beiden Seiten mindestens eine Datei. Doppelte Dateinamen sind nicht möglich. Maximal 64 MiB pro Datei.","Wählen Sie eine Git-Status- oder Verify-JSON-Datei (beliebige Endung). Andere Inhalte sind kein Git-Status.","Vergleichen Sie Dateien oder Ordner. Für Git-spezifische Prüfungen wählen Sie Git."],"fr":["Comparer des fichiers","Choisissez tout type de fichier. Sélectionnez les anciennes et nouvelles versions. Les fichiers sont associés par nom ; utilisez le mode dossiers pour conserver les sous-dossiers. Les ZIP ne sont pas décompressés.","Anciens fichiers","Nouveaux fichiers","Comparaison de fichiers","Choisissez au moins un fichier de chaque côté. Les noms en double ne sont pas acceptés. Maximum 64 Mio par fichier.","Choisissez un fichier de statut Git ou JSON Verify (toute extension). Les autres contenus ne sont pas des statuts Git.","Comparez des fichiers ou des dossiers. Pour les vérifications propres à Git, choisissez le mode Git."],"es":["Comparar archivos","Seleccione cualquier tipo de archivo. Elija las versiones anteriores y nuevas. Los archivos se emparejan por nombre; use carpetas para conservar subcarpetas. Los ZIP no se descomprimen.","Archivos anteriores","Archivos nuevos","Comparación de archivos","Seleccione al menos un archivo en cada lado. No se admiten nombres duplicados. Máximo 64 MiB por archivo.","Elija un archivo de estado Git o JSON de Verify (cualquier extensión). Otros contenidos no son estados Git.","Compare archivos o carpetas. Para las comprobaciones específicas de Git, elija el modo Git."],"zh":["比较文件","可选择任意文件类型。请选择旧文件和新文件。多个文件按名称匹配；如需保留子文件夹，请使用文件夹模式。ZIP 文件不会解压。","旧文件","新文件","文件比较","请在两侧各选择至少一个文件。文件模式不支持重复文件名。单个文件最多 64 MiB。","选择 Git 状态文件或 Verify JSON 文件（不限扩展名）。其他文件内容不能作为 Git 状态读取。","比较文件或文件夹以查看更改。如需 Git 专用检查，请选择 Git 模式。"],"ar":["قارن الملفات","اختر أي نوع من الملفات. حدّد الملفات القديمة والجديدة للمقارنة. تُطابق الملفات حسب الاسم؛ استخدم وضع المجلدات للحفاظ على المجلدات الفرعية. لا تُفك ملفات ZIP.","الملفات القديمة","الملفات الجديدة","مقارنة الملفات","اختر ملفاً واحداً على الأقل في كل جانب. لا تُقبل أسماء الملفات المكررة. الحد الأقصى لكل ملف 64 MiB.","اختر ملف حالة Git أو JSON من Verify (أي امتداد). لا يمكن قراءة المحتويات الأخرى كحالة Git.","قارن الملفات أو المجلدات لمعرفة التغييرات. اختر وضع Git للفحوص الخاصة به."]};
 const singleCopy={"en":["Analyze one file","Select a single file of any type. Verify calculates its fingerprint and checks recognized file headers. For UTF-8 text up to 4 MiB, it also checks line count, JSON syntax and possible conflict markers.","Select file","File analysis","File name","Size (bytes)","Detected format","SHA-256 fingerprint","Lines","JSON syntax","Valid","Invalid","Not checked","Unknown / binary","No findings from these limited checks.","Choose one file and try again.","A single file cannot reveal changes from an earlier version. Archives and documents are not unpacked or fully validated. No code is executed.","Empty file","Check whether the file should contain data.","File header does not match extension","Check the file format; this is not proof of corruption.","Invalid JSON syntax","Check the JSON structure.","Possible merge conflict markers","Review the text for unresolved merge conflicts.","JSON not checked","UTF-8 text up to 4 MiB is required for the syntax check.","Potentially sensitive file name","Avoid sharing private keys or credentials.","Analyze one file, compare versions, or review Git changes."],"tr":["Tek dosya analiz et","Herhangi bir türde tek dosya seçin. Verify dosyanın dijital parmak izini hesaplar ve tanınan dosya başlıklarını kontrol eder. 4 MiB'a kadar UTF-8 metinlerde satır sayısını, JSON sözdizimini ve olası birleştirme çakışması işaretlerini de kontrol eder.","Dosya seç","Dosya analizi","Dosya adı","Boyut (bayt)","Algılanan biçim","SHA-256 parmak izi","Satır sayısı","JSON sözdizimi","Geçerli","Geçersiz","Kontrol edilmedi","Bilinmeyen / ikili dosya","Bu sınırlı kontrollerde bulgu yok.","Bir dosya seçip tekrar deneyin.","Tek dosyayla önceki sürüme göre değişiklikler belirlenemez. Arşivler ve belgeler açılıp bütünüyle doğrulanmaz. Kod çalıştırılmaz.","Boş dosya","Dosyanın veri içermesi gerekip gerekmediğini kontrol edin.","Dosya başlığı uzantıyla eşleşmiyor","Dosya biçimini kontrol edin; bu, dosyanın bozuk olduğunu kanıtlamaz.","Geçersiz JSON sözdizimi","JSON yapısını kontrol edin.","Olası birleştirme çakışması işaretleri","Metinde çözülmemiş birleştirme çakışması olup olmadığını inceleyin.","JSON kontrol edilmedi","Sözdizimi kontrolü için en fazla 4 MiB boyutunda UTF-8 metin gerekir.","Hassas olabilecek dosya adı","Özel anahtarları ve kimlik bilgilerini paylaşmayın.","Tek dosyayı analiz edin, sürümleri karşılaştırın veya Git değişikliklerini inceleyin."],"de":["Eine Datei analysieren","Wählen Sie eine Datei beliebigen Typs. Verify berechnet den Fingerabdruck und prüft bekannte Dateiköpfe. UTF-8-Text bis 4 MiB wird auch auf Zeilenzahl, JSON-Syntax und mögliche Konfliktmarkierungen geprüft.","Datei auswählen","Dateianalyse","Dateiname","Größe (Bytes)","Erkanntes Format","SHA-256-Fingerabdruck","Zeilen","JSON-Syntax","Gültig","Ungültig","Nicht geprüft","Unbekannt / binär","Keine Hinweise bei diesen begrenzten Prüfungen.","Wählen Sie eine Datei und versuchen Sie es erneut.","Eine einzelne Datei zeigt keine Änderungen gegenüber einer früheren Version. Archive und Dokumente werden nicht entpackt oder vollständig geprüft. Kein Code wird ausgeführt.","Leere Datei","Prüfen Sie, ob die Datei Daten enthalten sollte.","Dateikopf passt nicht zur Endung","Prüfen Sie das Format; dies beweist keinen Defekt.","Ungültige JSON-Syntax","Prüfen Sie die JSON-Struktur.","Mögliche Konfliktmarkierungen","Prüfen Sie den Text auf ungelöste Zusammenführungskonflikte.","JSON nicht geprüft","Für die Syntaxprüfung ist UTF-8-Text bis 4 MiB nötig.","Potenziell sensibler Dateiname","Teilen Sie keine privaten Schlüssel oder Zugangsdaten.","Analysieren Sie eine Datei, vergleichen Sie Versionen oder prüfen Sie Git-Änderungen."],"fr":["Analyser un fichier","Choisissez un fichier de tout type. Verify calcule son empreinte et vérifie les en-têtes reconnus. Pour le texte UTF-8 jusqu’à 4 Mio, il vérifie aussi le nombre de lignes, la syntaxe JSON et les marqueurs de conflit possibles.","Choisir un fichier","Analyse du fichier","Nom du fichier","Taille (octets)","Format détecté","Empreinte SHA-256","Lignes","Syntaxe JSON","Valide","Invalide","Non vérifié","Inconnu / binaire","Aucun constat lors de ces vérifications limitées.","Choisissez un fichier et réessayez.","Un fichier seul ne révèle pas les changements par rapport à une version précédente. Les archives et documents ne sont ni décompressés ni entièrement validés. Aucun code n’est exécuté.","Fichier vide","Vérifiez si le fichier doit contenir des données.","En-tête incompatible avec l’extension","Vérifiez le format ; cela ne prouve pas une corruption.","Syntaxe JSON invalide","Vérifiez la structure JSON.","Marqueurs de conflit possibles","Recherchez les conflits de fusion non résolus.","JSON non vérifié","La vérification nécessite du texte UTF-8 jusqu’à 4 Mio.","Nom de fichier potentiellement sensible","Ne partagez pas de clés privées ni d’identifiants.","Analysez un fichier, comparez des versions ou examinez les changements Git."],"es":["Analizar un archivo","Elija un archivo de cualquier tipo. Verify calcula su huella y comprueba las cabeceras reconocidas. Para texto UTF-8 de hasta 4 MiB, también comprueba las líneas, la sintaxis JSON y posibles marcadores de conflicto.","Elegir archivo","Análisis del archivo","Nombre del archivo","Tamaño (bytes)","Formato detectado","Huella SHA-256","Líneas","Sintaxis JSON","Válida","No válida","No comprobada","Desconocido / binario","Sin hallazgos en estas comprobaciones limitadas.","Elija un archivo e inténtelo de nuevo.","Un solo archivo no revela cambios frente a una versión anterior. No se descomprimen ni validan por completo archivos comprimidos o documentos. No se ejecuta código.","Archivo vacío","Compruebe si el archivo debería contener datos.","La cabecera no coincide con la extensión","Compruebe el formato; esto no demuestra corrupción.","Sintaxis JSON no válida","Revise la estructura JSON.","Posibles marcadores de conflicto","Revise el texto en busca de conflictos de fusión pendientes.","JSON no comprobado","La comprobación requiere texto UTF-8 de hasta 4 MiB.","Nombre de archivo potencialmente sensible","No comparta claves privadas ni credenciales.","Analice un archivo, compare versiones o revise los cambios de Git."],"zh":["分析单个文件","选择任意类型的单个文件。Verify 计算文件指纹并检查可识别的文件头。对不超过 4 MiB 的 UTF-8 文本，还检查行数、JSON 语法及可能的合并冲突标记。","选择文件","文件分析","文件名","大小（字节）","检测到的格式","SHA-256 指纹","行数","JSON 语法","有效","无效","未检查","未知 / 二进制","这些有限检查未发现问题。","请选择一个文件后重试。","单个文件无法确定与旧版本的差异。压缩包和文档不会被解包或完整验证。不会执行代码。","空文件","检查文件是否应包含数据。","文件头与扩展名不符","请检查文件格式；这并不能证明文件损坏。","JSON 语法无效","检查 JSON 结构。","可能存在合并冲突标记","检查文本是否存在未解决的合并冲突。","未检查 JSON","语法检查需要不超过 4 MiB 的 UTF-8 文本。","文件名可能涉及敏感信息","请勿分享私钥或凭据。","分析单个文件、比较版本或审查 Git 更改。"],"ar":["حلّل ملفاً واحداً","اختر ملفاً واحداً من أي نوع. يحسب Verify بصمته ويفحص ترويسات الملفات المعروفة. ويفحص عدد الأسطر وصياغة JSON وعلامات التعارض المحتملة في نص UTF-8 حتى 4 MiB.","اختر ملفاً","تحليل الملف","اسم الملف","الحجم (بايت)","الصيغة المكتشفة","بصمة SHA-256","الأسطر","صياغة JSON","صحيحة","غير صحيحة","لم تُفحص","غير معروف / ثنائي","لا ملاحظات في هذه الفحوص المحدودة.","اختر ملفاً واحداً وحاول مجدداً.","لا يكشف ملف واحد التغييرات مقارنة بإصدار سابق. لا تُفك الأرشيفات والوثائق ولا تُفحص بالكامل. لا تُنفّذ الشيفرة.","ملف فارغ","تحقق مما إذا كان ينبغي أن يحتوي الملف على بيانات.","ترويسة الملف لا تطابق الامتداد","تحقق من الصيغة؛ لا يثبت هذا تلف الملف.","صياغة JSON غير صحيحة","راجع بنية JSON.","علامات تعارض دمج محتملة","راجع النص بحثاً عن تعارضات دمج لم تُحل.","لم يُفحص JSON","يتطلب فحص الصياغة نص UTF-8 حتى 4 MiB.","اسم ملف قد يكون حساساً","لا تشارك المفاتيح الخاصة أو بيانات الاعتماد.","حلّل ملفاً واحداً أو قارن الإصدارات أو راجع تغييرات Git."]};
+const formCopy = {
+ en: {
+  inspect: "Inspect file",
+  reviewGit: "Review Git status",
+  missingFiles: "Select files on both sides.",
+  missingFolders: "Select both folders.",
+  missingGit: "Paste Git status output or choose a Git status or Verify JSON file.",
+  folderError: "Check that both folders contain files outside .git and node_modules.",
+  gitError: "Check the Git status format or use a Verify JSON report. Use a NUL-separated status file for quoted paths.",
+  fileCount: n => `${n} ${n === "1" ? "file" : "files"}`,
+ },
+ tr: {
+  inspect: "Dosyayı incele",
+  reviewGit: "Git durumunu incele",
+  missingFiles: "Eski ve yeni dosyaları seçin.",
+  missingFolders: "Eski ve yeni klasörü seçin.",
+  missingGit: "Git çıktısını yapıştırın veya durum dosyasını ya da Verify JSON raporunu seçin.",
+  missingGitText: "Git çıktısını veya Verify JSON raporunu yapıştırın.",
+  missingGitFile: "Git durum dosyasını veya Verify JSON raporunu seçin.",
+  folderError: "Her iki klasörde de .git ve node_modules dışında dosya bulunduğundan emin olun.",
+  gitError: "Git çıktısının biçimini kontrol edin veya Verify JSON raporu kullanın. Tırnaklı yollar için NUL ayrımlı durum dosyası kullanın.",
+  fileCount: n => `${n} dosya`,
+  commandCopied: "Komut kopyalandı.",
+  copyFailed: "Komutu seçip kopyalayın.",
+ },
+ de: {
+  inspect: "Datei prüfen",
+  reviewGit: "Git-Status prüfen",
+  missingFiles: "Wählen Sie auf beiden Seiten Dateien aus.",
+  missingFolders: "Wählen Sie beide Ordner aus.",
+  missingGit: "Fügen Sie die Git-Statusausgabe ein oder wählen Sie eine Status- oder Verify-JSON-Datei.",
+  folderError: "Prüfen Sie, ob beide Ordner Dateien außerhalb von .git und node_modules enthalten.",
+  gitError: "Prüfen Sie das Git-Statusformat oder verwenden Sie einen Verify-JSON-Bericht. Nutzen Sie bei Pfaden in Anführungszeichen eine NUL-getrennte Statusdatei.",
+  fileCount: n => `${n} ${n === "1" ? "Datei" : "Dateien"}`,
+ },
+ fr: {
+  inspect: "Analyser le fichier",
+  reviewGit: "Examiner le statut Git",
+  missingFiles: "Sélectionnez des fichiers des deux côtés.",
+  missingFolders: "Sélectionnez les deux dossiers.",
+  missingGit: "Collez la sortie de git status ou choisissez un fichier de statut Git ou JSON Verify.",
+  folderError: "Vérifiez que chaque dossier contient des fichiers en dehors de .git et de node_modules.",
+  gitError: "Vérifiez le format du statut Git ou utilisez un rapport JSON Verify. Pour les chemins entre guillemets, utilisez un fichier de statut séparé par NUL.",
+  fileCount: n => `${n} ${n === "1" ? "fichier" : "fichiers"}`,
+ },
+ es: {
+  inspect: "Analizar el archivo",
+  reviewGit: "Revisar el estado de Git",
+  missingFiles: "Seleccione archivos en ambos lados.",
+  missingFolders: "Seleccione ambas carpetas.",
+  missingGit: "Pegue la salida de git status o elija un archivo de estado de Git o JSON de Verify.",
+  folderError: "Compruebe que ambas carpetas contienen archivos fuera de .git y node_modules.",
+  gitError: "Compruebe el formato del estado de Git o use un informe JSON de Verify. Para rutas entre comillas, use un archivo de estado separado por NUL.",
+  fileCount: n => `${n} ${n === "1" ? "archivo" : "archivos"}`,
+ },
+ zh: {
+  inspect: "分析文件",
+  reviewGit: "审查 Git 状态",
+  missingFiles: "请选择两侧的文件。",
+  missingFolders: "请选择两个文件夹。",
+  missingGit: "请粘贴 Git 状态输出，或选择 Git 状态文件或 Verify JSON 文件。",
+  folderError: "请确认两个文件夹在 .git 和 node_modules 以外都包含文件。",
+  gitError: "请检查 Git 状态格式或使用 Verify JSON 报告。带引号的路径请使用以 NUL 分隔的状态文件。",
+  fileCount: n => `${n} 个文件`,
+ },
+ ar: {
+  inspect: "حلّل الملف",
+  reviewGit: "راجع حالة Git",
+  missingFiles: "اختر ملفات على الجانبين.",
+  missingFolders: "اختر المجلدين.",
+  missingGit: "الصق مخرجات حالة Git أو اختر ملف حالة Git أو ملف JSON من Verify.",
+  folderError: "تأكد من وجود ملفات في كل مجلد خارج ‎.git و node_modules.",
+  gitError: "تحقق من صيغة حالة Git أو استخدم تقرير JSON من Verify. للمسارات بين علامتي اقتباس استخدم ملف حالة مفصولاً بـ NUL.",
+  fileCount: n => `${n} ملف`,
+ },
+};
+
 (function browser(){
  const lang=document.documentElement.lang.split("-")[0],a=locales[lang]||locales.en, f=translations[lang]||translations.en, b=fileCopy[lang]||fileCopy.en, q=singleCopy[lang]||singleCopy.en, E=VerifyEngine;
  const $=id=>document.getElementById(id),controls=$("review-controls");if(!controls)return;
- let mode="single",busy=false,result=null,exampleInput=null;
- const inputIds=["mode-single","single-file","files-old","files-new","mode-files","folder-old","folder-new","git-input","git-file","run-review","try-example","clear-review","mode-folder","mode-git","save-report"];
- function lock(flag){busy=flag;for(const id of inputIds)$(id).disabled=flag;}
+ const copy = formCopy[lang] || formCopy.en;
+ const modeNames = ["single", "files", "folder", "git"];
+ const actions = {single: copy.inspect, files: b[0], folder: a[1], git: copy.reviewGit};
+ const pickerIds = ["single-file", "files-old", "files-new", "folder-old", "folder-new", "git-file"];
+ const pickers = pickerIds.map($);
+ const run = $("run-review");
+ const message = $("review-message");
+ const gitText = $("git-input");
+ const gitFile = $("git-file");
+ const gitSourceIds = ["git-source-text", "git-source-file", "git-text-panel", "git-file-panel"];
+ const hasGitSourceSwitch = gitSourceIds.every(id => $(id));
+ const number = new Intl.NumberFormat(formCopy[lang] ? lang : "en", {maximumFractionDigits: 1});
+ const lockable = [...pickers, gitText, ...modeNames.map(value => $(`mode-${value}`)),
+  ...["try-example", "clear-review", "save-report", "git-source-text", "git-source-file", "copy-git-command"].map($).filter(Boolean)];
+ let mode = "single";
+ let gitSource = "text";
+ let busy = false;
+ let result = null;
+
+ function missingInput() {
+  if (mode === "single") return $("single-file").files.length ? "" : q[2];
+  if (mode === "files") return $("files-old").files.length && $("files-new").files.length ? "" : copy.missingFiles;
+  if (mode === "folder") return $("folder-old").files.length && $("folder-new").files.length ? "" : copy.missingFolders;
+  if (hasGitSourceSwitch) {
+   if (gitSource === "file") return gitFile.files.length ? "" : (copy.missingGitFile || copy.missingGit);
+   return /\S/.test(gitText.value) ? "" : (copy.missingGitText || copy.missingGit);
+  }
+  return gitFile.files.length || /\S/.test(gitText.value) ? "" : copy.missingGit;
+ }
+
+ function updateAction(missing = missingInput()) {
+  run.disabled = busy || Boolean(missing);
+  run.textContent = busy ? a[17] : actions[mode];
+ }
+
+ function lock(flag) {
+  busy = flag;
+  controls.dataset.busy = String(flag);
+  for (const input of lockable) input.disabled = flag;
+  updateAction();
+ }
+
  function clearResult(){result=null;$("review-result").hidden=true;$("review-message").textContent="";$("finding-list").replaceChildren();$("changed-list").replaceChildren();}
- function setMode(value){if(busy)return;mode=value;$("single-panel").hidden=value!=="single";$("mode-single").setAttribute("aria-pressed",String(value==="single"));$("files-panel").hidden=value!=="files";$("mode-files").setAttribute("aria-pressed",String(value==="files"));$("folder-panel").hidden=value!=="folder";$("git-panel").hidden=value!=="git";$("mode-folder").setAttribute("aria-pressed",String(value==="folder"));$("mode-git").setAttribute("aria-pressed",String(value==="git"));clearResult();}
+ function inputChanged() {
+  clearResult();
+  const missing = missingInput();
+  updateAction(missing);
+  message.textContent = missing;
+ }
+
+ function setMode(value) {
+  if (busy) return;
+  mode = value;
+  for (const name of modeNames) {
+   $(`mode-${name}`).setAttribute("aria-pressed", String(name === mode));
+   $(`${name}-panel`).hidden = name !== mode;
+  }
+  inputChanged();
+ }
+
+ function setGitSource(value) {
+  gitSource = value;
+  if (hasGitSourceSwitch) {
+   for (const name of ["text", "file"]) {
+    $(`git-source-${name}`).setAttribute("aria-pressed", String(name === value));
+    $(`git-${name}-panel`).hidden = name !== value;
+   }
+  }
+  inputChanged();
+ }
+
+ function formatSize(bytes) {
+  if (bytes >= 1024 * 1024) return `${number.format(bytes / (1024 * 1024))} MiB`;
+  if (bytes >= 1024) return `${number.format(bytes / 1024)} KiB`;
+  return `${number.format(bytes)} B`;
+ }
+
+ function addPickerFeedback(input) {
+  const feedback = elem("span", "", "input-feedback");
+  feedback.id = `${input.id}-feedback`;
+  feedback.setAttribute("aria-hidden", "true");
+  const descriptionIds = [input.getAttribute("aria-describedby"), feedback.id].filter(Boolean);
+  input.setAttribute("aria-describedby", descriptionIds.join(" "));
+  input.after(feedback);
+  return () => {
+   const files = input.files;
+   feedback.replaceChildren();
+   feedback.hidden = !files.length;
+   if (!files.length) return;
+   const first = files[0];
+   const isFolder = input.id.startsWith("folder-");
+   const name = isFolder ? (first.webkitRelativePath || "").split("/")[0] : files.length === 1 ? first.name : "";
+   const detail = isFolder || files.length > 1 ? copy.fileCount(number.format(files.length)) : formatSize(first.size);
+   if (name) feedback.append(elem("bdi", E.visible(name)), " · ");
+   feedback.append(elem("bdi", detail));
+  };
+ }
  function elem(tag,value,cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;}
  function render(changes,source,example=false,excluded=0){
   $("single-details").hidden=true;$("comparison-details").hidden=false;
@@ -39,20 +208,109 @@ function renderSingle(r){
  $("review-result").hidden=false;$("review-message").textContent=a[32];
  }
  async function hashBytes(bytes){const hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");}
- async function digest(file){const bytes=await file.arrayBuffer();const hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");}
- $("mode-single").addEventListener("click",()=>setMode("single"));$("single-file").addEventListener("change",clearResult);
- $("mode-files").addEventListener("click",()=>setMode("files"));$("mode-folder").addEventListener("click",()=>setMode("folder"));$("mode-git").addEventListener("click",()=>setMode("git"));
- $("git-file").addEventListener("change",()=>{if($("git-file").files.length)$("git-input").value="";clearResult();});
- $("git-input").addEventListener("input",()=>{$("git-file").value="";clearResult();});
- for(const id of ["files-old","files-new","folder-old","folder-new"])$(id).addEventListener("change",clearResult);
- $("run-review").addEventListener("click",async()=>{if(busy)return;clearResult();lock(true);$("review-message").textContent=a[17];try{
-  if(mode==="single"){const file=$("single-file").files[0];const r=await E.inspect(file,hashBytes,bytes=>new TextDecoder("utf-8",{fatal:true}).decode(bytes));renderSingle(r);}
-  else if(mode==="files"){const r=await E.compare(Array.from($("files-old").files),Array.from($("files-new").files),digest,"files");render(r.changes,"files");}
-  else if(mode==="folder"){const r=await E.compare(Array.from($("folder-old").files),Array.from($("folder-new").files),digest);render(r.changes,"folder",false,r.excluded);}
-  else{const file=$("git-file").files[0];if(file&&file.size>E.BYTES)throw Error("limit");const input=file?new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()):$("git-input").value;const changes=E.parse(input);let importedExample=false;if(input.trimStart().startsWith("{")){try{importedExample=JSON.parse(input).example===true;}catch{}}render(changes,"git",importedExample||(!file&&input===exampleInput));}
- }catch(err){$("review-message").textContent=err&&err.message==="limit"?a[19]:mode==="single"?q[15]:mode==="files"?b[5]:a[18];}finally{lock(false);}});
- $("try-example").addEventListener("click",()=>{if(busy)return;setMode("git");$("git-file").value="";$("git-input").value=" M src/checkout.ts\n D tests/checkout.test.ts\n M package.json\n?? docs/notes.md\n";exampleInput=$("git-input").value;render(E.parse(exampleInput),"git",true);});
- $("clear-review").addEventListener("click",()=>{if(busy)return;for(const id of ["single-file","files-old","files-new","folder-old","folder-new","git-input","git-file"])$(id).value="";exampleInput=null;clearResult();});
+ async function digest(file) {
+  return hashBytes(await file.arrayBuffer());
+ }
+
+ const pickerFeedback = new Map(pickers.map(input => [input, addPickerFeedback(input)]));
+ for (const input of pickers) {
+  pickerFeedback.get(input)();
+  input.addEventListener("change", () => {
+   if (!hasGitSourceSwitch && input === gitFile && gitFile.files.length) gitText.value = "";
+   pickerFeedback.get(input)();
+   inputChanged();
+  });
+ }
+
+ gitText.addEventListener("input", () => {
+  if (!hasGitSourceSwitch) {
+   gitFile.value = "";
+   pickerFeedback.get(gitFile)();
+  }
+  inputChanged();
+ });
+
+ for (const name of modeNames) $(`mode-${name}`).addEventListener("click", () => setMode(name));
+ if (hasGitSourceSwitch) {
+  for (const name of ["file", "text"]) {
+   $(`git-source-${name}`).addEventListener("click", () => {
+    if (!busy && name !== gitSource) setGitSource(name);
+   });
+  }
+ }
+
+ const copyCommand = $("copy-git-command");
+ const gitCommand = $("git-status-command");
+ if (copyCommand && gitCommand) {
+  copyCommand.addEventListener("click", async () => {
+   let status;
+   try {
+    await navigator.clipboard.writeText(gitCommand.textContent.trim());
+    status = copy.commandCopied;
+   } catch {
+    status = copy.copyFailed;
+   }
+   if (mode === "git" && !busy) message.textContent = status;
+  });
+ }
+
+ const resultTitle = $("result-title");
+ resultTitle.tabIndex = -1;
+ run.setAttribute("aria-describedby", [run.getAttribute("aria-describedby"), message.id].filter(Boolean).join(" "));
+
+ run.addEventListener("click", async () => {
+  if (busy || missingInput()) return;
+  clearResult();
+  lock(true);
+  message.textContent = a[17];
+
+  try {
+   if (mode === "single") {
+    const file = $("single-file").files[0];
+    const data = await E.inspect(file, hashBytes, bytes => new TextDecoder("utf-8", {fatal: true}).decode(bytes));
+    renderSingle(data);
+   } else if (mode === "files" || mode === "folder") {
+    const prefix = mode === "files" ? "files" : "folder";
+    const before = Array.from($(`${prefix}-old`).files);
+    const after = Array.from($(`${prefix}-new`).files);
+    const data = await E.compare(before, after, digest, mode);
+    render(data.changes, mode, false, data.excluded);
+   } else {
+    const file = hasGitSourceSwitch && gitSource === "text" ? null : gitFile.files[0];
+    if (file && file.size > E.BYTES) throw Error("limit");
+    const input = file ? new TextDecoder("utf-8", {fatal: true}).decode(await file.arrayBuffer()) : gitText.value;
+    const changes = E.parse(input);
+    const importedExample = input.trimStart().startsWith("{") && JSON.parse(input).example === true;
+    render(changes, "git", importedExample);
+   }
+  } catch (error) {
+   const readErrors = {single: q[15], files: b[5], folder: copy.folderError, git: copy.gitError};
+   message.textContent = error?.message === "limit" ? a[19] : readErrors[mode];
+  } finally {
+   lock(false);
+  }
+
+  if (result) resultTitle.focus();
+  else run.focus();
+ });
+
+ $("try-example").addEventListener("click", () => {
+  if (busy) return;
+  setMode("git");
+  const example = " M src/checkout.ts\n D tests/checkout.test.ts\n M package.json\n?? docs/notes.md\n";
+  render(E.parse(example), "git", true);
+  resultTitle.focus();
+ });
+
+ $("clear-review").addEventListener("click", () => {
+  if (busy) return;
+  for (const input of pickers) {
+   input.value = "";
+   pickerFeedback.get(input)();
+  }
+  gitText.value = "";
+  inputChanged();
+ });
  $("save-report").addEventListener("click",()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+"\n"],{type:"application/json"})),link=elem("a");link.href=url;link.download="verify-review.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);});
  setMode("single");controls.hidden=false;
 })();

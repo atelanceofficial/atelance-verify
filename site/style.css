@@ -6,3 +6,7 @@ html[dir=rtl] body{font-family:Tahoma,Arial,sans-serif}html[dir=rtl] .hero h1,ht
 @media(max-width:340px){.shell{padding-inline:14px}.nav{gap:10px}.brand{font-size:17px}.brand svg{width:25px;height:25px}.language summary{font-size:11px}.language svg{display:none}}
 @media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f6f3ec;--paper:#fffdf8;--paper2:#efeee6;--ink:#202720;--muted:#526057;--line:#d5d9ce;--gold:#78521f;--gold2:#987748;--shadow:0 25px 65px #27332814}.primary{background:#27392d;border-color:#27392d;color:#fffdf8}.primary:hover{background:#394d3e}.finding-symbol{color:#9b3e30}.finding-symbol.gold{color:var(--gold)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Keep the longer wordmark clear at narrow viewport widths. */
+@media(max-width:480px){.nav>.brand{font-size:clamp(15px,4.2vw,19px);gap:6px}.nav>.brand svg{width:24px;height:24px}.nav>.brand{letter-spacing:-.045em}}
+@media(max-width:370px){.nav>.brand svg{display:none}}

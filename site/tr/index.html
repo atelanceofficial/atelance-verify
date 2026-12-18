@@ -1,170 +1,569 @@
 <!doctype html>
 <html lang="tr" dir="ltr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111513"><title>Atelance Verify — Dosya ve Git incelemesi</title>
-<meta name="description" content="Dosyalarını incele, sürümleri karşılaştır ve Git’te neyin değiştiğini gör."><link rel="canonical" href="https://verify.atelance.com/tr/">
-<link rel="alternate" hreflang="en" href="https://verify.atelance.com/">
-<link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/">
-<link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/">
-<link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/">
-<link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/">
-<link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/">
-<link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/">
-<link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Atelance Verify"><meta property="og:title" content="Atelance Verify — Dosya ve Git incelemesi"><meta property="og:description" content="Dosyalarını incele, sürümleri karşılaştır ve Git’te neyin değiştiğini gör."><meta property="og:url" content="https://verify.atelance.com/tr/"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="stylesheet" href="/style.css?v=1.1.0-report.1">
-<script defer src="/review-engine.js?v=1.1.0"></script><script defer src="/review.js?v=1.1.0-report.1"></script>
-</head>
-<body><a class="skip" href="#main">İçeriğe geç</a><div class="shell">
-<header class="nav"><a class="brand" href="/tr/" dir="ltr" aria-label="Atelance Verify"><span>Verify<span class="dot">.</span><span class="brand-slash">/ </span><span class="brand-product">Atelance.com</span></span></a>
-<nav class="nav-links"><a href="#features">Özellikler</a><a href="#start">Komut satırı</a><a href="https://github.com/atelanceofficial/atelance-verify">GitHub <span aria-hidden="true">↗</span></a></nav>
-<details class="language"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="sr">Dil: </span><bdi>Türkçe</bdi><span aria-hidden="true">⌄</span></summary><div class="language-menu"><a href="/" lang="en" hreflang="en" dir="ltr">English<span aria-hidden="true"></span></a><a href="/tr/" lang="tr" hreflang="tr" dir="ltr" aria-current="page">Türkçe<span aria-hidden="true">✓</span></a><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch<span aria-hidden="true"></span></a><a href="/fr/" lang="fr" hreflang="fr" dir="ltr">Français<span aria-hidden="true"></span></a><a href="/es/" lang="es" hreflang="es" dir="ltr">Español<span aria-hidden="true"></span></a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr">简体中文<span aria-hidden="true"></span></a><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية<span aria-hidden="true"></span></a></div></details></header>
-<main id="main">
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span>Açık kaynak <bdi class="version">WEB v1.1.0</bdi></div><h1>Dosyalarında ne değişti?</h1><p class="tagline">Tek bir dosyayı incele, iki sürümü karşılaştır veya Git değişikliklerini gör.</p>
-<div class="actions"><a class="button primary" href="#review">Dosyaları incele <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip">Kaynak kodu indir <span aria-hidden="true">↓</span></a><a class="button secondary" href="/demo-tr.html">Örnek rapor <span aria-hidden="true">↗</span></a></div><p class="fine">Hesap açman gerekmez.</p></div>
-<aside class="instrument" aria-label="Örnek rapor"><div class="instrument-top"><span class="brand-mini" dir="ltr">V<span class="dot">.</span> / VERIFY</span><span class="chip">Örnek rapor</span></div><div class="instrument-inner"><h2>İnceleme raporu</h2><div class="metrics"><div><span>7</span><p>Değişen dosya</p></div><div><span>5</span><p>Kontrol önerisi</p></div></div><p class="notice"><span aria-hidden="true">◉</span> Testler çalıştırılmadı.</p><div class="finding"><span class="finding-symbol" aria-hidden="true">−</span><div>Test dosyası silindi<code dir="ltr">tests/checkout.test.ts</code></div></div><div class="finding"><span class="finding-symbol gold" aria-hidden="true">~</span><div>Paket listesi değişti<code dir="ltr">package.json</code></div></div></div></aside>
-</section>
-<div class="trust"><span>Kurulum gerekmez</span><span>Ücretsiz</span><span dir="ltr">Apache 2.0</span></div>
-<section class="section review-workspace" id="review" aria-labelledby="review-title">
-  <div class="review-heading">
-    <h2 id="review-title">Dosyalarını incele</h2>
-    <p class="review-privacy">Dosyaların tarayıcıda kalır.</p>
-    <label class="review-motion-control" title="Desen hareketini duraklat">
-      <input class="sr" type="checkbox" aria-label="Desen hareketini duraklat">
-      <span aria-hidden="true"></span>
-    </label>
-    <div class="review-pattern" aria-hidden="true"></div>
-  </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#060a14" />
+    <title>Atelance Verify — Dosyanı doğrula. Farkları gör.</title>
+    <meta
+      name="description"
+      content="Dosyaları incele, klasörleri karşılaştır ve Git değişikliklerini tarayıcında gör. Dosyaların sunucuya yüklenmez."
+    />
+    <link rel="canonical" href="https://verify.atelance.com/tr/" />
+    <link rel="alternate" hreflang="en" href="https://verify.atelance.com/" />
+    <link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/" />
+    <link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/" />
+    <link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/" />
+    <link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/" />
+    <link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Atelance Verify" />
+    <meta property="og:title" content="Atelance Verify — Dosyanı doğrula. Farkları gör." />
+    <meta
+      property="og:description"
+      content="Dosyaları incele, klasörleri karşılaştır ve Git değişikliklerini tarayıcında gör. Dosyaların sunucuya yüklenmez."
+    />
+    <meta property="og:url" content="https://verify.atelance.com/tr/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css?v=1.2.0" />
+    <script defer="" src="/review-engine.js?v=1.2.0"></script>
+    <script defer="" src="/review.js?v=1.2.0"></script>
+    <script defer="" src="/motion.js"></script>
+    <noscript
+      ><style>
+        #try-example,
+        #motion,
+        .menu {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip" href="#main">İçeriğe geç</a>
+    <div class="shell">
+      <header class="nav">
+        <a class="brand" href="/tr/" dir="ltr" aria-label="Atelance Verify"
+          ><img src="/icon.svg" alt="" width="35" height="34" /><span
+            >Atelance <strong>Verify</strong></span
+          ></a
+        >
+        <nav class="nav-links" id="links">
+          <a href="#features">Özellikler</a><a href="#start">Komut satırı</a
+          ><a href="https://github.com/atelanceofficial/atelance-verify"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-github">
+              <path
+                d="M9 21v-3.5q0-1 .7-1.7C5 15.2 3 13 3 9q0-2 1.6-3.5Q4 4 4.8 2q2 0 4 1.5 3-.9 6.4 0Q17 2 19.2 2q.8 2 .2 3.5Q21 7 21 9q0 6-6.7 6.8.7.7.7 2V21M9 19q-4 1-5-1.5L2 16"
+              ></path></svg
+            >GitHub<svg aria-hidden="true" viewBox="0 0 24 24" class="i-external">
+              <path d="M6 18 18 6M7 6h11v11"></path></svg
+          ></a>
+        </nav>
+        <details class="language">
+          <summary>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="12" r="9"></circle>
+              <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+              <path d="M3 12h18"></path></svg
+            ><span class="sr">Dil: </span><bdi>Türkçe</bdi
+            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-down"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="language-menu">
+            <a href="/" lang="en" hreflang="en" dir="ltr">English<span aria-hidden="true"></span></a
+            ><a href="/tr/" lang="tr" hreflang="tr" dir="ltr" aria-current="page"
+              >Türkçe<span aria-hidden="true">✓</span></a
+            ><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch<span aria-hidden="true"></span></a
+            ><a href="/fr/" lang="fr" hreflang="fr" dir="ltr">Français<span aria-hidden="true"></span></a
+            ><a href="/es/" lang="es" hreflang="es" dir="ltr">Español<span aria-hidden="true"></span></a
+            ><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr"
+              >简体中文<span aria-hidden="true"></span></a
+            ><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية<span aria-hidden="true"></span></a>
+          </div>
+        </details>
+        <button class="menu" aria-label="Menü" aria-controls="links" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="i-menu">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+      </header>
+      <main id="main">
+        <section class="hero">
+          <div class="scene" aria-hidden="true"><canvas></canvas></div>
+          <div class="hero-copy">
+            <div class="eyebrow"><i></i>Yerel çalışır<bdi>v1.2.0</bdi></div>
+            <h1>Dosyanı doğrula. <span>Farkları gör.</span></h1>
+            <p>
+              Dosyaları incele, klasörleri karşılaştır ve Git değişikliklerini tarayıcında gör. Dosyaların
+              sunucuya yüklenmez.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="#review"
+                >İncelemeye başla<svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
+                  <path d="M12 4v16m-7-7 7 7 7-7"></path></svg
+              ></a>
+              <button class="button secondary" id="try-example">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play">
+                  <path d="M7 4 20 12 7 20Z"></path></svg
+                >Örneği dene
+              </button>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <img src="/shield.webp" alt="" width="720" height="720" fetchpriority="high" />
+          </div>
+          <button id="motion" aria-pressed="false" aria-label="Hareketi duraklat" title="Hareketi duraklat">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-pause"><path d="M9 5v14m6-14v14"></path></svg
+            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-play">
+              <path d="M7 4 20 12 7 20Z"></path>
+            </svg>
+          </button>
+        </section>
 
-  <noscript><p class="notice">Bu aracı kullanmak için JavaScript’i aç. <a href="#start">Komut satırıyla inceleme</a></p></noscript>
+        <section class="section review-workspace" id="review" tabindex="-1" aria-labelledby="review-title">
+          <h2 class="sr" id="review-title">İncelemeye başla</h2>
 
-  <div id="review-controls" hidden>
-    <div class="review-modes" role="group" aria-label="Ne yapmak istiyorsun?">
-      <button type="button" class="button secondary" id="mode-single" aria-pressed="true" aria-controls="single-panel">Tek dosya</button>
-      <button type="button" class="button secondary" id="mode-files" aria-pressed="false" aria-controls="files-panel">Dosya farkları</button>
-      <button type="button" class="button secondary" id="mode-folder" aria-pressed="false" aria-controls="folder-panel">Klasör farkları</button>
-      <button type="button" class="button secondary" id="mode-git" aria-pressed="false" aria-controls="git-panel">Git durumu</button>
-    </div>
+          <noscript
+            ><p class="notice">
+              Bu aracı kullanmak için JavaScript’i aç. <a href="#start">Komut satırıyla inceleme</a>
+            </p></noscript
+          >
 
-    <div class="review-panel" id="single-panel">
-      <p class="panel-description">Dosyanı seç. Sonuç burada açılır.</p>
-      <label class="file-box">
-        <span class="file-box-title">İncelenecek dosya</span>
-        <span class="file-choose" aria-hidden="true">Dosya seç</span>
-        <input type="file" id="single-file">
-      </label>
-    </div>
+          <div
+            id="review-controls"
+            hidden=""
+            data-drop-error="Klasörler için seçim düğmesini kullan. Buraya tek dosya bırak."
+            data-copied="Kopyalandı"
+            data-failed="Elle kopyala"
+          >
+            <div class="review-modes" role="group" aria-label="İncelemeye başla">
+              <button
+                type="button"
+                class="button secondary"
+                id="mode-single"
+                aria-pressed="true"
+                aria-controls="single-panel"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-single">
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h5"
+                  ></path></svg
+                ><span>Tek dosya</span>
+              </button>
+              <button
+                type="button"
+                class="button secondary"
+                id="mode-files"
+                aria-pressed="false"
+                aria-controls="files-panel"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-files">
+                  <path d="M5 8h13l-4-4M19 16H6l4 4"></path></svg
+                ><span>Dosyaları karşılaştır</span>
+              </button>
+              <button
+                type="button"
+                class="button secondary"
+                id="mode-folder"
+                aria-pressed="false"
+                aria-controls="folder-panel"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-folder">
+                  <path
+                    d="M3 5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10h18"
+                  ></path></svg
+                ><span>Klasörleri karşılaştır</span>
+              </button>
+              <button
+                type="button"
+                class="button secondary"
+                id="mode-git"
+                aria-pressed="false"
+                aria-controls="git-panel"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-git">
+                  <path
+                    d="M6 3v12m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12-12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 9q0 9-9 9"
+                  ></path></svg
+                ><span>Git değişiklikleri</span>
+              </button>
+            </div>
 
-    <div class="review-panel" id="files-panel" hidden>
-      <p class="panel-description">Eski ve yeni dosyaları seç. Aynı adlı dosyaların içeriği karşılaştırılır.</p>
-      <div class="folder-grid">
-        <label class="file-box">
-          <span class="file-box-title">Eski dosyalar</span>
-          <span class="file-choose" aria-hidden="true">Dosyaları seç</span>
-          <input id="files-old" type="file" multiple>
-        </label>
-        <label class="file-box">
-          <span class="file-box-title">Yeni dosyalar</span>
-          <span class="file-choose" aria-hidden="true">Dosyaları seç</span>
-          <input id="files-new" type="file" multiple>
-        </label>
-      </div>
-    </div>
+            <div class="review-panel" id="single-panel">
+              <label class="file-box drop"
+                ><span class="upload"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
+                ></span>
+                <span class="prompt">Dosyanı buraya bırak veya <strong>dosya seç</strong></span
+                ><small>Tüm dosya türleri <span>·</span> En fazla 64 MiB</small>
+                <input type="file" id="single-file" aria-label="dosya seç"
+              /></label>
+            </div>
 
-    <div class="review-panel" id="folder-panel" hidden>
-      <p class="panel-description">İki klasör seç. Alt klasörler dâhil hangi dosyaların eklendiğini, silindiğini veya değiştiğini gör.</p>
-      <div class="folder-grid">
-        <label class="file-box">
-          <span class="file-box-title">Eski klasör</span>
-          <span class="file-choose" aria-hidden="true">Klasör seç</span>
-          <input id="folder-old" type="file" webkitdirectory multiple>
-        </label>
-        <label class="file-box">
-          <span class="file-box-title">Yeni klasör</span>
-          <span class="file-choose" aria-hidden="true">Klasör seç</span>
-          <input id="folder-new" type="file" webkitdirectory multiple>
-        </label>
-      </div>
-    </div>
+            <div class="review-panel" id="files-panel" hidden="">
+              <p class="panel-description">
+                Eski ve yeni dosyaları seç. Aynı adlı dosyaların içeriği karşılaştırılır.
+              </p>
+              <div class="folder-grid">
+                <label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path>
+                  </svg>
+                  <span class="file-box-title">Eski dosyalar</span>
 
-    <div class="review-panel" id="git-panel" hidden>
-      <p class="panel-description">Git’te hangi dosyaların değiştiğini gör.</p>
-      <div class="git-source-switch" role="group" aria-label="Git bilgilerini nasıl eklemek istiyorsun?">
-        <button type="button" class="button secondary" id="git-source-text" aria-pressed="true" aria-controls="git-text-panel">Çıktıyı yapıştır</button>
-        <button type="button" class="button secondary" id="git-source-file" aria-pressed="false" aria-controls="git-file-panel">Dosyadan aç</button>
-      </div>
-      <div id="git-text-panel">
-        <label class="git-input-label" for="git-input">Git çıktısı veya Verify Git raporu (JSON)</label>
-        <textarea id="git-input" dir="ltr" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="8388608"></textarea>
-      </div>
-      <div id="git-file-panel" hidden>
-        <label class="file-box">
-          <span class="file-box-title">Git durum dosyası veya Verify Git raporu (JSON)</span>
-          <span class="file-choose" aria-hidden="true">Dosya seç</span>
-          <input type="file" id="git-file">
-        </label>
-      </div>
-      <details class="review-help">
-        <summary>Git çıktısını nasıl alırım?</summary>
-        <p>Terminali proje klasöründe aç. Aşağıdaki komutu çalıştır ve çıkan metni kutuya yapıştır.</p>
-        <div class="command git-command" dir="ltr">
-          <pre><code id="git-status-command">git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all</code></pre>
-          <button type="button" class="button secondary" id="copy-git-command">Komutu kopyala</button>
+                  <input id="files-old" type="file" multiple="" />
+                </label>
+                <label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path>
+                  </svg>
+                  <span class="file-box-title">Yeni dosyalar</span>
+
+                  <input id="files-new" type="file" multiple="" />
+                </label>
+              </div>
+            </div>
+
+            <div class="review-panel" id="folder-panel" hidden="">
+              <p class="panel-description">
+                İki klasör seç. Alt klasörler dâhil hangi dosyaların eklendiğini, silindiğini veya değiştiğini
+                gör.
+              </p>
+              <div class="folder-grid">
+                <label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path>
+                  </svg>
+                  <span class="file-box-title">Eski klasör</span>
+
+                  <input id="folder-old" type="file" webkitdirectory="" multiple="" />
+                </label>
+                <label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path>
+                  </svg>
+                  <span class="file-box-title">Yeni klasör</span>
+
+                  <input id="folder-new" type="file" webkitdirectory="" multiple="" />
+                </label>
+              </div>
+            </div>
+
+            <div class="review-panel" id="git-panel" hidden="">
+              <p class="panel-description">Git’te hangi dosyaların değiştiğini gör.</p>
+              <div
+                class="git-source-switch"
+                role="group"
+                aria-label="Git bilgilerini nasıl eklemek istiyorsun?"
+              >
+                <button
+                  type="button"
+                  class="button secondary"
+                  id="git-source-text"
+                  aria-pressed="true"
+                  aria-controls="git-text-panel"
+                >
+                  Çıktıyı yapıştır
+                </button>
+                <button
+                  type="button"
+                  class="button secondary"
+                  id="git-source-file"
+                  aria-pressed="false"
+                  aria-controls="git-file-panel"
+                >
+                  Dosyadan aç
+                </button>
+              </div>
+              <div id="git-text-panel">
+                <label class="git-input-label" for="git-input"
+                  >Git çıktısı veya Verify Git raporu (JSON)</label
+                >
+                <textarea
+                  id="git-input"
+                  dir="ltr"
+                  rows="5"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocapitalize="off"
+                ></textarea>
+              </div>
+              <div id="git-file-panel" hidden="">
+                <label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path>
+                  </svg>
+                  <span class="file-box-title">Git durum dosyası veya Verify Git raporu (JSON)</span>
+
+                  <input type="file" id="git-file" />
+                </label>
+              </div>
+              <details class="review-help">
+                <summary>Git çıktısını nasıl alırım?</summary>
+                <p>
+                  Terminali proje klasöründe aç. Aşağıdaki komutu çalıştır ve çıkan metni kutuya yapıştır.
+                </p>
+                <div class="command git-command" dir="ltr">
+                  <pre><code id="git-status-command">git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all</code></pre>
+                  <button type="button" class="button secondary" id="copy-git-command">Komutu kopyala</button>
+                </div>
+              </details>
+              <details class="review-help">
+                <summary>Git durum kodları ne demek?</summary>
+                <p>
+                  İlk karakter, <code>git add</code> ile hazırladığın değişikliği gösterir. İkinci karakter,
+                  çalışma klasöründeki değişikliği gösterir.
+                </p>
+                <p>
+                  M değişti, A eklendi, D silindi, T türü değişti, U çakışma var, ?? Git henüz izlemiyor.
+                  Nokta, o konumda değişiklik olmadığını gösterir.
+                </p>
+              </details>
+            </div>
+
+            <div class="actions review-actions">
+              <button type="button" class="button primary" id="run-review">Dosyayı incele</button>
+
+              <button type="button" class="button secondary" id="clear-review">Seçimleri temizle</button>
+            </div>
+            <p id="review-message" role="status" aria-live="polite"></p>
+            <div class="privacy">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="i-lock">
+                <path
+                  d="M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 5v2"
+                ></path></svg
+              >Dosyaların cihazında kalır
+            </div>
+            <details class="limits-help">
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-info">
+                  <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v5m0-9v.3"></path></svg
+                >Kontroller ve sınırlar<svg aria-hidden="true" viewBox="0 0 24 24" class="i-down">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </summary>
+              <p class="panel-description">
+                Verify dosyanın SHA-256 değerini hesaplar ve tanıdığı dosya imzalarını uzantıyla
+                karşılaştırır.
+              </p>
+              <ul>
+                <li>
+                  Her dosya en çok 64 MiB olabilir. Satır sayısı, JSON biçimi ve Git çakışmaları en çok 4 MiB
+                  boyutundaki UTF-8 metin dosyalarında kontrol edilir.
+                </li>
+                <li>
+                  Karşılaştırma sınırı toplam 512 MiB ve 10.000 dosya yoludur. Klasör içindeki dosyalar aynı
+                  konumdaysa eşleşir. ZIP arşivleri tek dosya olarak karşılaştırılır.
+                </li>
+                <li>Klasör seçimi tarayıcıya bağlıdır. Boş klasörler raporda görünmez.</li>
+                <li>
+                  Git çıktısı veya raporu en çok 8 MiB olabilir. Sonuçta yalnızca bu listedeki dosyalar
+                  görünür.
+                </li>
+              </ul>
+            </details>
+
+            <div class="review-results" id="review-result" hidden="">
+              <div class="review-result-top">
+                <h3 id="result-title"></h3>
+                <div class="review-result-downloads" role="group" aria-label="Raporu kaydet">
+                  <button type="button" class="button secondary" id="save-readable-report">
+                    Metin indir (.txt)
+                  </button>
+                  <button type="button" class="button secondary" id="save-report">JSON indir</button>
+                </div>
+              </div>
+              <p id="example-notice" class="notice" hidden="">Örnek rapor</p>
+              <div id="single-details" hidden=""></div>
+              <div id="checksum" hidden="">
+                <button class="button secondary" id="copy-hash">SHA-256’yı kopyala</button
+                ><label for="expected">Beklenen SHA-256</label
+                ><input
+                  id="expected"
+                  type="text"
+                  dir="ltr"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="256"
+                  placeholder="SHA-256"
+                /><output
+                  id="match"
+                  for="expected"
+                  data-invalid="64 onaltılık karakter gir"
+                  data-match="Özetler eşleşiyor"
+                  data-mismatch="Özetler eşleşmiyor"
+                ></output>
+              </div>
+              <p class="notice">
+                Verify test çalıştırmaz. Rapor, kodun doğru veya güvenli çalıştığını göstermez.
+              </p>
+              <div id="comparison-details">
+                <div class="metrics">
+                  <div>
+                    <span id="changed-count">0</span>
+                    <p>Değişen dosya</p>
+                  </div>
+                  <div>
+                    <span id="finding-count">0</span>
+                    <p>Kontrol önerisi</p>
+                  </div>
+                </div>
+                <p id="excluded-count" class="fine"></p>
+                <div id="finding-list"></div>
+                <div id="filters" hidden="">
+                  <input
+                    type="search"
+                    id="search"
+                    placeholder="Dosya yollarında ara"
+                    aria-label="Dosya yollarında ara"
+                    autocomplete="off"
+                    spellcheck="false"
+                  /><select id="status-filter" aria-label="Tüm durumlar">
+                    <option value="">Tüm durumlar</option></select
+                  ><output id="matches"></output>
+                </div>
+                <div class="review-table-wrap">
+                  <table class="review-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Durum</th>
+                        <th scope="col">Dosya yolu</th>
+                      </tr>
+                    </thead>
+                    <tbody id="changed-list"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="section" id="features">
+          <h2>Verify ne yapar?</h2>
+          <div class="cards">
+            <article class="feature">
+              <div class="number">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-files">
+                  <path d="M5 8h13l-4-4M19 16H6l4 4"></path>
+                </svg>
+              </div>
+              <h3>Parmak izini doğrula</h3>
+              <p>
+                Dosyanın SHA-256 değerini güvenilir bir kaynaktaki değerle karşılaştır. Eşleşme dosya
+                içeriğinin aynı olduğunu gösterir, güvenliğini garanti etmez.
+              </p>
+            </article>
+            <article class="feature">
+              <div class="number">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-git">
+                  <path
+                    d="M6 3v12m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12-12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 9q0 9-9 9"
+                  ></path>
+                </svg>
+              </div>
+              <h3>Satırları karşılaştır</h3>
+              <p>
+                Değişen dosyayı açıp eklenen ve silinen satırları gör. Her iki dosya da UTF-8 metni olmalı ve
+                256 KiB ile 1.000 satırı geçmemeli.
+              </p>
+            </article>
+            <article class="feature">
+              <div class="number">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-single">
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h5"
+                  ></path>
+                </svg>
+              </div>
+              <h3>Raporunu kaydet</h3>
+              <p>
+                Dosya yolunda ara, duruma göre filtrele ve tam raporu TXT veya JSON olarak indir. Satır
+                önizlemeleri rapora eklenmez.
+              </p>
+              <a class="button secondary" href="/demo-tr.html"
+                >Örnek rapor
+                <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M6 18 18 6M7 6h11v11" /></svg
+              ></a>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="start">
+          <h2>Terminalde rapor oluştur</h2>
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">01</span>
+              <h3>Python ve Git’i kur</h3>
+              <p>Python 3.10 veya daha yeni bir sürüm gerekir.</p>
+              <div class="step-links">
+                <a href="https://www.python.org/downloads/">Python</a
+                ><a href="https://git-scm.com/downloads">Git</a>
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">02</span>
+              <h3>Verify’ı indir</h3>
+              <p>ZIP dosyasını aç ve Verify klasöründe terminali başlat.</p>
+              <div class="step-links">
+                <a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip"
+                  >Kaynak kodu indir</a
+                >
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">03</span>
+              <h3>Komutu çalıştır</h3>
+              <p>Komuttaki <code>/path/to/project</code> yerine proje klasörünün yolunu yaz.</p>
+            </article>
+          </div>
+          <div class="command" dir="ltr">
+            <span aria-hidden="true">›</span>
+            <pre><code>python -m atelance_verify --repo "/path/to/project" --format html --output review.html --lang tr</code></pre>
+            <button class="button secondary" id="copy-cli" dir="auto">Komutu kopyala</button>
+          </div>
+          <p class="guide">
+            <code>review.html</code> dosyasını tarayıcıda aç. Raporu, incelediğin klasörün dışında sakla.
+            <code>python</code> çalışmazsa <code>python3</code> veya <code>py</code> komutunu dene.
+            <a href="https://github.com/atelanceofficial/atelance-verify#try-it">Ayrıntılı rehber</a>
+          </p>
+        </section>
+        <section class="section limits">
+          <div>
+            <h2>Raporu paylaşmadan önce</h2>
+            <p>
+              Verify seçtiğin dosyaları tarayıcında işler. Git incelemesinde yalnızca verdiğin çıktıyı veya
+              JSON raporunu kullanır. Rapor proje klasöründeki dosya adlarını ve yollarını içerebilir.
+              Paylaşmadan önce bunları kontrol et.
+            </p>
+            <a
+              class="button secondary"
+              href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md"
+              >Güvenlik politikası
+              <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+          </div>
+          <div class="monogram" aria-hidden="true"><img src="/icon.svg" width="112" alt="" /></div>
+        </section>
+      </main>
+      <footer>
+        <div>
+          <a class="brand footer-brand" href="https://atelance.com" dir="ltr"
+            ><img src="/icon.svg" alt="" width="35" height="34" /><span
+              >Atelance <strong>Verify</strong></span
+            ></a
+          >
+          <p>Ücretsiz ve açık kaynaklı.</p>
+          <p class="fine">Atelance tarafından geliştirildi · Apache 2.0</p>
         </div>
-      </details>
-      <details class="review-help">
-        <summary>Git durum kodları ne demek?</summary>
-        <p>İlk karakter, <code>git add</code> ile hazırladığın değişikliği gösterir. İkinci karakter, çalışma klasöründeki değişikliği gösterir.</p>
-        <p>M değişti, A eklendi, D silindi, T türü değişti, U çakışma var, ?? Git henüz izlemiyor. Nokta, o konumda değişiklik olmadığını gösterir.</p>
-      </details>
-    </div>
-
-    <div class="actions review-actions">
-      <button type="button" class="button primary" id="run-review">Dosyayı incele</button>
-      <button type="button" class="button secondary" id="try-example">Örnek raporu gör</button>
-      <button type="button" class="button secondary" id="clear-review">Seçimleri temizle</button>
-    </div>
-    <p id="review-message" role="status" aria-live="polite"></p>
-
-    <details class="review-help">
-      <summary>Dosya sınırları</summary>
-      <ul>
-        <li>Her dosya en çok 64 MiB olabilir. Satır sayısı, JSON biçimi ve Git çakışmaları en çok 4 MiB boyutundaki UTF-8 metin dosyalarında kontrol edilir.</li>
-        <li>Karşılaştırma sınırı toplam 512 MiB ve 10.000 dosya yoludur. Klasör içindeki dosyalar aynı konumdaysa eşleşir. ZIP arşivleri tek dosya olarak karşılaştırılır.</li>
-        <li>Klasör seçimi tarayıcıya bağlıdır. Boş klasörler raporda görünmez.</li>
-        <li>Git çıktısı veya raporu en çok 8 MiB olabilir. Sonuçta yalnızca bu listedeki dosyalar görünür.</li>
-      </ul>
-    </details>
-
-    <div class="review-results" id="review-result" hidden>
-      <div class="review-result-top">
-        <h3 id="result-title"></h3>
-        <div class="review-result-downloads" role="group" aria-label="Raporu kaydet">
-          <button type="button" class="button secondary" id="save-readable-report">Metin indir (.txt)</button>
-          <button type="button" class="button secondary" id="save-report">JSON indir</button>
+        <div class="footer-links">
+          <a href="https://atelance.com">Atelance</a
+          ><a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a
+          ><a href="https://github.com/atelanceofficial/atelance-verify/issues">Geri bildirim</a>
         </div>
-      </div>
-      <p id="example-notice" class="notice" hidden>Örnek rapor</p>
-      <div id="single-details" hidden></div>
-      <p class="notice">Verify test çalıştırmaz. Rapor, kodun doğru veya güvenli çalıştığını göstermez.</p>
-      <div id="comparison-details">
-        <div class="metrics">
-          <div><span id="changed-count">0</span><p>Değişen dosya</p></div>
-          <div><span id="finding-count">0</span><p>Kontrol önerisi</p></div>
-        </div>
-        <p id="excluded-count" class="fine"></p>
-        <div id="finding-list"></div>
-        <div class="review-table-wrap">
-          <table class="review-table">
-            <thead><tr><th scope="col">Durum</th><th scope="col">Dosya yolu</th></tr></thead>
-            <tbody id="changed-list"></tbody>
-          </table>
-        </div>
-      </div>
+      </footer>
     </div>
-  </div>
-</section>
-<section class="section" id="features"><h2>Verify ne yapar?</h2><div class="cards"><article class="feature"><div class="number">01<span aria-hidden="true">✳</span></div><h3>Değişen dosyaları gösterir</h3><p>Hangi dosyaların eklendiğini, silindiğini veya değiştiğini listeler.</p></article><article class="feature"><div class="number">02<span aria-hidden="true">✳</span></div><h3>Neye bakacağını söyler</h3><p>Örneğin bir test dosyası silindiyse, hangi dosyayı kontrol edeceğini gösterir.</p></article><article class="feature"><div class="number">03<span aria-hidden="true">✳</span></div><h3>Raporu indirmeni sağlar</h3><p>Sonuçları ekranda okuyabilir veya JSON dosyası olarak kaydedebilirsin.</p></article></div></section>
-<section class="section" id="start"><h2>Terminalde rapor oluştur</h2><div class="steps"><article class="step"><span class="step-num">01</span><h3>Python ve Git’i kur</h3><p>Python 3.10 veya daha yeni bir sürüm gerekir.</p><div class="step-links"><a href="https://www.python.org/downloads/">Python</a><a href="https://git-scm.com/downloads">Git</a></div></article><article class="step"><span class="step-num">02</span><h3>Verify’ı indir</h3><p>ZIP dosyasını aç ve Verify klasöründe terminali başlat.</p><div class="step-links"><a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip">Kaynak kodu indir</a></div></article><article class="step"><span class="step-num">03</span><h3>Komutu çalıştır</h3><p>Komuttaki <code>/path/to/project</code> yerine proje klasörünün yolunu yaz.</p></article></div><div class="command" dir="ltr"><span aria-hidden="true">›</span><pre><code>python -m atelance_verify --repo "/path/to/project" --format html --output review.html --lang tr</code></pre></div><p class="guide"><code>review.html</code> dosyasını tarayıcıda aç. Raporu, incelediğin klasörün dışında sakla. <code>python</code> çalışmazsa <code>python3</code> veya <code>py</code> komutunu dene. <a href="https://github.com/atelanceofficial/atelance-verify#try-it">Ayrıntılı rehber</a></p></section>
-<section class="section limits"><div><h2>Raporu paylaşmadan önce</h2><p>Rapor proje klasöründeki dosya adlarını ve yollarını içerebilir. Paylaşmadan önce bunları kontrol et.</p><a class="button secondary" href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md">Güvenlik politikası <span aria-hidden="true">↗</span></a></div><div class="monogram" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" stroke="currentColor" opacity=".45"/><path d="M10 11l8 19 13-20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="29" r="1.6" fill="currentColor"/></svg></div></section>
-</main><footer><div><a class="brand footer-brand" href="https://atelance.com" dir="ltr"><span>Verify<span class="dot">.</span><span class="brand-slash">/ </span><span class="brand-product">Atelance.com</span></span></a><p>Ücretsiz ve açık kaynaklı.</p><p class="fine">Atelance tarafından geliştirildi · Apache 2.0</p></div><div class="footer-links"><a href="https://atelance.com">Atelance</a><a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a><a href="https://github.com/atelanceofficial/atelance-verify/issues">Geri bildirim</a></div></footer>
-</div></body></html>
+  </body>
+</html>

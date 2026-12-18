@@ -6,7 +6,12 @@ AI coding assistants can make changes faster than people can review them. Atelan
 
 **v0.2.0 · Early preview · Apache 2.0 · English / Türkçe**
 
-## Browser tool v1.1.0
+## Browser tool v1.2.0
+
+- Drop a file or use the file picker. Copy its SHA-256 fingerprint or compare it with a trusted 64-digit hexadecimal digest. Matching a hash does not establish safety.
+- Compare files or folders and expand a modified path to preview added and removed lines. The local preview supports readable UTF-8 files up to 256 KiB and 1,000 lines each. It preserves line endings and is excluded from exports.
+- Search changed paths, filter by status and page through 100 entries at a time. TXT and JSON downloads include the entire report regardless of filters.
+- Motion pauses offscreen and respects reduced-motion preferences. The pause button also works independently.
 
 Single-file mode accepts any file type up to 64 MiB, computes SHA-256, recognizes selected magic-byte signatures, checks extension mismatches, and checks UTF-8 text up to 4 MiB for line count, JSON syntax (for .json), and possible merge markers. It does not unpack archives, validate whole documents, scan malware, run code or infer changes from a single version. All processing is local.
 
@@ -63,7 +68,7 @@ The paths are evidence from Git status, not AI-generated guesses.
 
 Use `--format json` for integrations. Exit codes: `0` on a completed review; `1` when `--fail-on-findings` is enabled and at least one finding exists; `2` on an input, Git or output error. JSON adds a `review_mode` field; existing fields remain. Findings are advisory, not proof of defects. No automatic blocking is enabled by default.
 
-Run the included tests with `python -m unittest discover -s tests -v`.
+Run the CLI tests with `python -m unittest discover -s tests -v` and the browser engine tests with `node tests/browser-engine.test.cjs` (Node 20+). See [site checks](SITE_DEPLOYMENT.md) for the optional browser suite.
 
 ## Scope and privacy
 

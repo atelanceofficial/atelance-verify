@@ -102,8 +102,13 @@ const formCopy = {
  const readableDownload = $("save-readable-report");
  const gitText = $("git-input");
  const gitFile = $("git-file");
- const gitSourceIds = ["git-source-text", "git-source-file", "git-text-panel", "git-file-panel"];
- const hasGitSourceSwitch = gitSourceIds.every(id => $(id));
+ const search = $("search");
+ const statusFilter = $("status-filter");
+ const expected = $("expected");
+ const match = $("match");
+ const copyHash = $("copy-hash");
+ const copyLabel = copyHash.textContent;
+ const clear = $("clear-review");
  const number = new Intl.NumberFormat(formCopy[lang] ? lang : "en", {maximumFractionDigits: 1});
  const lockable = [...pickers, gitText, ...modeNames.map(value => $(`mode-${value}`)),
   ...["try-example", "clear-review", "save-report", "save-readable-report", "git-source-text", "git-source-file", "copy-git-command"].map($).filter(Boolean)];
@@ -116,14 +121,14 @@ const formCopy = {
   if (mode === "single") return singleFile.files.length ? "" : q[2];
   if (mode === "files") return $("files-old").files.length && $("files-new").files.length ? "" : copy.missingFiles;
   if (mode === "folder") return $("folder-old").files.length && $("folder-new").files.length ? "" : copy.missingFolders;
-  if (hasGitSourceSwitch) {
-   if (gitSource === "file") return gitFile.files.length ? "" : (copy.missingGitFile || copy.missingGit);
-   return /\S/.test(gitText.value) ? "" : (copy.missingGitText || copy.missingGit);
-  }
-  return gitFile.files.length || /\S/.test(gitText.value) ? "" : copy.missingGit;
+  if (gitSource === "file") return gitFile.files.length ? "" : (copy.missingGitFile || copy.missingGit);
+  return /\S/.test(gitText.value) ? "" : (copy.missingGitText || copy.missingGit);
  }
 
  function updateAction(missing = missingInput()) {
+  const automatic = mode === "single" || (mode === "git" && gitSource === "file");
+  run.hidden = automatic && Boolean(missing || result || busy);
+  clear.hidden = !result && !busy && !pickers.some(input => input.files.length) && !gitText.value;
   run.disabled = busy || Boolean(missing);
   run.textContent = busy ? a[17] : actions[mode];
  }
@@ -137,7 +142,15 @@ const formCopy = {
 
  function clearResult() {
   result = null;
+  filtered = [];
+  versions = null;
   resultPanel.hidden = true;
+  $("single-details").replaceChildren();
+  $("checksum").hidden = true;
+  expected.value = search.value = match.textContent = "";
+  copyHash.textContent = copyLabel;
+  statusFilter.length = 1;
+  $("matches").textContent = "";
   message.textContent = "";
   message.removeAttribute("data-error");
   $("finding-list").replaceChildren();
@@ -147,7 +160,7 @@ const formCopy = {
   clearResult();
   const missing = missingInput();
   updateAction(missing);
-  message.textContent = missing;
+  message.textContent = missing && !run.hidden ? missing : "";
  }
 
  function setMode(value) {
@@ -162,11 +175,9 @@ const formCopy = {
 
  function setGitSource(value) {
   gitSource = value;
-  if (hasGitSourceSwitch) {
-   for (const name of ["text", "file"]) {
+  for (const name of ["text", "file"]) {
     $(`git-source-${name}`).setAttribute("aria-pressed", String(name === value));
     $(`git-${name}-panel`).hidden = name !== value;
-   }
   }
   inputChanged();
  }
@@ -200,17 +211,176 @@ const formCopy = {
  function elem(tag,value,cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;}
  function render(changes,source,example=false,excluded=0){
   $("single-details").hidden=true;$("comparison-details").hidden=false;
-  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.1.0",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
+  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.2.0",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
   $("result-title").textContent=source==="files"?b[4]:source==="folder"?a[21]:a[22];$("example-notice").hidden=!example;$("changed-count").textContent=String(rows.length);$("finding-count").textContent=String(findings.length);$("excluded-count").textContent=source==="folder"?a[23]+": "+excluded:"";
   const list=document.createDocumentFragment();
   const emptyMessage = source === "git" ? copy.unchangedGit : copy.unchangedFiles;
   if (!findings.length) list.append(elem("p", !rows.length && emptyMessage ? emptyMessage : a[15], "fine"));
-  for(const finding of result.findings){const card=elem("article",undefined,"review-finding"),title=elem("h4",finding.title),step=elem("p",finding.next_step),detail=elem("details"),summary=elem("summary",a[27]+" · "+finding.paths.length),ul=elem("ul");for(const path of finding.paths){const li=elem("li"),code=elem("code",E.visible(path));code.dir="ltr";li.append(code);ul.append(li);}detail.append(summary,ul);card.append(title,step,detail);list.append(card);}
+  for (const finding of result.findings) {
+   const card = elem("article", undefined, "review-finding");
+   const detail = elem("details");
+   const paths = elem("ul");
+   // Large Git imports can have thousands of paths across several findings.
+   // Create evidence nodes only while a finding is expanded.
+   detail.addEventListener("toggle", () => {
+    paths.replaceChildren();
+    if (!detail.open) return;
+    const items = document.createDocumentFragment();
+    for (const path of finding.paths) {
+     const li = elem("li");
+     const code = elem("code", E.visible(path));
+     code.dir = "ltr";
+     li.append(code);
+     items.append(li);
+    }
+    paths.append(items);
+   });
+   detail.append(elem("summary", a[27] + " · " + number.format(finding.paths.length)), paths);
+   card.append(elem("h4", finding.title), elem("p", finding.next_step), detail);
+   list.append(card);
+  }
   $("finding-list").replaceChildren(list);
-  const table=document.createDocumentFragment();for(const row of rows){const tr=elem("tr"),td=elem("td",statusLabel(row.status,source)),p=elem("td"),code=elem("code",E.visible(row.path));code.dir="ltr";p.append(code);tr.append(td,p);table.append(tr);}
-  $("changed-list").replaceChildren(table);
-  $("changed-list").closest(".review-table-wrap").hidden = !rows.length;
+  $("filters").hidden = !rows.length;
+  for (const status of new Set(rows.map(row => row.status))) {
+   statusFilter.add(new Option(statusLabel(status, source), status));
+  }
+  filterChanges();
  }
+
+ const labels = {
+  en: ["Show changed lines", "Preview unavailable. Use readable UTF-8 text up to 256 KiB and 1,000 lines per file.", "Previous page", "Next page"],
+  tr: ["Değişen satırları göster", "Önizleme açılamadı. Her dosya okunabilir UTF-8 metni olmalı ve 256 KiB ile 1.000 satırı geçmemeli.", "Önceki sayfa", "Sonraki sayfa"],
+  de: ["Geänderte Zeilen anzeigen", "Keine Vorschau. Nur lesbarer UTF-8-Text bis 256 KiB und 1.000 Zeilen pro Datei.", "Vorige Seite", "Nächste Seite"],
+  es: ["Mostrar líneas modificadas", "Vista previa no disponible. Usa texto UTF-8 legible de hasta 256 KiB y 1000 líneas por archivo.", "Página anterior", "Página siguiente"],
+  fr: ["Voir les lignes modifiées", "Aperçu indisponible. Utilisez du texte UTF-8 lisible de 256 Kio et 1 000 lignes maximum par fichier.", "Page précédente", "Page suivante"],
+  ar: ["عرض الأسطر المتغيرة", "المعاينة غير متاحة. استخدم نص UTF-8 قابلًا للقراءة بحجم أقصاه 256 KiB و1000 سطر لكل ملف.", "الصفحة السابقة", "الصفحة التالية"],
+  zh: ["查看更改的行", "无法预览。请使用可读的 UTF-8 文本，每个文件最多 256 KiB 和 1000 行。", "上一页", "下一页"]
+ }[lang];
+
+ // Keep file handles out of the serializable report. Read contents only on demand.
+ let versions = null;
+ function indexVersions(files) {
+  return new Map(files.map(file => [
+   mode === "folder" ? file.webkitRelativePath.split("/").slice(1).join("/") : file.name, file
+  ]));
+ }
+
+ function linePreview(path) {
+  const panel = elem("details", undefined, "diff");
+  const content = elem("div");
+  const summary = elem("summary", labels[0]);
+  panel.append(summary, content);
+  panel.addEventListener("toggle", async () => {
+   content.replaceChildren();
+   if (!panel.open || !panel.isConnected) return;
+   const output = elem("div", a[17]);
+   output.setAttribute("role","status");
+   content.append(output);
+   try {
+    const changes = await E.changedLines(versions[0].get(path), versions[1].get(path));
+    if (!output.isConnected) return;
+    const lines = document.createDocumentFragment();
+    for (const {sign, line, text} of changes) {
+     const row = elem("div", undefined, sign === "+" ? "added" : "deleted");
+     const ending = text.match(/(\r\n|\r|\n)$/)?.[0] || "";
+     const body = text.slice(0, text.length - ending.length);
+     row.append(elem("span", sign + line), elem("code", E.visible(body)),
+      elem("small", {"\r\n":"CRLF","\n":"LF","\r":"CR","":"EOF"}[ending]));
+     lines.append(row);
+    }
+    output.dir = "ltr";
+    output.replaceChildren(lines);
+   } catch {
+    output.textContent = labels[1];
+   }
+  });
+  return panel;
+ }
+
+ // Render a bounded page of rows. Filtering and downloads always use the full report.
+ const pageSize = 100;
+ let filtered = [];
+ let page = 0;
+ const previous = elem("button", "‹", "button secondary");
+ const next = elem("button", "›", "button secondary");
+ previous.type = next.type = "button";
+ $("filters").append(previous, next);
+ previous.addEventListener("click", () => { page--; showPage(); });
+ next.addEventListener("click", () => { page++; showPage(); });
+
+ function showPage() {
+  const start = page * pageSize;
+  const end = Math.min(filtered.length, start + pageSize);
+  const list = $("changed-list");
+  const table = document.createDocumentFragment();
+  for (const row of filtered.slice(start, end)) {
+   const tr = elem("tr");
+   const label = elem("td", statusLabel(row.status, result.source));
+   if (result.source === "git") label.dir = "ltr";
+   const cell = elem("td");
+   const code = elem("code", E.visible(row.path));
+   code.dir = "ltr";
+   cell.append(code);
+   if (versions && row.status === " M") cell.append(linePreview(row.path));
+   tr.append(label, cell);
+   table.append(tr);
+  }
+  list.replaceChildren(table);
+  list.closest(".review-table-wrap").hidden = !filtered.length;
+  list.closest(".review-table-wrap").scrollTop = 0;
+  const count = number.format(filtered.length);
+  const range = filtered.length > pageSize ? number.format(start+1) + "–" + number.format(end) + " / " : "";
+  $("matches").textContent = range + count + (filtered.length === result.changes.length ? "" : " / " + number.format(result.changes.length));
+  previous.hidden = next.hidden = filtered.length <= pageSize;
+  previous.disabled = page === 0;
+  next.disabled = end >= filtered.length;
+  previous.setAttribute("aria-label", labels[2]);
+  next.setAttribute("aria-label", labels[3]);
+ }
+
+ function filterChanges() {
+  if (!result?.changes) return;
+  const query = search.value.toLowerCase();
+  filtered = result.changes.filter(row =>
+   (!statusFilter.value || row.status === statusFilter.value) &&
+   (!query || E.visible(row.path).toLowerCase().includes(query)));
+  page = 0;
+  showPage();
+ }
+ search.addEventListener("input", filterChanges);
+ statusFilter.addEventListener("change", filterChanges);
+
+ expected.addEventListener("input", () => {
+  if (!result?.file) return;
+  const value = expected.value.trim().toLowerCase();
+  const state = !/^[0-9a-f]{64}$/.test(value) ? "invalid" :
+   value === result.file.sha256 ? "match" : "mismatch";
+  match.dataset.state = state;
+  match.textContent = value ? match.dataset[state] : "";
+ });
+ // Fall back to selecting the visible text if clipboard access is restricted.
+ function addCopyAction(button, getSource) {
+  const original = button.textContent;
+  let timer;
+  button.addEventListener("click", async () => {
+   const source = getSource();
+   if (!source) return;
+   try {
+    await navigator.clipboard.writeText(source.textContent.trim());
+    if (!source.isConnected) return;
+    button.textContent = controls.dataset.copied;
+   } catch {
+    if (!source.isConnected) return;
+    window.getSelection().selectAllChildren(source);
+    button.textContent = controls.dataset.failed;
+   }
+   clearTimeout(timer);
+   timer = setTimeout(() => { button.textContent = original; }, 2400);
+  });
+ }
+ addCopyAction(copyHash, () => $("single-details").querySelector("dd:last-child"));
+ addCopyAction($("copy-cli"), () => $("start").querySelector(".command code"));
+ addCopyAction($("copy-git-command"), () => $("git-status-command"));
 
  function statusLabel(status, source) {
   if (source === "git") return status.replace(/ /g, "·");
@@ -231,7 +401,7 @@ const formCopy = {
 function renderSingle(r){
  const lookup={empty:17,signature:19,json:21,conflict:23,json_unchecked:25,sensitive:27};
  const findings=r.findings.map(id=>({id,title:q[lookup[id]],next_step:q[lookup[id]+1]}));
- result={schema_version:"verify-single-1",version:"1.1.0",language:lang,source:"single",test_status:"not_run",file:{...r,findings:undefined},findings};
+ result={schema_version:"verify-single-1",version:"1.2.0",language:lang,source:"single",test_status:"not_run",file:{...r,findings:undefined},findings};
  $("result-title").textContent=q[3];$("example-notice").hidden=true;$("comparison-details").hidden=true;$("single-details").hidden=false;
  const box=$("single-details");box.replaceChildren();
  const dl=elem("dl",undefined,"single-facts");
@@ -242,8 +412,11 @@ function renderSingle(r){
  }
 
  function showResult() {
+  $("checksum").hidden = result.source !== "single";
+  clear.hidden = false;
   resultPanel.hidden = false;
   message.textContent = a[32];
+  updateAction();
   resultTitle.focus({preventScroll: true});
   resultPanel.scrollIntoView({block: "start", behavior: "instant"});
  }
@@ -296,49 +469,77 @@ function renderSingle(r){
   return hashBytes(await file.arrayBuffer());
  }
 
+ // Keep accidental drops from replacing the app. Never treat directories as files.
+ for (const event of ["dragover", "drop"]) {
+  window.addEventListener(event, e => {
+   if (e.dataTransfer.types.includes("Files")) e.preventDefault();
+  });
+ }
+ for (const input of pickers) {
+  const box = input.closest("label");
+  const folder = input.hasAttribute("webkitdirectory");
+  box.addEventListener("dragover", event => {
+   if (!event.dataTransfer.types.includes("Files")) return;
+   event.preventDefault();
+   event.dataTransfer.dropEffect = busy || folder ? "none" : "copy";
+   if (!busy && !folder) box.classList.add("over");
+  });
+  box.addEventListener("dragleave", event => {
+   if (!box.contains(event.relatedTarget)) box.classList.remove("over");
+  });
+  box.addEventListener("drop", event => {
+   event.preventDefault();
+   box.classList.remove("over");
+   if (busy || folder) return;
+   const {items,files} = event.dataTransfer;
+   if (!files.length || (!input.multiple && files.length !== 1) ||
+       Array.from(items).some(item => item.webkitGetAsEntry?.()?.isDirectory)) {
+    message.textContent = controls.dataset.dropError;
+    message.dataset.error = "true";
+    return;
+   }
+   input.files = files;
+   input.dispatchEvent(new Event("change"));
+  });
+ }
+
  const pickerFeedback = new Map(pickers.map(input => [input, addPickerFeedback(input)]));
  for (const input of pickers) {
   pickerFeedback.get(input)();
   input.addEventListener("change", () => {
-   if (!hasGitSourceSwitch && input === gitFile && gitFile.files.length) gitText.value = "";
    pickerFeedback.get(input)();
    inputChanged();
    if ((mode === "single" && input === singleFile) ||
-       (mode === "git" && input === gitFile && (!hasGitSourceSwitch || gitSource === "file"))) {
+       (mode === "git" && input === gitFile && gitSource === "file")) {
     runReview();
    }
   });
  }
 
- gitText.addEventListener("input", () => {
-  if (!hasGitSourceSwitch) {
-   gitFile.value = "";
-   pickerFeedback.get(gitFile)();
-  }
-  inputChanged();
- });
-
- for (const name of modeNames) $(`mode-${name}`).addEventListener("click", () => setMode(name));
- if (hasGitSourceSwitch) {
-  for (const name of ["file", "text"]) {
-   $(`git-source-${name}`).addEventListener("click", () => {
-    if (!busy && name !== gitSource) setGitSource(name);
-   });
-  }
+ function exceedsGitLimit(text) {
+  return text.length > E.BYTES || new TextEncoder().encode(text).length > E.BYTES;
  }
 
- const copyCommand = $("copy-git-command");
- const gitCommand = $("git-status-command");
- if (copyCommand && gitCommand) {
-  copyCommand.addEventListener("click", async () => {
-   let status;
-   try {
-    await navigator.clipboard.writeText(gitCommand.textContent.trim());
-    status = copy.commandCopied;
-   } catch {
-    status = copy.copyFailed;
-   }
-   if (mode === "git" && !busy) message.textContent = status;
+ gitText.addEventListener("paste", event => {
+  const pasted = event.clipboardData?.getData("text/plain");
+  if (!pasted) return;
+  const {value, selectionStart, selectionEnd} = gitText;
+  const combined = value.slice(0, selectionStart) + pasted + value.slice(selectionEnd);
+  // Reject oversized pastes before the browser lays out millions of characters.
+  if (exceedsGitLimit(combined)) {
+   event.preventDefault();
+   showError(copy.gitLimit || a[19]);
+   updateAction();
+   gitText.focus({preventScroll:true});
+  }
+ });
+ gitText.addEventListener("input", inputChanged);
+ for (const name of modeNames) {
+  $(`mode-${name}`).addEventListener("click", () => { if (mode !== name) setMode(name); });
+ }
+ for (const name of ["file", "text"]) {
+  $(`git-source-${name}`).addEventListener("click", () => {
+   if (!busy && name !== gitSource) setGitSource(name);
   });
  }
 
@@ -361,11 +562,15 @@ function renderSingle(r){
     const before = Array.from($(`${prefix}-old`).files);
     const after = Array.from($(`${prefix}-new`).files);
     const data = await E.compare(before, after, digest, mode);
+    versions = [indexVersions(before), indexVersions(after)];
     render(data.changes, mode, false, data.excluded);
    } else {
-    const file = hasGitSourceSwitch && gitSource === "text" ? null : gitFile.files[0];
+    const file = gitSource === "text" ? null : gitFile.files[0];
     if (file && file.size > E.BYTES) throw Error("limit");
     let input = gitText.value;
+    if (!file && exceedsGitLimit(input)) {
+     throw Error("limit");
+    }
     if (file) {
      const bytes = await file.arrayBuffer().catch(() => { throw Error("unreadable"); });
      input = new TextDecoder("utf-8", {fatal: true}).decode(bytes);
@@ -392,6 +597,7 @@ function renderSingle(r){
  $("try-example").addEventListener("click", () => {
   if (busy) return;
   setMode("git");
+  setGitSource("text");
   const example = " M src/checkout.ts\n D tests/checkout.test.ts\n M package.json\n?? docs/notes.md\n";
   render(E.parse(example), "git", true);
   showResult();
@@ -410,7 +616,7 @@ function renderSingle(r){
   if (result) downloadReport(JSON.stringify(result, null, 2) + "\n", "application/json", "verify-review.json");
  });
  readableDownload?.addEventListener("click", () => {
-  if (result) downloadReport("\uFEFF" + reportAsText(), "text/plain;charset=utf-8", "verify-rapor.txt");
+  if (result) downloadReport("\uFEFF" + reportAsText(), "text/plain;charset=utf-8", lang === "tr" ? "verify-rapor.txt" : "verify-review.txt");
  });
  setMode("single");controls.hidden=false;
 })();

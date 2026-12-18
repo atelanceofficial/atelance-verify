@@ -42,7 +42,47 @@ function makeEngine(){
  if(/^\.env(?:\.|$)/i.test(file.name)||/\.(?:pem|key|p12|pfx)$/i.test(file.name))findings.push("sensitive");
  return {name:file.name,size:bytes.length,sha256,format:format||"unknown",lines,json,text_checked:textChecked,findings};
 }
- return {parse,analyze,compare,visible,validate,inspect,MAX,BYTES};
+ // Bound both reads and the longest-common-subsequence matrix. Retain exact
+ // terminators so a CRLF conversion or missing final newline stays visible.
+ async function changedLines(before, after) {
+  async function read(file) {
+   if (file.size > 256 * 1024) limited();
+   const bytes = await file.arrayBuffer();
+   const text = new TextDecoder("utf-8", {fatal:true, ignoreBOM:true}).decode(bytes);
+   if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text)) fail();
+   const lines = [];
+   for (const match of text.matchAll(/[^\r\n]*(?:\r\n|[\r\n]|$)/g)) {
+    if (!match[0]) break;
+    if (lines.length === 1000) limited();
+    lines.push(match[0]);
+   }
+   return lines;
+  }
+  const [left, right] = await Promise.all([read(before), read(after)]);
+  const width = right.length + 1;
+  const lengths = new Uint16Array((left.length + 1) * width);
+  for (let i = left.length - 1; i >= 0; i--) {
+   for (let j = right.length - 1; j >= 0; j--) {
+    const k = i * width + j;
+    lengths[k] = left[i] === right[j] ? lengths[k+width+1]+1 : Math.max(lengths[k+1], lengths[k+width]);
+   }
+  }
+  const changes = [];
+  let i = 0, j = 0;
+  while (i < left.length || j < right.length) {
+   const k = i * width + j;
+   if (left[i] === right[j]) {
+    i++;
+    j++;
+   } else if (j === right.length || (i < left.length && lengths[k+width] >= lengths[k+1])) {
+    changes.push({sign:"-", line:i+1, text:left[i++]});
+   } else {
+    changes.push({sign:"+", line:j+1, text:right[j++]});
+   }
+  }
+  return changes;
+ }
+ return {parse,analyze,compare,visible,validate,inspect,changedLines,MAX,BYTES};
 }
 const VerifyEngine=makeEngine();
 if(typeof module!=="undefined")module.exports=VerifyEngine;

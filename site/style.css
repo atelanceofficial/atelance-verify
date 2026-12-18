@@ -2210,3 +2210,81 @@ footer p {
     transform: scaleY(0.05);
   }
 }
+
+/* Examples are ordinary locally inspected files. The native dialog provides
+   focus containment, Escape and return focus without a custom menu widget. */
+.example-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 10px 24px 12px;
+  border: 1px solid #384842;
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 35px 110px #0009;
+}
+.example-dialog::backdrop {
+  background: #030807bb;
+  backdrop-filter: blur(9px);
+}
+.example-dialog header,
+.example-choice {
+  display: flex;
+  align-items: center;
+}
+.example-dialog header {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 14px;
+}
+.example-dialog h2 {
+  font-size: 24px;
+  font-weight: 560;
+}
+.close-example {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  width: 40px;
+  height: 40px;
+  margin-inline-end: -6px;
+  border-radius: 50%;
+}
+.example-choice {
+  width: 100%;
+  min-height: 62px;
+  border-top: 1px solid var(--line);
+  text-align: start;
+  gap: 14px;
+  font-size: 16px;
+  letter-spacing: -0.018em;
+  font-weight: 480;
+  padding-block: 12px;
+}
+.example-choice > svg:first-child {
+  stroke: var(--mint);
+}
+.example-choice .glyph-error:first-child {
+  stroke: #ffb29f;
+}
+.example-choice .glyph-arrow {
+  width: 18px;
+  margin-inline-start: auto;
+  color: var(--muted);
+  transition: transform 0.22s;
+}
+.example-choice:hover,
+.close-example:hover {
+  color: var(--mint);
+}
+.example-choice:hover .glyph-arrow {
+  transform: translateX(4px);
+  color: var(--mint);
+}
+[dir="rtl"] .example-choice .glyph-arrow {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.paused) .example-dialog[open] {
+    animation: reveal 0.23s ease-out;
+  }
+}

@@ -450,34 +450,42 @@ const formCopy = {
 
  // The browser cannot interrupt File.arrayBuffer() or a module download.
  // Release the UI immediately and let readers discard any pending data.
- async function inspectSingle(file) {
+ async function inspectSingle(file, example) {
    inspection = new AbortController();
    const { signal } = inspection;
    const cancel = new Promise((_, reject) => {
      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
    });
+   async function read() {
+     if (example) {
+       const { exampleFile } = await import("/demo-file.mjs?v=1.3.0");
+       signal.throwIfAborted();
+       file = exampleFile(example);
+     }
+     return E.inspect(file, hashBytes, undefined, { pdf: readPdf, text: readText, signal });
+   }
    try {
-     const report = E.inspect(file, hashBytes, undefined, { pdf: readPdf, text: readText, signal });
-     return await Promise.race([report, cancel]);
+     return await Promise.race([read(), cancel]);
    } finally {
      inspection = null;
    }
  }
 
- function renderSingle({ findings: ids, ...file }) {
+ function renderSingle({ findings: ids, ...file }, example) {
    const findings = ids.map((id) => FileReport.finding(id, file));
    result = {
      schema_version: "verify-single-2",
      version: "1.3.0",
      language: lang,
      source: "single",
+     example: Boolean(example),
      test_status: "not_run",
      file,
      findings,
    };
    $("example-notice").hidden = $("comparison-details").hidden = true;
    $("new-file").hidden = $("single-details").hidden = false;
-   FileReport.render(file, findings, formatSize);
+   FileReport.render(file, findings, formatSize, example);
    // Keep Tab order consistent with the simpler, single-document layout.
    actionsRow.before(resultPanel);
    $("checksum").after(downloads);
@@ -622,16 +630,16 @@ const formCopy = {
  message.tabIndex = -1;
  run.setAttribute("aria-describedby", [run.getAttribute("aria-describedby"), message.id].filter(Boolean).join(" "));
 
- async function runReview() {
-   if (busy || missingInput()) return;
+ async function runReview(example = null) {
+   if (busy || (!example && missingInput())) return;
    clearResult();
    lock(true);
    message.textContent = a[17];
 
    try {
      if (mode === "single") {
-       const data = await inspectSingle(singleFile.files[0]);
-       renderSingle(data);
+       const data = await inspectSingle(singleFile.files[0], example);
+       renderSingle(data, example);
      } else if (mode === "files" || mode === "folder") {
        const prefix = mode === "files" ? "files" : "folder";
        const before = Array.from($(`${prefix}-old`).files);
@@ -685,17 +693,22 @@ const formCopy = {
    if (result) showResult();
  }
 
- run.addEventListener("click", runReview);
+ run.addEventListener("click", () => runReview());
  $("new-file").addEventListener("click", () => singleFile.click());
 
- $("try-example").addEventListener("click", () => {
+ function openExample(kind) {
    if (busy) return;
+   if (kind !== "git") {
+     setMode("single");
+     runReview(kind);
+     return;
+   }
    setMode("git");
    setGitSource("text");
    const example = " M src/checkout.ts\n D tests/checkout.test.ts\n M package.json\n?? docs/notes.md\n";
    render(E.parse(example), "git", true);
    showResult();
- });
+ }
 
  clear.addEventListener("click", () => {
    if (busy) {
@@ -725,5 +738,7 @@ const formCopy = {
        lang === "tr" ? "verify-rapor.txt" : "verify-review.txt",
      );
  });
- setMode("single");controls.hidden=false;
+ setMode("single");
+ controls.hidden = false;
+ FileReport.setupExamples(openExample);
 })();

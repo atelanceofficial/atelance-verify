@@ -10,6 +10,8 @@ AI coding assistants can make changes faster than people can review them. Atelan
 
 [Open Verify](https://verify.atelance.com/#review) in English, Turkish, German, French, Spanish, Simplified Chinese or Arabic. The static site processes selected files in your browser. It loads its own scripts, workers, artwork and fonts from the same origin. No file bytes, hashes or report data are uploaded.
 
+Use **Try an example** to review a sample PDF, valid JSON, a JSON syntax error or Git changes. The file examples are generated locally and inspected by the same readers as selected files. Example exports include `example: true`. A link such as `/tr/?example=pdf` opens the example report directly. Supported examples are `pdf`, `json`, `error` and `git`.
+
 ### One file
 
 Drop a file or select one up to 64 MiB. Verify reads its signature, checks common extension mismatches and computes SHA-256. Copy the fingerprint or compare it with a trusted 64-digit hexadecimal digest. Matching bytes do not establish safety.

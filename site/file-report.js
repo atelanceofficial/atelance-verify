@@ -5,6 +5,15 @@
 const FileReport = (() => {
   const labels = {
     tr: {
+      examples: {
+        choose: "Örnek seç",
+        close: "Kapat",
+        title: "Örnek rapor",
+        pdf: "PDF satır sayısı",
+        json: "Geçerli JSON",
+        error: "JSON hatasını bul",
+        git: "Git değişiklikleri",
+      },
       cancel: "İptal et",
       aborted: "İnceleme iptal edildi.",
       readable: "Metin içeren sayfalar",
@@ -69,6 +78,15 @@ const FileReport = (() => {
       size: "Boyut",
     },
     en: {
+      examples: {
+        choose: "Choose an example",
+        close: "Close",
+        title: "Example report",
+        pdf: "PDF line count",
+        json: "Valid JSON",
+        error: "Find a JSON error",
+        git: "Git changes",
+      },
       cancel: "Cancel",
       aborted: "Inspection canceled.",
       readable: "Pages with text",
@@ -130,6 +148,15 @@ const FileReport = (() => {
       size: "Size",
     },
     de: {
+      examples: {
+        choose: "Beispiel auswählen",
+        close: "Schließen",
+        title: "Beispielbericht",
+        pdf: "PDF-Zeilenzahl",
+        json: "Gültiges JSON",
+        error: "JSON-Fehler finden",
+        git: "Git-Änderungen",
+      },
       cancel: "Abbrechen",
       aborted: "Prüfung abgebrochen.",
       readable: "Seiten mit Text",
@@ -195,6 +222,15 @@ const FileReport = (() => {
       size: "Größe",
     },
     fr: {
+      examples: {
+        choose: "Choisir un exemple",
+        close: "Fermer",
+        title: "Rapport exemple",
+        pdf: "Lignes du PDF",
+        json: "JSON valide",
+        error: "Repérer une erreur JSON",
+        git: "Modifications Git",
+      },
       cancel: "Annuler",
       aborted: "Analyse annulée.",
       readable: "Pages avec texte",
@@ -259,6 +295,15 @@ const FileReport = (() => {
       size: "Taille",
     },
     es: {
+      examples: {
+        choose: "Elige un ejemplo",
+        close: "Cerrar",
+        title: "Informe de ejemplo",
+        pdf: "Líneas del PDF",
+        json: "JSON válido",
+        error: "Detectar un error JSON",
+        git: "Cambios en Git",
+      },
       cancel: "Cancelar",
       aborted: "Análisis cancelado.",
       readable: "Páginas con texto",
@@ -326,6 +371,15 @@ const FileReport = (() => {
       size: "Tamaño",
     },
     zh: {
+      examples: {
+        choose: "选择示例",
+        close: "关闭",
+        title: "示例报告",
+        pdf: "PDF 行数",
+        json: "有效 JSON",
+        error: "查找 JSON 错误",
+        git: "Git 更改",
+      },
       cancel: "取消",
       aborted: "已取消检查。",
       readable: "含文本的页数",
@@ -384,6 +438,15 @@ const FileReport = (() => {
       size: "大小",
     },
     ar: {
+      examples: {
+        choose: "اختر مثالاً",
+        close: "إغلاق",
+        title: "تقرير تجريبي",
+        pdf: "عدد أسطر PDF",
+        json: "ملف JSON صالح",
+        error: "العثور على خطأ JSON",
+        git: "تغييرات Git",
+      },
       cancel: "إلغاء",
       aborted: "تم إلغاء الفحص.",
       readable: "الصفحات التي تحتوي على نص",
@@ -457,6 +520,10 @@ const FileReport = (() => {
   const paths = {
     copy: "M9 9h12v12H9zM5 15H3V3h12v2",
     tick: "m5 12 4 4L19 6",
+    close: "M6 6l12 12M6 18 18 6",
+    arrow: "M4 12h16m-6-6 6 6-6 6",
+    git: "M6 4v11m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM21 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 9q0 9-9 9",
+    error: "M12 3 2 21h20L12 3Zm0 6v5m0 3v.2",
     lines: "M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h9",
     json: "M9 3H8a3 3 0 0 0-3 3v3q0 3-3 3 3 0 3 3v3a3 3 0 0 0 3 3h1m6 0h1a3 3 0 0 0 3-3v-3q0-3 3-3-3 0-3-3V6a3 3 0 0 0-3-3h-1",
     pages: "M5 2h10l4 4v16H5ZM14 2v5h5M9 11h6m-6 4h4",
@@ -610,7 +677,7 @@ const FileReport = (() => {
     });
     return panel;
   }
-  function render(file, findings, formatSize) {
+  function render(file, findings, formatSize, example) {
     const box = $("single-details");
     const info = describe(file);
     const identity = el("div", "identity");
@@ -658,13 +725,57 @@ const FileReport = (() => {
     }
 
     $("fingerprint").textContent = file.sha256;
-    $("result-title").replaceChildren(icon("tick"), t.title);
+    $("result-title").replaceChildren(icon("tick"), example ? t.examples.title : t.title);
   }
   function finding(id, file) {
     const [title, next_step] = t.findings[id];
     const hint = id === "json" && file.json_error ? t.hints[file.json_error.code] : null;
     return { id, title, next_step: hint || next_step };
   }
+  function setupExamples(onChoose) {
+    const open = $("try-example");
+    const dialog = el("dialog", "example-dialog");
+    const header = el("header");
+    const title = el("h2", "", t.examples.choose);
+    title.id = "choose-example";
+    dialog.setAttribute("aria-labelledby", title.id);
+    const close = el("button", "close-example");
+    close.type = "button";
+    close.setAttribute("aria-label", t.examples.close);
+    close.append(icon("close"));
+    close.addEventListener("click", () => dialog.close());
+    header.append(title, close);
+    dialog.append(header);
+    const examples = ["pdf", "json", "error", "git"];
+    for (const kind of examples) {
+      const item = el("button", "example-choice");
+      item.type = "button";
+      item.dataset.example = kind;
+      item.append(icon(kind === "pdf" ? "pages" : kind), t.examples[kind], icon("arrow"));
+      item.addEventListener("click", () => {
+        dialog.close();
+        onChoose(kind);
+      });
+      dialog.append(item);
+    }
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (
+        event.clientX < r.left ||
+        event.clientX > r.right ||
+        event.clientY < r.top ||
+        event.clientY > r.bottom
+      )
+        dialog.close();
+    });
+    document.body.append(dialog);
+    open.setAttribute("aria-haspopup", "dialog");
+    open.addEventListener("click", () => dialog.showModal());
+    const example = new URLSearchParams(location.search).get("example");
+    if (examples.includes(example)) onChoose(example);
+  }
+
   function init() {
     const newButton = $("new-file");
     newButton.append(icon("plus"), t.newFile);
@@ -676,6 +787,7 @@ const FileReport = (() => {
   }
   return {
     init,
+    setupExamples,
     facts,
     render,
     finding,

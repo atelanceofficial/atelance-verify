@@ -155,6 +155,11 @@ const errors = [],
       await l("#review-result").waitFor();
       assert.equal(await txt("#changed-count"), "1");
       await click("#try-example");
+      assert(await l(".example-dialog").isVisible());
+      await p.keyboard.press("Escape");
+      assert(await l(".example-dialog").isHidden());
+      await click("#try-example");
+      await click('[data-example="git"]');
       assert.equal(await txt("#changed-count"), "4");
       assert(await l("#example-notice").isVisible());
       await verify("Locale checks passed for " + (lang || "en"));
@@ -170,6 +175,25 @@ const errors = [],
       assert.equal(await p.evaluate(() => document.activeElement.id), "result-title");
       assert.equal(await p.evaluate(() => document.body.scrollWidth), 390);
     };
+    for (const [kind, status] of [
+      ["json", "valid"],
+      ["error", "invalid"],
+    ]) {
+      await click("#try-example");
+      await click('[data-example="' + kind + '"]');
+      await l("#checksum").waitFor();
+      const demo = JSON.parse(await download("#save-report"));
+      assert.equal(demo.example, true);
+      assert.equal(demo.file.json, status);
+      assert.equal(await txt("#result-title"), "Örnek rapor");
+    }
+    await p.goto(base + "tr/?example=pdf");
+    await l("#checksum").waitFor();
+    const sample = JSON.parse(await download("#save-report"));
+    assert.equal(sample.example, true);
+    assert.equal(sample.file.lines, 93);
+    assert.equal(sample.file.pages, 6);
+    assert.equal(await l("#single-file").inputValue(), "");
     const pages = [15, 21, 11, 0, 13, 27, 6];
     await single(pdfFile(pages));
     assert.equal(await txt(".measure-lines dd"), "≈ 93");
@@ -181,6 +205,8 @@ const errors = [],
     assert.deepEqual((await l(".distribution li bdi").allTextContents()).map(Number), pages);
     const exported = JSON.parse(await download("#save-report"));
     assert.equal(exported.schema_version, "verify-single-2");
+    assert.equal(exported.example, false);
+    assert.equal(await txt("#result-title"), "Dosya raporu");
     assert.equal(exported.file.pdf_status, "ok");
     assert.equal(exported.file.pages_with_text, 6);
     assert.equal(exported.file.lines_approximate, true);

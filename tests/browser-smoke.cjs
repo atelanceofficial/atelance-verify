@@ -90,18 +90,38 @@ const errors = [],
       await p.goto(base + lang);
       await p.setViewportSize({ width: lang ? 375 : 1280, height: 850 });
       await l("#review-controls").waitFor();
-      assert.equal(await l("#motion").getAttribute("aria-pressed"), "true");
+      // Reduced motion starts with the complete signature and no timeline.
+      const motion = l("#motion");
+      const expectAction = async (action) => {
+        assert.equal(await motion.getAttribute("data-action"), action);
+        const label = await motion.getAttribute("data-" + action);
+        assert(label);
+        assert.equal(await motion.getAttribute("aria-label"), label);
+      };
+      await expectAction("replay");
+      assert.equal(await count(".trace"), 0);
       assert(
-        await l(".brand img, .impression img").evaluateAll(
+        await l(".brand img, .art img").evaluateAll(
           (images) => images.length === 3 && images.every((img) => img.complete && img.naturalWidth > 0),
         ),
       );
-      const light = l(".wake .pulse").first();
-      assert.equal(await light.evaluate((el) => getComputedStyle(el).animationPlayState), "paused");
       await click("#motion");
-      assert.equal(await light.evaluate((el) => getComputedStyle(el).animationPlayState), "running");
+      await expectAction("pause");
+      const pen = l(".trace path").last();
+      await p.waitForFunction(() => document.querySelector(".trace path")?.getAnimations()[0]?.currentTime > 0);
       await click("#motion");
-      assert.equal(await light.evaluate((el) => getComputedStyle(el).animationPlayState), "paused");
+      await expectAction("resume");
+      assert.equal(await pen.evaluate((el) => el.getAnimations()[0].playState), "paused");
+      // A missing outline in the external SVG could otherwise leave an
+      // empty animation while the static image still passes its load check.
+      await p.waitForFunction(() => {
+        const letters = [...document.querySelectorAll(".trace use")];
+        return letters.length > 0 && letters.every((letter) => letter.getBBox().width > 0);
+      });
+      await click("#motion");
+      await expectAction("pause");
+      await l(".trace").waitFor({ state: "detached" });
+      await expectAction("replay");
       await click(".language summary");
       await p.keyboard.press("Escape");
       if (lang) {

@@ -6,7 +6,7 @@ AI coding assistants can make changes faster than people can review them. Atelan
 
 **v0.2.0 · Early preview · Apache 2.0 · English / Türkçe**
 
-## Browser tool v1.4.0
+## Browser tool v1.4.1
 
 [Open Verify](https://verify.atelance.com/#review) in English, Turkish, German, French, Spanish, Simplified Chinese or Arabic. The static site processes selected files in your browser. It loads its own scripts, workers, artwork and fonts from the same origin. No file bytes, hashes or report data are uploaded.
 
@@ -27,7 +27,8 @@ Drop a file or select one up to 64 MiB. Verify reads its signature, checks commo
 - Expand a modified path to view added and removed lines in UTF-8 text files up to 256 KiB and 1,000 lines each. Previews preserve line endings and stay out of exports.
 - Paste Git porcelain v1 status from `git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all`, select a UTF-8 NUL-separated status file, or use a Verify CLI JSON report. For paths that require quoting, use NUL-separated status or CLI JSON. Git input is supplied by the user and is not independently authenticated.
 - Filter by status, search by path and page through 100 rows at a time. TXT and JSON downloads include every path regardless of filters. Check names and paths before sharing a report. The comparison limits are 10,000 paths, 64 MiB per file, 512 MiB combined and 8 MiB of Git status input.
-- The motion control pauses the moving reflections and light trails. They pause when offscreen and start paused for visitors who prefer reduced motion.
+
+The Verify signature is drawn once. Use the adjacent control to pause, resume or replay the pen strokes. The animation pauses offscreen. Visitors who prefer reduced motion see the complete signature immediately and can play it on demand.
 
 Browser reports are advisory. Verify does not scan for malware, execute files or run tests. The CLI remains v0.2.0 with English and Turkish reports.
 

@@ -19,71 +19,145 @@
     toggleMenu(false);
   });
 
-  const hero = document.querySelector(".hero");
-  const impression = hero.querySelector(".impression");
-  const motion = document.getElementById("motion");
+  // The SVG remains legible without animation or JavaScript. Reuse the same
+  // artwork in an SVG mask so each pen stroke reveals the original outlines.
+  const art = document.querySelector(".art");
+  const button = document.getElementById("motion");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  // A family of curves fans out behind the two wing tips. Only the short
-  // light runs animate, so there is no per-frame path construction.
-  function drawWake(svg) {
-    const node = (tag, attrs) => {
-      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-      for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
-      return el;
-    };
-    const curves = node("g", { "stroke-width": 0.8, stroke: "#97ffae" });
-    const lights = node("g", { "stroke-width": 1.2, stroke: "#c4ffc4" });
-    for (let i = 0; i <= 30; i++) {
-      const t = i / 30;
-      const d = `M-20 ${225 + 340 * t} C268 ${485 - 165 * t} 478 ${490 - 10 * t} 715 ${285 + 80 * t} S888 ${18 + 310 * t} 1110 ${3 + 42 * t}`;
-      curves.append(node("path", { d, opacity: 0.16 - 0.11 * t }));
-      if (i % 10 === 0) {
-        const light = node("path", { d, class: "pulse", pathLength: 100, opacity: 0.55 - i * 0.009 });
-        light.style.animationDelay = -0.25 - i * 0.163 + "s";
-        lights.append(light);
-      }
-    }
-    svg.append(curves, lights);
-  }
-  drawWake(hero.querySelector(".wake"));
+  if (!Element.prototype.animate || !window.IntersectionObserver || !reduced.addEventListener) return;
 
-  let paused = reduced.matches;
+  // Each pen movement reveals one outline in signature.svg. A pen
+  // crossing the f or the tail of the y cannot reveal a later stroke.
+  // Values are outline id, centerline, width, duration and preceding lift.
+  const strokes = [
+    ["cap", "M46 91C1 110 1 64 45 31C132-34 63 165 94 165C121 165 201 4 248 5", 22, 630, 0],
+    [
+      "join",
+      "M110 155C144 160 190 129 191 113C192 98 165 112 156 134C139 176 196 154 219 112C229 94 217 99 216 109C215 120 224 117 237 108C256 95 218 148 233 148C239 148 254 134 263 122",
+      16,
+      425,
+      66,
+    ],
+    [
+      "stem",
+      "M275 102C268 103 243 156 266 142C297 123 368 22 337 49C305 77 272 178 277 178C284 178 315 118 342 110",
+      16,
+      416,
+      22,
+    ],
+    [
+      "tail",
+      "M348 102C337 115 319 169 360 120C384 91 384 97 370 126C349 170 305 235 284 209C268 190 338 158 458 146",
+      18,
+      435,
+      14,
+    ],
+    ["cross", "M286 109C308 97 363 87 444 82", 6, 160, 60],
+    ["dot", "M278 88Q280 78 288 77", 13, 74, 65],
+  ];
+
+  function svg(name, attrs) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  }
+
   let visible = false;
-  let frame;
+  let paused = false;
+  let animations = [];
 
-  function reset() {
-    cancelAnimationFrame(frame);
-    impression.style.removeProperty("--move-x");
-    impression.style.removeProperty("--move-y");
-  }
-  function sync() {
-    motion.setAttribute("aria-pressed", String(paused));
+  function update() {
+    const action = !animations.length ? "replay" : paused ? "resume" : "pause";
+    button.dataset.action = action;
+    button.title = button.dataset[action];
+    button.setAttribute("aria-label", button.title);
     document.documentElement.classList.toggle("paused", paused);
-    hero.classList.toggle("away", !visible || document.hidden);
-    if (paused) reset();
+    for (const animation of animations) {
+      // play() would rewind the letters already written before a pause.
+      if (animation.playState === "finished") continue;
+      if (paused || document.hidden || !visible) animation.pause();
+      else animation.play();
+    }
   }
-  hero.addEventListener("pointermove", (event) => {
-    if (paused || !visible || event.pointerType !== "mouse") return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const rect = hero.getBoundingClientRect();
-      impression.style.setProperty("--move-x", ((event.clientX - rect.left) / rect.width - 0.5) * 16 + "px");
-      impression.style.setProperty("--move-y", ((event.clientY - rect.top) / rect.height - 0.5) * 12 + "px");
+
+  function finish() {
+    for (const animation of animations) animation.cancel();
+    animations = [];
+    art.querySelector(".trace")?.remove();
+    paused = false;
+    update();
+  }
+
+  function write() {
+    const trace = svg("svg", { class: "trace", viewBox: "0 0 464 228" });
+    const source = art.querySelector("img").src;
+    const pigment = svg("linearGradient", {
+      id: "ink",
+      gradientUnits: "userSpaceOnUse",
+      x1: 32,
+      y1: 30,
+      x2: 124,
+      y2: 254,
     });
-  });
-  hero.addEventListener("pointerleave", reset);
-  motion.addEventListener("click", () => {
+    for (const [offset, color] of [
+      [0, "#ddf5df"],
+      [0.54, "#a7e9c1"],
+      [1, "#6ac399"],
+    ]) {
+      pigment.append(svg("stop", { offset, "stop-color": color }));
+    }
+    const defs = svg("defs", {});
+    defs.append(pigment);
+    trace.append(defs);
+    art.append(trace);
+    let delay = 0;
+    for (const [id, d, width, duration, lift] of strokes) {
+      const mask = svg("mask", {
+        id: "pen-" + id,
+        maskUnits: "userSpaceOnUse",
+        x: 0,
+        y: 0,
+        width: 464,
+        height: 228,
+      });
+      const path = svg("path", {
+        d,
+        stroke: "#fff",
+        "stroke-width": width,
+        "stroke-linecap": "round",
+        pathLength: 100,
+        "stroke-dasharray": "100 100",
+      });
+      mask.append(path);
+      defs.append(mask);
+      trace.append(svg("use", { href: source + "#" + id, mask: "url(#pen-" + id + ")", fill: "url(#ink)" }));
+      delay += lift;
+      const animation = path.animate(
+        { strokeDashoffset: [100, 0] },
+        { delay, duration, fill: "both", easing: "cubic-bezier(.32,.06,.48,1)" },
+      );
+      animations.push(animation);
+      delay += duration;
+    }
+    animations[animations.length - 1].onfinish = finish;
+    update();
+  }
+
+  button.addEventListener("click", () => {
+    if (!animations.length) return write();
     paused = !paused;
-    sync();
+    update();
   });
   reduced.addEventListener("change", () => {
-    paused = reduced.matches;
-    sync();
+    if (reduced.matches) finish();
   });
-  document.addEventListener("visibilitychange", sync);
+  document.addEventListener("visibilitychange", update);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    sync();
-  }).observe(hero);
-  sync();
+    update();
+  }).observe(art);
+
+  button.hidden = false;
+  if (reduced.matches) update();
+  else write();
 })();

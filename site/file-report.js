@@ -673,10 +673,14 @@ const FileReport = (() => {
   function printedDistribution(data) {
     const figure = el("figure", "print-chart");
     const graph = svg("svg", { viewBox: "0 0 654 111", "aria-hidden": "true" });
-    const step = 588 / data.length;
+    // Reserve a half-label on either edge. Rounding eight equally spaced
+    // indices could otherwise put localized labels on adjacent narrow bars.
+    const inset = 44;
+    const step = (654 - inset * 2) / data.length;
     const peak = Math.max(1, ...data);
-    const labels = Math.min(8, data.length);
-    const center = (i) => 33 + ((document.dir === "rtl" ? data.length - 1 - i : i) + 0.5) * step;
+    const stride = data.length <= 8 ? 1 : Math.ceil(78 / step);
+    const labels = 1 + Math.floor((data.length - 1) / stride);
+    const center = (i) => inset + ((document.dir === "rtl" ? data.length - 1 - i : i) + 0.5) * step;
     const top = (i) => 85 - (data[i] * 63) / peak;
     const bars = data.map((_, i) => `M${center(i).toFixed(2)} 85V${top(i).toFixed(2)}`).join("");
     graph.append(

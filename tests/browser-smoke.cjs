@@ -213,6 +213,26 @@ const errors = [],
     assert.equal(sample.file.lines, 93);
     assert.equal(sample.file.pages, 6);
     assert.equal(await l("#single-file").inputValue(), "");
+    // A label on every other column fits the Turkish page names. Check the
+    // actual glyph bounds so that fractional index rounding cannot overlap them.
+    await single(pdfFile(Array(14).fill(2)));
+    await p.emulateMedia({ media: "print" });
+    await p.evaluate(() => document.fonts.ready);
+    assert(
+      await l(".print-chart svg").evaluate((svg) => {
+        const labels = Array.from(svg.querySelectorAll("text:nth-of-type(odd)"), (node) => node.getBBox());
+        return (
+          labels.length >= 2 &&
+          labels.every(
+            (box, i) =>
+              box.x >= 0 &&
+              box.x + box.width <= svg.viewBox.baseVal.width &&
+              (i === 0 || labels[i - 1].x + labels[i - 1].width < box.x),
+          )
+        );
+      }),
+    );
+    await p.emulateMedia({ media: "screen" });
     const pages = [15, 21, 11, 0, 13, 27, 6];
     await single(pdfFile(pages));
     assert.equal(await txt(".measure-lines dd"), "≈ 93");

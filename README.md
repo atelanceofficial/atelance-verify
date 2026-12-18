@@ -6,16 +6,28 @@ AI coding assistants can make changes faster than people can review them. Atelan
 
 **v0.2.0 · Early preview · Apache 2.0 · English / Türkçe**
 
-## Browser tool v1.2.0
+## Browser tool v1.3.0
 
-- Drop a file or use the file picker. Copy its SHA-256 fingerprint or compare it with a trusted 64-digit hexadecimal digest. Matching a hash does not establish safety.
-- Compare files or folders and expand a modified path to preview added and removed lines. The local preview supports readable UTF-8 files up to 256 KiB and 1,000 lines each. It preserves line endings and is excluded from exports.
-- Search changed paths, filter by status and page through 100 entries at a time. TXT and JSON downloads include the entire report regardless of filters.
-- Motion pauses offscreen and respects reduced-motion preferences. The pause button also works independently.
+[Open Verify](https://verify.atelance.com/#review) in English, Turkish, German, French, Spanish, Simplified Chinese or Arabic. The static site processes selected files in your browser. It loads its own scripts, workers, artwork and fonts from the same origin. No file bytes, hashes or report data are uploaded.
 
-Single-file mode accepts any file type up to 64 MiB, computes SHA-256, recognizes selected magic-byte signatures, checks extension mismatches, and checks UTF-8 text up to 4 MiB for line count, JSON syntax (for .json), and possible merge markers. It does not unpack archives, validate whole documents, scan malware, run code or infer changes from a single version. All processing is local.
+### One file
 
-[Open Verify](https://verify.atelance.com/#review) in English, Turkish, German, French, Spanish, Simplified Chinese or Arabic. Compare two sets of individual files (any extension, matched by file name), two selected folders locally or review pasted Git porcelain v1 status (use `git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all`) or a Verify CLI JSON report. No account, API key, uploads or runtime network requests are needed for analysis. Folder comparison uses SHA-256 for equal-size files, excludes .git and node_modules, and does not compare empty directories, permissions or Git history. File comparison works with ordinary multi-file pickers and Web Crypto. Duplicate names on one side are rejected. Archives such as ZIP are compared as opaque files, not extracted. Folder mode additionally requires folder selection support. Limits: 10,000 paths, 64 MiB per file, 512 MiB combined folder size and 8 MiB input status. A quoted path in textual Git output is rejected; use a UTF-8 NUL-separated status file or CLI JSON instead. Browser reports are advisory and do not run tests or inspect code semantics. Folder reports use a separate JSON schema. Git input is supplied by the user and not independently authenticated. The CLI remains v0.2.0 with English and Turkish reports.
+Drop a file or select one up to 64 MiB. Verify reads its signature, checks common extension mismatches and computes SHA-256. Copy the fingerprint or compare it with a trusted 64-digit hexadecimal digest. Matching bytes do not establish safety.
+
+- **Text** — Verify counts lines in UTF-8 and byte-order-marked UTF-16LE/BE. CRLF, CR and LF each end a line. A final terminator adds no extra row. An empty file has zero lines. Text that contains binary control characters may be classified as binary.
+- **JSON** — A syntax check recognizes objects, arrays, strings, numbers, booleans and null regardless of extension. Invalid `.json` files receive a finding. When the text is readable, the report includes a one-based line and column and a suggested fix. A separate status indicates the nesting limit of 4,096 levels. Other files with no JSON value are labeled as non-JSON. This is a syntax check only.
+- **PDF** — The report estimates lines of embedded text by grouping nonempty runs with similar baselines and orientations on each page. Expand the distribution to see each page. Adjacent columns can be grouped together. Images require OCR, which Verify does not run. Missing text layers, password protection, read errors and limits are reported explicitly. Extraction stops at 1,000 pages, 100,000 text items per page or 25 seconds of processing. Incomplete totals are withheld. Large text checks run in a worker with a 20-second time limit. You can cancel a single-file inspection.
+- **Reports** — TXT and JSON include the name, measurements, SHA-256 and findings. JSON uses schema `verify-single-2`. `file.lines` is null when no meaningful count is available. PDF results can include `pdf_status`, `pages`, `page_lines`, `pages_with_text` and `lines_approximate`. The JSON check uses `file.json` with values `valid`, `invalid`, `not_json` or `depth_limit`, plus `json_type` or `json_error` when available. Extracted text and JSON values stay out of exports.
+
+### Compare versions or review Git status
+
+- Compare two sets of files by name, or compare paths in two folders. Duplicate names on one side are rejected. Equal-size files are compared by SHA-256. Folders exclude `.git` and `node_modules` and require browser support for directory selection. Empty directories, permissions and Git history are outside the comparison. ZIP files are treated as individual files.
+- Expand a modified path to view added and removed lines in UTF-8 text files up to 256 KiB and 1,000 lines each. Previews preserve line endings and stay out of exports.
+- Paste Git porcelain v1 status from `git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all`, select a UTF-8 NUL-separated status file, or use a Verify CLI JSON report. For paths that require quoting, use NUL-separated status or CLI JSON. Git input is supplied by the user and is not independently authenticated.
+- Filter by status, search by path and page through 100 rows at a time. TXT and JSON downloads include every path regardless of filters. Check names and paths before sharing a report. The comparison limits are 10,000 paths, 64 MiB per file, 512 MiB combined and 8 MiB of Git status input.
+- The motion control pauses the decorative scanner. It also pauses offscreen and respects the reduced-motion preference.
+
+Browser reports are advisory. Verify does not scan for malware, execute files or run tests. The CLI remains v0.2.0 with English and Turkish reports.
 
 ## What it does
 

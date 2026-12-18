@@ -4,6 +4,43 @@ const { chromium } = require("playwright"),
   crypto = require("crypto");
 const base = "http://127.0.0.1:3000/";
 const file = (name, value) => ({ name, buffer: Buffer.from(value), mimeType: "text/plain" });
+// Create a small, valid PDF locally. Separate text runs share a baseline.
+// The content streams contain no newlines between rows, so counting bytes
+// instead of reading positioned text cannot pass the test.
+function pdfFile(rows) {
+  const refs = rows.map((_, index) => 4 + index * 2 + " 0 R").join(" ");
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [" + refs + "] /Count " + rows.length + " >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+  ];
+  for (const count of rows) {
+    const stream = Array.from({ length: count }, (_, i) => {
+      const y = 750 - 18 * i;
+      return (
+        "BT /F1 12 Tf 40 " + y + " Td (Private sample) Tj ET BT /F1 12 Tf 260 " + y + " Td (Second run) Tj ET"
+      );
+    }).join(" ");
+    const pageRef = objects.length + 2;
+    objects.push(
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents " +
+        pageRef +
+        " 0 R >>",
+      "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream",
+    );
+  }
+  let source = "%PDF-1.4\n";
+  const offsets = ["0000000000 65535 f "];
+  for (const [index, object] of objects.entries()) {
+    offsets.push(String(source.length).padStart(10, "0") + " 00000 n ");
+    source += index + 1 + " 0 obj\n" + object + "\nendobj\n";
+  }
+  const start = source.length;
+  source += "xref\n0 " + offsets.length + "\n" + offsets.join("\n") + "\n";
+  source += "trailer\n<< /Root 1 0 R /Size " + offsets.length + " >>\nstartxref\n" + start + "\n%%EOF\n";
+  return { ...file("sample.pdf", source), mimeType: "application/pdf" };
+}
+
 const errors = [],
   other = [];
 (async () => {
@@ -31,7 +68,8 @@ const errors = [],
     });
     const csp = fs.readFileSync("site/_headers", "utf8").split("Content-Security-Policy: ")[1].trim();
     await p.route("**/*", async (route) => {
-      if (route.request().resourceType() !== "document") return route.continue();
+      if (!route.request().url().startsWith(base)) return route.abort();
+      if (!["document", "script", "worker"].includes(route.request().resourceType())) return route.continue();
       const response = await route.fetch();
       await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": csp } });
     });
@@ -66,7 +104,7 @@ const errors = [],
       await click(".hero .primary");
       await upload("#single-file", file("data.json", data));
       await l("#checksum").waitFor();
-      assert.equal(await txt("dd:last-child"), hash);
+      assert.equal(await txt("#fingerprint"), hash);
       await fill("#expected", "xyz");
       assert.equal(await l("#match").getAttribute("data-state"), "invalid");
       await fill("#expected", "0".repeat(64));
@@ -77,6 +115,9 @@ const errors = [],
       assert.equal(await p.evaluate(() => navigator.clipboard.readText()), hash);
       const out = JSON.parse(await download("#save-report"));
       assert.equal(out.file.sha256, hash);
+      assert.equal(out.file.lines, 1);
+      assert.equal(out.file.json, "valid");
+      assert.equal(out.file.json_type, "object");
       assert(!JSON.stringify(out).includes("foo"));
       assert((await download("#save-readable-report")).includes(hash));
       await click("#clear-review");
@@ -119,6 +160,94 @@ const errors = [],
       await verify("Locale checks passed for " + (lang || "en"));
     }
     await p.goto(base + "tr/");
+    await p.setViewportSize({ width: 390, height: 844 });
+    const single = async (f) => {
+      await upload("#single-file", f);
+      await l("#checksum").waitFor();
+      assert.equal(await txt(".file-name"), f.name);
+      assert.equal(await txt("#fingerprint"), crypto.createHash("sha256").update(f.buffer).digest("hex"));
+      assert(!(await txt("#review-result")).includes("Kontrol edilmedi"));
+      assert.equal(await p.evaluate(() => document.activeElement.id), "result-title");
+      assert.equal(await p.evaluate(() => document.body.scrollWidth), 390);
+    };
+    const pages = [15, 21, 11, 0, 13, 27, 6];
+    await single(pdfFile(pages));
+    assert.equal(await txt(".measure-lines dd"), "≈ 93");
+    assert.equal(await txt(".measure-json dd"), "JSON değil");
+    assert.equal(await txt(".measure-pages dd"), "7");
+    assert.equal(await count(".page-preview rect"), pages.length);
+    await click(".distribution summary");
+    await l(".distribution li:first-child").waitFor();
+    assert.deepEqual((await l(".distribution li bdi").allTextContents()).map(Number), pages);
+    const exported = JSON.parse(await download("#save-report"));
+    assert.equal(exported.schema_version, "verify-single-2");
+    assert.equal(exported.file.pdf_status, "ok");
+    assert.equal(exported.file.pages_with_text, 6);
+    assert.equal(exported.file.lines_approximate, true);
+    assert((await txt(".distribution p")).includes("6 / 7"));
+    assert.deepEqual(exported.file.page_lines, pages);
+    assert.equal(exported.file.lines, 93);
+    assert.equal(exported.file.json, "not_json");
+    assert(!JSON.stringify(exported).includes("Private sample"));
+    const plain = await download("#save-readable-report");
+    assert(plain.includes("Satır sayısı: ≈ 93"));
+    assert(plain.includes("JSON biçimi: JSON değil"));
+    assert(plain.includes(pages.join(", ")));
+    assert(!plain.includes("Private sample"));
+
+    const [chooser] = await Promise.all([p.waitForEvent("filechooser"), click("#new-file")]);
+    await chooser.setFiles(pdfFile([0]));
+    await l(".pdf-note").waitFor();
+    assert.equal(await txt(".measure-lines dd"), "Metin yok");
+    assert((await txt(".pdf-note")).includes("OCR"));
+    assert.equal(await count(".distribution"), 0);
+    assert.equal(JSON.parse(await download("#save-report")).file.lines, null);
+    await single(file("broken.pdf", "%PDF-1.4\ninvalid\n%%EOF"));
+    assert.equal(await txt(".measure-lines dd"), "Okunamadı");
+    await single(pdfFile(new Array(1001).fill(0)));
+    assert.equal(await txt(".measure-lines dd"), "Sınır aşıldı");
+    assert.equal(JSON.parse(await download("#save-report")).file.lines, null);
+    // Cancel on the first progress notification, independent of CPU speed.
+    await p.evaluate(() => {
+      const progress = document.getElementById("progress");
+      const observer = new MutationObserver(() => {
+        if (!progress.hidden) {
+          observer.disconnect();
+          document.getElementById("clear-review").click();
+        }
+      });
+      observer.observe(progress, { attributes: true, attributeFilter: ["hidden"] });
+    });
+    await upload("#single-file", pdfFile([10, 20, 30]));
+    await p.waitForFunction(() =>
+      document.getElementById("review-message").textContent.includes("iptal edildi"),
+    );
+    assert(await l("#progress").isHidden());
+    assert(await l("#review-result").isHidden());
+    assert.equal(await l("#single-file").inputValue(), "");
+    assert(await l("#single-file").isEnabled());
+    await single(file("settings.json", '{\n"key": "unexported",\n}'));
+    assert.equal(await txt(".measure-lines dd"), "3");
+    assert((await txt(".measure-json dd")).includes("Geçersiz"));
+    assert.equal(await txt(".measure-json small"), "Satır 3, sütun 1");
+    assert((await txt(".review-finding p")).includes("virgül"));
+    const err = JSON.parse(await download("#save-report"));
+    assert.deepEqual(err.file.json_error, { line: 3, column: 1, code: "trailing_comma" });
+    assert(!JSON.stringify(err).includes("unexported"));
+    await single(file("records.txt", '["' + "a".repeat(4 * 1024 * 1024) + '",\r\n12]\n'));
+    const large = JSON.parse(await download("#save-report"));
+    assert.equal(large.file.lines, 2);
+    assert.equal(large.file.json, "valid");
+    assert.equal(large.file.json_type, "array");
+    assert.equal(await txt(".measure-json small"), "Dizi");
+    assert.equal(await count(".review-finding"), 0);
+    await click("#clear-review");
+    assert.equal(await txt("#fingerprint"), "");
+    assert.equal(await count(".file-name"), 0);
+    assert(await l("#single-file").isVisible());
+    await verify(
+      "Mobile PDF, per-page counts, reader errors, JSON diagnostics, large text worker, TXT and JSON downloads",
+    );
     await p.setViewportSize({ width: 1280, height: 900 });
     await click("#mode-folder");
     for (const side of ["old", "new"]) {
@@ -143,7 +272,7 @@ const errors = [],
       e.dispatchEvent(new DragEvent("drop", { dataTransfer, bubbles: true, cancelable: true }));
     });
     await l("#checksum").waitFor();
-    assert.equal(await txt("dd:first-of-type"), "drop.txt");
+    assert.equal(await txt(".file-name"), "drop.txt");
     await click("#mode-git");
     await l("#git-input").evaluate((el) => {
       const clipboardData = new DataTransfer();

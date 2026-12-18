@@ -73,6 +73,8 @@ const FileReport = (() => {
       failed: "PDF’nin metin katmanı okunamadı. Dosyanın sağlam bir kopyasını dene.",
       missing: "PDF okuyucu başlatılamadı. Sayfayı yenileyip yeniden dene.",
       newFile: "Yeni dosya",
+      print: "Yazdır",
+      printHint: "Yazdır veya PDF olarak kaydet",
       copy: "Kopyala",
       paste: "Karşılaştırmak için özeti yapıştır",
       size: "Boyut",
@@ -143,6 +145,8 @@ const FileReport = (() => {
       failed: "The PDF text layer could not be read. Try another copy of the document.",
       missing: "The PDF reader could not start. Reload the page and try again.",
       newFile: "New file",
+      print: "Print",
+      printHint: "Print or save as PDF",
       copy: "Copy",
       paste: "Paste a hash to compare",
       size: "Size",
@@ -217,6 +221,8 @@ const FileReport = (() => {
       failed: "PDF-Text nicht lesbar. Versuchen Sie eine andere Kopie.",
       missing: "Der PDF-Reader konnte nicht starten. Laden Sie die Seite neu.",
       newFile: "Neue Datei",
+      print: "Drucken",
+      printHint: "Drucken oder als PDF speichern",
       copy: "Kopieren",
       paste: "Hash zum Vergleich einfügen",
       size: "Größe",
@@ -290,6 +296,8 @@ const FileReport = (() => {
       failed: "Impossible de lire le texte du PDF. Essayez une autre copie.",
       missing: "Le lecteur PDF ne démarre pas. Rechargez la page.",
       newFile: "Autre fichier",
+      print: "Imprimer",
+      printHint: "Imprimer ou enregistrer en PDF",
       copy: "Copier",
       paste: "Collez une empreinte à comparer",
       size: "Taille",
@@ -366,6 +374,8 @@ const FileReport = (() => {
       failed: "No se pudo leer el texto del PDF. Prueba con otra copia.",
       missing: "No se pudo iniciar el lector de PDF. Recarga la página.",
       newFile: "Otro archivo",
+      print: "Imprimir",
+      printHint: "Imprimir o guardar como PDF",
       copy: "Copiar",
       paste: "Pega una huella para comparar",
       size: "Tamaño",
@@ -433,6 +443,8 @@ const FileReport = (() => {
       failed: "无法读取 PDF 文本。请尝试其他副本。",
       missing: "无法启动 PDF 阅读器。请刷新页面。",
       newFile: "新文件",
+      print: "打印",
+      printHint: "打印或另存为 PDF",
       copy: "复制",
       paste: "粘贴哈希值进行比较",
       size: "大小",
@@ -500,6 +512,8 @@ const FileReport = (() => {
       failed: "تعذرت قراءة نص PDF. جرّب نسخة أخرى.",
       missing: "تعذر تشغيل قارئ PDF. أعد تحميل الصفحة.",
       newFile: "ملف جديد",
+      print: "طباعة",
+      printHint: "طباعة أو حفظ بصيغة PDF",
       copy: "نسخ",
       paste: "ألصق البصمة للمقارنة",
       size: "الحجم",
@@ -519,7 +533,6 @@ const FileReport = (() => {
   }
   const paths = {
     copy: "M9 9h12v12H9zM5 15H3V3h12v2",
-    tick: "m5 12 4 4L19 6",
     close: "M6 6l12 12M6 18 18 6",
     arrow: "M4 12h16m-6-6 6 6-6 6",
     git: "M6 4v11m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM21 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 9q0 9-9 9",
@@ -531,7 +544,8 @@ const FileReport = (() => {
     down: "m6 9 6 6 6-6",
     plus: "M5 12h14M12 5v14",
     download: "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",
-    print:
+    printer: "M6 8V3h12v5M5 17H3V8h18v9h-2M6 13h12v8H6zM17 11h1",
+    fingerprint:
       "M3 10a9 9 0 0 1 18 2m-2 5q1-3 0-6M6 16q-2-10 6-10 5 0 5 6 0 5-2 8M9 20q-1-3-1-8a4 4 0 0 1 8 0m-4 0q0 7-1 10",
   };
   function svg(tag, attrs) {
@@ -654,6 +668,37 @@ const FileReport = (() => {
     }
     return graph;
   }
+  // The printed overview contains a bar for every page. Keep it on one
+  // sheet even for a long PDF and space the numeric labels far enough apart.
+  function printedDistribution(data) {
+    const figure = el("figure", "print-chart");
+    const graph = svg("svg", { viewBox: "0 0 654 111", "aria-hidden": "true" });
+    const step = 588 / data.length;
+    const peak = Math.max(1, ...data);
+    const labels = Math.min(8, data.length);
+    const center = (i) => 33 + ((document.dir === "rtl" ? data.length - 1 - i : i) + 0.5) * step;
+    const top = (i) => 85 - (data[i] * 63) / peak;
+    const bars = data.map((_, i) => `M${center(i).toFixed(2)} 85V${top(i).toFixed(2)}`).join("");
+    graph.append(
+      svg("path", {
+        d: bars,
+        stroke: "#187654",
+        "stroke-width": Math.min(37, step * 0.76),
+        "stroke-linecap": "butt",
+      }),
+    );
+    graph.append(svg("path", { d: "M1 85.5H653", stroke: "#adc9b7", "stroke-width": 1 }));
+    for (let n = 0; n < labels; n++) {
+      const i = labels === 1 ? 0 : Math.round((n * (data.length - 1)) / (labels - 1));
+      const label = svg("text", { x: center(i), y: 104 });
+      label.textContent = t.page + " " + fmt(i + 1);
+      const value = svg("text", { x: center(i), y: top(i) - 6 });
+      value.textContent = fmt(data[i]);
+      graph.append(label, value);
+    }
+    figure.append(el("figcaption", "", t.distribution), graph);
+    return figure;
+  }
   function distribution(data, note) {
     const panel = el("details", "distribution");
     const summary = el("summary");
@@ -716,8 +761,13 @@ const FileReport = (() => {
     );
     if (file.pages) stats.append(metric(t.pages, "pages", fmt(file.pages)));
     box.replaceChildren(identity, stats);
-    if (file.pdf_status === "ok") box.append(distribution(file.page_lines, info.note));
-    else if (info.note) box.append(el("p", "pdf-note", info.note));
+    if (file.pdf_status === "ok") {
+      box.append(
+        distribution(file.page_lines, info.note),
+        printedDistribution(file.page_lines),
+        el("p", "print-note", info.note),
+      );
+    } else if (info.note) box.append(el("p", "pdf-note", info.note));
     for (const finding of findings) {
       const card = el("article", "review-finding");
       card.append(el("h4", "", finding.title), el("p", "", finding.next_step));
@@ -725,7 +775,7 @@ const FileReport = (() => {
     }
 
     $("fingerprint").textContent = file.sha256;
-    $("result-title").replaceChildren(icon("tick"), example ? t.examples.title : t.title);
+    $("result-title").textContent = example ? t.examples.title : t.title;
   }
   function finding(id, file) {
     const [title, next_step] = t.findings[id];
@@ -777,11 +827,27 @@ const FileReport = (() => {
   }
 
   function init() {
+    const print = el("button", "button secondary");
+    print.id = "print-report";
+    print.type = "button";
+    print.title = t.printHint;
+    print.setAttribute("aria-label", t.printHint);
+    print.append(icon("printer"), el("span", "", t.print));
+    print.addEventListener("click", () => window.print());
+    $("save-report").after(print);
+
+    const masthead = el("div", "print-masthead");
+    const logo = el("img");
+    logo.alt = "Atelance Verify";
+    logo.src = "/brand-light.svg?v=1.4.0";
+    masthead.append(logo, el("bdi", "", "verify.atelance.com"));
+    $("single-details").before(masthead);
+
     const newButton = $("new-file");
     newButton.append(icon("plus"), t.newFile);
     const copy = $("copy-hash");
     copy.replaceChildren(icon("copy"), el("span", "copy-label", t.copy));
-    $("hash-title").append(icon("print"), t.digest);
+    $("hash-title").append(icon("fingerprint"), t.digest);
     $("expected").placeholder = t.paste;
     for (const id of ["save-report", "save-readable-report"]) $(id).prepend(icon("download"));
   }

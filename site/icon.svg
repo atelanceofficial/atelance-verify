@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 40">
- <path fill="#45ae91" d="M0 4h10l16.8 29-3 5h-5.2z"/>
- <path fill="#89f0cc" d="M31 4h11L23.8 38h-5.2l-3-5z"/>
- <path fill="#b2f9df" d="M15 4h10.5L20 14.5z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" role="img" aria-label="Atelance Verify">
+<rect width="104" height="104" rx="25" fill="#071c12"/>
+<path fill="#82fba5" d="M6 26Q36 29 43 50C27 64 18 34 6 26M42 56Q58 29 100 12L71 45Q63 40 42 56Z"/>
+<path fill="#40d384" d="M28 62 8 82 35 75Z"/>
+<path fill="#fff" d="M22 50C39 83 56 29 81 57 62 53 56 72 44 88Z"/>
 </svg>

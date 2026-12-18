@@ -124,7 +124,7 @@ const formCopy = {
  let inspection;
  const number = new Intl.NumberFormat(formCopy[lang] ? lang : "en", {maximumFractionDigits: 1});
  const lockable = [...pickers, gitText, ...modeNames.map(value => $(`mode-${value}`)),
-  ...["try-example", "clear-review", "save-report", "save-readable-report", "git-source-text", "git-source-file", "copy-git-command"].map($).filter(Boolean)];
+  ...["open-file", "try-example", "clear-review", "save-report", "save-readable-report", "git-source-text", "git-source-file", "copy-git-command"].map($).filter(Boolean)];
  let mode = "single";
  let gitSource = "text";
  let busy = false;
@@ -237,7 +237,7 @@ const formCopy = {
  function elem(tag,value,cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;}
  function render(changes,source,example=false,excluded=0){
   $("single-details").hidden=true;$("comparison-details").hidden=false;
-  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.3.0",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
+  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.4.0",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
   $("result-title").textContent=source==="files"?b[4]:source==="folder"?a[21]:a[22];$("example-notice").hidden=!example;$("changed-count").textContent=String(rows.length);$("finding-count").textContent=String(findings.length);$("excluded-count").textContent=source==="folder"?a[23]+": "+excluded:"";
   const list=document.createDocumentFragment();
   const emptyMessage = source === "git" ? copy.unchangedGit : copy.unchangedFiles;
@@ -417,7 +417,7 @@ const formCopy = {
  }
 
  async function readPdf(bytes, signal) {
-   const { inspectPdf } = await import("/pdf-lines.mjs?v=1.3.0");
+   const { inspectPdf } = await import("/pdf-lines.mjs?v=1.4.0");
    return inspectPdf(
      bytes,
      (page, total) => {
@@ -432,7 +432,7 @@ const formCopy = {
 
  async function readText(bytes, isJson, signal) {
    if (bytes.length < 512 * 1024 || !window.Worker) return E.readText(bytes, isJson);
-   const worker = new Worker("/text-worker.js?v=1.3.0");
+   const worker = new Worker("/text-worker.js?v=1.4.0");
    let timer;
    try {
      return await new Promise((resolve, reject) => {
@@ -458,7 +458,7 @@ const formCopy = {
    });
    async function read() {
      if (example) {
-       const { exampleFile } = await import("/demo-file.mjs?v=1.3.0");
+       const { exampleFile } = await import("/demo-file.mjs?v=1.4.0");
        signal.throwIfAborted();
        file = exampleFile(example);
      }
@@ -475,7 +475,7 @@ const formCopy = {
    const findings = ids.map((id) => FileReport.finding(id, file));
    result = {
      schema_version: "verify-single-2",
-     version: "1.3.0",
+     version: "1.4.0",
      language: lang,
      source: "single",
      example: Boolean(example),
@@ -586,12 +586,27 @@ const formCopy = {
   });
  }
 
+ // Keep the active selection (including a report in another mode) on
+ // cancel. A fresh picker can also reopen the same file after it was edited.
+ function chooseSingleFile() {
+   if (busy) return;
+   const picker = document.createElement("input");
+   picker.type = "file";
+   picker.addEventListener("change", () => {
+     if (!picker.files.length || busy) return;
+     singleFile.files = picker.files;
+     singleFile.dispatchEvent(new Event("change"));
+   }, { once: true });
+   picker.click();
+ }
+ $("open-file").addEventListener("click", chooseSingleFile);
  const pickerFeedback = new Map(pickers.map(input => [input, addPickerFeedback(input)]));
  for (const input of pickers) {
   pickerFeedback.get(input)();
   input.addEventListener("change", () => {
    pickerFeedback.get(input)();
-   inputChanged();
+   if (input === singleFile && input.files.length && mode !== "single") setMode("single");
+   else inputChanged();
    if ((mode === "single" && input === singleFile) ||
        (mode === "git" && input === gitFile && gitSource === "file")) {
     runReview();
@@ -638,7 +653,12 @@ const formCopy = {
 
    try {
      if (mode === "single") {
-       const data = await inspectSingle(singleFile.files[0], example);
+       // Make progress and cancellation reachable during long reads without
+       // sending the viewport to the picker for an instant result.
+       const showProgress = setTimeout(() => {
+         $("review").scrollIntoView({ block: "nearest", behavior: "instant" });
+       }, 280);
+       const data = await inspectSingle(singleFile.files[0], example).finally(() => clearTimeout(showProgress));
        renderSingle(data, example);
      } else if (mode === "files" || mode === "folder") {
        const prefix = mode === "files" ? "files" : "folder";
@@ -694,7 +714,7 @@ const formCopy = {
  }
 
  run.addEventListener("click", () => runReview());
- $("new-file").addEventListener("click", () => singleFile.click());
+ $("new-file").addEventListener("click", chooseSingleFile);
 
  function openExample(kind) {
    if (busy) return;

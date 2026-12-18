@@ -91,8 +91,17 @@ const errors = [],
       await p.setViewportSize({ width: lang ? 375 : 1280, height: 850 });
       await l("#review-controls").waitFor();
       assert.equal(await l("#motion").getAttribute("aria-pressed"), "true");
+      assert(
+        await l(".brand img, .impression img").evaluateAll(
+          (images) => images.length === 3 && images.every((img) => img.complete && img.naturalWidth > 0),
+        ),
+      );
+      const light = l(".wake .pulse").first();
+      assert.equal(await light.evaluate((el) => getComputedStyle(el).animationPlayState), "paused");
       await click("#motion");
+      assert.equal(await light.evaluate((el) => getComputedStyle(el).animationPlayState), "running");
       await click("#motion");
+      assert.equal(await light.evaluate((el) => getComputedStyle(el).animationPlayState), "paused");
       await click(".language summary");
       await p.keyboard.press("Escape");
       if (lang) {
@@ -101,8 +110,8 @@ const errors = [],
       }
       await click("#copy-cli");
       assert.equal(await p.evaluate(() => navigator.clipboard.readText()), await txt("#start .command code"));
-      await click(".hero .primary");
-      await upload("#single-file", file("data.json", data));
+      const [picker] = await Promise.all([p.waitForEvent("filechooser"), click("#open-file")]);
+      await picker.setFiles(file("data.json", data));
       await l("#checksum").waitFor();
       assert.equal(await txt("#fingerprint"), hash);
       await fill("#expected", "xyz");
@@ -162,6 +171,16 @@ const errors = [],
       await click('[data-example="git"]');
       assert.equal(await txt("#changed-count"), "4");
       assert(await l("#example-notice").isVisible());
+      assert(await l("#print-report").isHidden());
+      const [cancelled] = await Promise.all([p.waitForEvent("filechooser"), click("#open-file")]);
+      await cancelled.setFiles([]);
+      assert.equal(await l("#mode-git").getAttribute("aria-pressed"), "true");
+      assert.equal(await txt("#changed-count"), "4");
+      const [selected] = await Promise.all([p.waitForEvent("filechooser"), click("#open-file")]);
+      await selected.setFiles(file("data.json", data));
+      await l("#checksum").waitFor();
+      assert.equal(await l("#mode-single").getAttribute("aria-pressed"), "true");
+      assert.equal(await txt("#fingerprint"), hash);
       await verify("Locale checks passed for " + (lang || "en"));
     }
     await p.goto(base + "tr/");
@@ -200,6 +219,26 @@ const errors = [],
     assert.equal(await txt(".measure-json dd"), "JSON değil");
     assert.equal(await txt(".measure-pages dd"), "7");
     assert.equal(await count(".page-preview rect"), pages.length);
+    await fill("#expected", "excluded-from-print");
+    await p.evaluate(() => {
+      window.print = () => {
+        window.printRequested = true;
+      };
+    });
+    await click("#print-report");
+    assert(await p.evaluate(() => window.printRequested));
+    await p.emulateMedia({ media: "print" });
+    assert(await l(".print-masthead img").isVisible());
+    assert(await l(".print-chart").isVisible());
+    assert.equal(await count(".print-chart text"), 2 * pages.length);
+    assert(await l("#fingerprint").isVisible());
+    assert(await l("#expected").isHidden());
+    assert(await l(".hero").isHidden());
+    assert(await l("#start").isHidden());
+    assert(!(await l("body").innerText()).includes("excluded-from-print"));
+    await p.emulateMedia({ media: "screen" });
+    assert(await l(".print-chart").isHidden());
+    await fill("#expected", "");
     await click(".distribution summary");
     await l(".distribution li:first-child").waitFor();
     assert.deepEqual((await l(".distribution li bdi").allTextContents()).map(Number), pages);

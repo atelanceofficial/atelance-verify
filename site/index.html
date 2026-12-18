@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#090c0d" />
+    <meta name="theme-color" content="#060e0a" />
     <title>Atelance Verify — Verify files. See the difference.</title>
     <meta
       name="description"
@@ -26,18 +26,26 @@
       content="Count PDF lines, validate JSON and compare files. Everything runs on your device."
     />
     <meta property="og:url" content="https://verify.atelance.com/" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.3.0" />
-    <link rel="stylesheet" href="/style.css?v=1.3.0" />
-    <script defer="" src="/review-engine.js?v=1.3.0"></script>
-    <script defer="" src="/file-report.js?v=1.3.0"></script>
-    <script defer="" src="/review.js?v=1.3.0"></script>
-    <script defer="" src="/motion.js?v=1.3.0"></script>
+    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Atelance Verify" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.4.0" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.4.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.4.0" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/inter-latin-wght-normal.woff2" />
+    <link rel="stylesheet" href="/style.css?v=1.4.0" />
+    <script defer="" src="/review-engine.js?v=1.4.0"></script>
+    <script defer="" src="/file-report.js?v=1.4.0"></script>
+    <script defer="" src="/review.js?v=1.4.0"></script>
+    <script defer="" src="/motion.js?v=1.4.0"></script>
     <noscript
       ><style>
+        #open-file,
         #try-example,
         #motion,
-        .scan,
+        .glint,
         .menu {
           display: none;
         }
@@ -49,10 +57,8 @@
     <div class="shell">
       <header class="nav">
         <a class="brand" href="/" dir="ltr" aria-label="Atelance Verify"
-          ><img src="/icon.svg?v=1.3.0" alt="" width="35" height="34" /><span
-            >Atelance <strong>Verify</strong></span
-          ></a
-        >
+          ><img src="/brand.svg?v=1.4.0" width="892" height="134" alt="Atelance Verify"
+        /></a>
         <nav class="nav-links" id="links">
           <a href="#features">Features</a><a href="#start">CLI guide</a
           ><a href="https://github.com/atelanceofficial/atelance-verify"
@@ -94,14 +100,20 @@
       <main id="main">
         <section class="hero">
           <div class="hero-copy">
-            <div class="eyebrow"><i></i>Runs locally</div>
+            <div class="eyebrow">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM9 12l2 2 4-5" /></svg
+              >Runs locally
+            </div>
             <h1>Verify files. <span>See the difference.</span></h1>
-            <p>Count PDF lines, validate JSON and compare files. Everything runs on your device.</p>
+            <p>Count text lines in a PDF, spot JSON errors and compare versions of a file.</p>
             <div class="actions">
-              <a class="button primary" href="#review"
-                >Start review<svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
-                  <path d="M12 4v16m-7-7 7 7 7-7"></path></svg
-              ></a>
+              <button type="button" class="button primary" id="open-file">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
+                  <path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+                </svg>
+                Choose a file
+              </button>
               <button class="button secondary" id="try-example">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play">
                   <path d="M7 4 20 12 7 20Z"></path></svg
@@ -110,12 +122,19 @@
             </div>
           </div>
           <div class="art" aria-hidden="true">
+            <svg class="wake" viewBox="0 0 1040 560" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
             <div class="impression">
-              <img src="/imprint.webp" alt="" width="960" height="960" fetchpriority="high" />
-              <div class="scan"></div>
+              <img
+                src="/flight.webp"
+                srcset="/flight-864.webp 864w, /flight.webp 1536w"
+                sizes="(max-width: 680px) min(61vw, 284px), (max-width: 900px) 41vw, min(38vw, 489px)"
+                alt=""
+                width="1536"
+                height="1024"
+                fetchpriority="high"
+              />
+              <div class="glint"></div>
             </div>
-            <div class="frame"><i></i><i></i><i></i><i></i></div>
-            <div class="scale"></div>
           </div>
           <button id="motion" aria-pressed="false" aria-label="Pause motion" title="Pause motion">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="i-pause"><path d="M9 5v14m6-14v14"></path></svg
@@ -190,15 +209,15 @@
             </div>
             <div id="single-panel" class="review-panel">
               <label class="file-box drop"
-                ><span class="upload" aria-hidden="true"
-                  ><span class="file-back"></span
-                  ><span class="file-front"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 19V5M6 11l6-6 6 6"></path></svg></span
-                ></span>
-                <span class="prompt">Drop a file here or <strong>browse files</strong></span
-                ><small>Any file type <span>·</span> Up to 64 MiB</small>
-                <input type="file" id="single-file" aria-label="browse files"
+                ><span class="upload" aria-hidden="true">
+                  <span class="sheet back-sheet"></span>
+                  <span class="sheet front-sheet"
+                    ><svg viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6" /></svg
+                  ></span>
+                </span>
+                <span class="prompt">Drop a file here <strong>or browse files</strong></span>
+                <small>Any file type <span>·</span> Up to 64 MiB</small>
+                <input type="file" id="single-file" aria-label="Choose a file"
               /></label>
             </div>
             <div id="files-panel" hidden="" class="review-panel">
@@ -495,7 +514,7 @@
           </div>
           <div class="command" dir="ltr">
             <span aria-hidden="true">›</span>
-            <pre><code>python -m atelance_verify --repo "/path/to/project" --format html --output review.html</code></pre>
+            <pre><code>python -m atelance_verify <span class="flag">--repo</span> <span class="path">"/path/to/project"</span> <span class="flag">--format</span> html <span class="flag">--output</span> review.html</code></pre>
             <button class="button secondary" id="copy-cli" dir="auto">Copy command</button>
           </div>
           <p class="guide">
@@ -521,18 +540,18 @@
                 <path d="M6 18 18 6M7 6h11v11"></path></svg
             ></a>
           </div>
-          <div class="monogram" aria-hidden="true"><img src="/icon.svg?v=1.3.0" width="112" alt="" /></div>
+          <div class="monogram" aria-hidden="true">
+            <img src="/mark.svg?v=1.4.0" width="158" height="112" alt="" />
+          </div>
         </section>
       </main>
       <footer>
         <div>
           <a class="brand footer-brand" href="https://atelance.com" dir="ltr"
-            ><img src="/icon.svg?v=1.3.0" alt="" width="35" height="34" /><span
-              >Atelance <strong>Verify</strong></span
-            ></a
-          >
+            ><img src="/brand.svg?v=1.4.0" width="892" height="134" alt="Atelance Verify"
+          /></a>
           <p>Free and open source.</p>
-          <p class="fine">Built by Atelance · Apache 2.0 · <bdi>v1.3.0</bdi></p>
+          <p class="fine">Built by Atelance · Apache 2.0 · <bdi>v1.4.0</bdi></p>
         </div>
         <div class="footer-links">
           <a href="https://atelance.com">Atelance</a

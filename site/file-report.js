@@ -843,7 +843,7 @@ const FileReport = (() => {
     const masthead = el("div", "print-masthead");
     const logo = el("img");
     logo.alt = "Atelance Verify";
-    logo.src = "/brand-light.svg?v=1.4.1";
+    logo.src = "/brand-light.svg?v=1.4.2";
     masthead.append(logo, el("bdi", "", "verify.atelance.com"));
     $("single-details").before(masthead);
 

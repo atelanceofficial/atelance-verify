@@ -237,7 +237,7 @@ const formCopy = {
  function elem(tag,value,cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;}
  function render(changes,source,example=false,excluded=0){
   $("single-details").hidden=true;$("comparison-details").hidden=false;
-  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.4.1",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
+  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.4.2",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
   $("result-title").textContent=source==="files"?b[4]:source==="folder"?a[21]:a[22];$("example-notice").hidden=!example;$("changed-count").textContent=String(rows.length);$("finding-count").textContent=String(findings.length);$("excluded-count").textContent=source==="folder"?a[23]+": "+excluded:"";
   const list=document.createDocumentFragment();
   const emptyMessage = source === "git" ? copy.unchangedGit : copy.unchangedFiles;
@@ -417,7 +417,7 @@ const formCopy = {
  }
 
  async function readPdf(bytes, signal) {
-   const { inspectPdf } = await import("/pdf-lines.mjs?v=1.4.1");
+   const { inspectPdf } = await import("/pdf-lines.mjs?v=1.4.2");
    return inspectPdf(
      bytes,
      (page, total) => {
@@ -432,7 +432,7 @@ const formCopy = {
 
  async function readText(bytes, isJson, signal) {
    if (bytes.length < 512 * 1024 || !window.Worker) return E.readText(bytes, isJson);
-   const worker = new Worker("/text-worker.js?v=1.4.1");
+   const worker = new Worker("/text-worker.js?v=1.4.2");
    let timer;
    try {
      return await new Promise((resolve, reject) => {
@@ -458,7 +458,7 @@ const formCopy = {
    });
    async function read() {
      if (example) {
-       const { exampleFile } = await import("/demo-file.mjs?v=1.4.1");
+       const { exampleFile } = await import("/demo-file.mjs?v=1.4.2");
        signal.throwIfAborted();
        file = exampleFile(example);
      }
@@ -475,7 +475,7 @@ const formCopy = {
    const findings = ids.map((id) => FileReport.finding(id, file));
    result = {
      schema_version: "verify-single-2",
-     version: "1.4.1",
+     version: "1.4.2",
      language: lang,
      source: "single",
      example: Boolean(example),

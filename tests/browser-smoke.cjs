@@ -86,6 +86,42 @@ const errors = [],
     };
     const data = '{"foo":"</script>"}\n',
       hash = crypto.createHash("sha256").update(data).digest("hex");
+
+    // Simulate a slow connection without relying on a fixed network delay.
+    // The first visible frame must start with the V, even if the SVG arrives late.
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    let release;
+    const pending = new Promise((resolve) => {
+      release = resolve;
+    });
+    const signatureUrl = "**/signature.svg*";
+    await p.route(signatureUrl, async (route) => {
+      await pending;
+      await route.fallback();
+    });
+    try {
+      await p.goto(base, { waitUntil: "domcontentloaded" });
+      const firstStroke = l(".trace path").first();
+      const elapsed = await firstStroke.evaluate(async (el) => {
+        const animation = await el.getAnimations()[0].ready;
+        return animation.currentTime;
+      });
+      assert.equal(elapsed, 0);
+    } finally {
+      release();
+      await p.unroute(signatureUrl);
+    }
+    await p.waitForFunction(() => document.querySelector(".trace path")?.getAnimations()[0]?.currentTime > 0);
+    await p.evaluate(() => document.fonts.ready);
+    const signature = l(".art img");
+    assert.equal(await signature.evaluate((img) => getComputedStyle(img).opacity), "0");
+    const position = await signature.boundingBox();
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await l(".trace").waitFor({ state: "detached" });
+    assert.equal(await signature.evaluate((img) => getComputedStyle(img).opacity), "1");
+    assert.deepEqual(await signature.boundingBox(), position);
+    await verify("Delayed signature loading and switching to reduced motion");
+
     for (const lang of ["tr/", "", "fr/", "de/", "zh/", "ar/", "es/"]) {
       await p.goto(base + lang);
       await p.setViewportSize({ width: lang ? 375 : 1280, height: 850 });

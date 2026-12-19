@@ -22,38 +22,42 @@
   // The SVG remains legible without animation or JavaScript. Reuse the same
   // artwork in an SVG mask so each pen stroke reveals the original outlines.
   const art = document.querySelector(".art");
+  const image = art.querySelector("img");
   const button = document.getElementById("motion");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   if (!Element.prototype.animate || !window.IntersectionObserver || !reduced.addEventListener) return;
 
-  // Each pen movement reveals one outline in signature.svg. A pen
-  // crossing the f or the tail of the y cannot reveal a later stroke.
-  // Values are outline id, centerline, width, duration and preceding lift.
+  // Keep the pen lifts separate from the masks. In particular the return
+  // strokes on the V and y cross fresh ink without revealing it in advance.
+  // Outline id, pen path, nib width, duration (ms), lift (ms), velocity curve.
   const strokes = [
-    ["cap", "M46 91C1 110 1 64 45 31C132-34 63 165 94 165C121 165 201 4 248 5", 22, 630, 0],
     [
-      "join",
-      "M110 155C144 160 190 129 191 113C192 98 165 112 156 134C139 176 196 154 219 112C229 94 217 99 216 109C215 120 224 117 237 108C256 95 218 148 233 148C239 148 254 134 263 122",
-      16,
-      425,
-      66,
-    ],
-    [
-      "stem",
-      "M275 102C268 103 243 156 266 142C297 123 368 22 337 49C305 77 272 178 277 178C284 178 315 118 342 110",
-      16,
-      416,
-      22,
-    ],
-    [
-      "tail",
-      "M348 102C337 115 319 169 360 120C384 91 384 97 370 126C349 170 305 235 284 209C268 190 338 158 458 146",
+      "cap",
+      "M84 93C-12 169 -10 87 94 42C181 4 74 202 114 196C138 192 235 9 308 7",
       18,
-      435,
-      14,
+      556,
+      0,
+      ".28,.09,.57,.92",
     ],
-    ["cross", "M286 109C308 97 363 87 444 82", 6, 160, 60],
-    ["dot", "M278 88Q280 78 288 77", 13, 74, 65],
+    ["loop", "M307 7C346 6 320 28 294 43C263 62 219 75 191 75", 5, 136, 0, ".35,.13,.49,.91"],
+    ["oval", "M133 177C166 168 219 124 210 116Q205 112 196 119", 10, 109, 60, ".31,.16,.51,.81"],
+    [
+      "shoulder",
+      "M196 119C179 130 148 192 199 156C231 134 252 94 240 106C226 120 241 130 258 115C282 94 233 171 260 157C273 150 287 114 302 102",
+      15,
+      271,
+      0,
+      ".29,.22,.6,.72",
+    ],
+    ["i", "M302 102C286 117 258 193 320 127", 14, 89, 0, ".27,.15,.63,.61"],
+    ["link", "M318 128C371 73 415 6 386 30L373 45", 12, 138, 0, ".3,.35,.59,.9"],
+    ["stem", "M374 43C345 85 280 247 316 192", 17, 154, 0, ".3,.15,.55,.86"],
+    ["turn", "M316 192C342 156 349 146 327 127C342 127 366 113 392 95", 10, 105, 0, ".32,.22,.7,.64"],
+    ["arm", "M393 94C372 116 350 194 417 106L421 101", 14, 125, 0, ".35,.28,.61,.71"],
+    ["tail", "M419 103C439 77 436 98 411 146C380 205 275 245 189 251", 17, 247, 0, ".36,.12,.63,.7"],
+    ["sweep", "M190 251C84 260 54 241 166 211C279 180 444 155 557 151", 10, 278, 0, ".37,.15,.52,.95"],
+    ["cross", "M316 110C351 92 457 71 514 70", 6, 148, 54, ".29,.13,.5,1"],
+    ["dot", "M309 84Q312 74 321 70", 12, 75, 71, ".38,.06,.53,1"],
   ];
 
   function svg(name, attrs) {
@@ -64,6 +68,7 @@
 
   let visible = false;
   let paused = false;
+  let ready = false;
   let animations = [];
 
   function update() {
@@ -75,7 +80,7 @@
     for (const animation of animations) {
       // play() would rewind the letters already written before a pause.
       if (animation.playState === "finished") continue;
-      if (paused || document.hidden || !visible) animation.pause();
+      if (!ready || paused || document.hidden || !visible) animation.pause();
       else animation.play();
     }
   }
@@ -89,58 +94,75 @@
   }
 
   function write() {
-    const trace = svg("svg", { class: "trace", viewBox: "0 0 464 228" });
-    const source = art.querySelector("img").src;
+    ready = false;
+    const width = image.getAttribute("width");
+    const height = image.getAttribute("height");
+    const trace = svg("svg", { class: "trace", viewBox: "0 0 " + width + " " + height });
     const pigment = svg("linearGradient", {
       id: "ink",
       gradientUnits: "userSpaceOnUse",
-      x1: 32,
-      y1: 30,
-      x2: 124,
-      y2: 254,
+      x1: 54,
+      y1: 24,
+      x2: 171,
+      y2: 310,
     });
     for (const [offset, color] of [
-      [0, "#ddf5df"],
-      [0.54, "#a7e9c1"],
-      [1, "#6ac399"],
+      [0, "#e2f8df"],
+      [0.54, "#a9eac8"],
+      [1, "#6ac89d"],
     ]) {
       pigment.append(svg("stop", { offset, "stop-color": color }));
     }
     const defs = svg("defs", {});
     defs.append(pigment);
     trace.append(defs);
-    art.append(trace);
+    art.prepend(trace);
     let delay = 0;
-    for (const [id, d, width, duration, lift] of strokes) {
+    for (const [id, d, nib, duration, lift, curve] of strokes) {
       const mask = svg("mask", {
         id: "pen-" + id,
         maskUnits: "userSpaceOnUse",
         x: 0,
         y: 0,
-        width: 464,
-        height: 228,
+        width,
+        height,
       });
       const path = svg("path", {
         d,
+        fill: "none",
         stroke: "#fff",
-        "stroke-width": width,
+        "stroke-width": nib,
         "stroke-linecap": "round",
         pathLength: 100,
-        "stroke-dasharray": "100 100",
+        "stroke-dasharray": "100 110",
       });
       mask.append(path);
       defs.append(mask);
-      trace.append(svg("use", { href: source + "#" + id, mask: "url(#pen-" + id + ")", fill: "url(#ink)" }));
+      trace.append(svg("use", { href: image.src + "#" + id, mask: "url(#pen-" + id + ")", fill: "url(#ink)" }));
       delay += lift;
       const animation = path.animate(
-        { strokeDashoffset: [100, 0] },
-        { delay, duration, fill: "both", easing: "cubic-bezier(.32,.06,.48,1)" },
+        { strokeDashoffset: [101, 0] },
+        { delay, duration, fill: "both", easing: "cubic-bezier(" + curve + ")" },
       );
       animations.push(animation);
       delay += duration;
     }
     animations[animations.length - 1].onfinish = finish;
     update();
+
+    // The external <use> references can load later than the <img>. Hold
+    // the pen at the start until the outlines are available to paint.
+    const first = trace.querySelector("use");
+    const deadline = performance.now() + 1500;
+    function start() {
+      if (!trace.isConnected) return;
+      if (first.getBBox().width) {
+        ready = true;
+        update();
+      } else if (performance.now() > deadline) finish();
+      else requestAnimationFrame(start);
+    }
+    requestAnimationFrame(start);
   }
 
   button.addEventListener("click", () => {
@@ -157,7 +179,9 @@
     update();
   }).observe(art);
 
+  // A late script must not erase a signature the visitor can already see.
+  const playOnLoad = !reduced.matches && (!image.complete || getComputedStyle(image).opacity === "0");
   button.hidden = false;
-  if (reduced.matches) update();
-  else write();
+  if (playOnLoad) write();
+  else update();
 })();

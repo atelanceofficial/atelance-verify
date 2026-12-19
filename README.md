@@ -6,7 +6,7 @@ AI coding assistants can make changes faster than people can review them. Atelan
 
 **v0.2.0 · Early preview · Apache 2.0 · English / Türkçe**
 
-## Browser tool v1.4.1
+## Browser tool v1.4.2
 
 [Open Verify](https://verify.atelance.com/#review) in English, Turkish, German, French, Spanish, Simplified Chinese or Arabic. The static site processes selected files in your browser. It loads its own scripts, workers, artwork and fonts from the same origin. No file bytes, hashes or report data are uploaded.
 

@@ -365,10 +365,9 @@ h1 span {
   z-index: -1;
   pointer-events: none;
   isolation: isolate;
-  width: min(42%, 498px);
-  aspect-ratio: 464 / 228;
+  width: min(45%, 532px);
   top: 49%;
-  inset-inline-end: 2.2%;
+  inset-inline-end: 1%;
   transform: translateY(-50%);
 }
 .art:before {
@@ -393,9 +392,24 @@ h1 span {
   height: 100%;
   stroke: none;
 }
-/* Keep a light impression of the complete word while the pen moves. */
-.art:has(.trace) img {
-  opacity: 0.21;
+/* The image reserves the same space throughout, including during a replay. */
+.art .trace + img {
+  opacity: 0;
+}
+/* Avoid flashing the finished word before the first pen stroke. If the
+   script is blocked or slow, show the original image automatically. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .art:has(+ #motion[hidden]) img {
+    animation: wait-for-ink 1.2s step-end;
+  }
+  @keyframes wait-for-ink {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 .actions {
@@ -1458,8 +1472,9 @@ footer p {
     position: relative;
     top: auto;
     inset-inline-end: auto;
-    transform: none;
-    width: min(78%, 302px);
+    /* The fine exit strokes extend further to the right than the body of the word. */
+    transform: translateX(1.5%);
+    width: min(86%, 338px);
   }
   .art:before {
     inset: -62% -64%;
@@ -1861,7 +1876,7 @@ footer p {
 }
 [data-report="single"] #result-title:before {
   content: "";
-  background: url(/mark.svg?v=1.4.1) center / contain no-repeat;
+  background: url(/mark.svg?v=1.4.2) center / contain no-repeat;
   flex: none;
   width: 34px;
   height: 26px;

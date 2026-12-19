@@ -1,32 +1,560 @@
 <!doctype html>
 <html lang="es" dir="ltr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111513"><title>Atelance Verify — Revise los cambios de su proyecto.</title>
-<meta name="description" content="Revise cambios de Git sin guardar en el historial desde su ordenador. Vea las rutas modificadas y sugerencias de revisión."><link rel="canonical" href="https://verify.atelance.com/es/">
-<link rel="alternate" hreflang="en" href="https://verify.atelance.com/">
-<link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/">
-<link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/">
-<link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/">
-<link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/">
-<link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/">
-<link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/">
-<link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Atelance Verify"><meta property="og:title" content="Atelance Verify — Revise los cambios de su proyecto."><meta property="og:description" content="Revise cambios de Git sin guardar en el historial desde su ordenador. Vea las rutas modificadas y sugerencias de revisión."><meta property="og:url" content="https://verify.atelance.com/es/"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="stylesheet" href="/style.css">
-<script defer src="/review-engine.js?v=1.1.0"></script><script defer src="/review.js?v=1.1.0"></script>
-</head>
-<body><a class="skip" href="#main">Ir al contenido</a><div class="shell">
-<header class="nav"><a class="brand" href="/es/" dir="ltr" aria-label="Atelance Verify"><span>Verify<span class="dot">.</span><span class="brand-slash">/ </span><span class="brand-product">Atelance.com</span></span></a>
-<nav class="nav-links"><a href="#features">Funciones</a><a href="#start">Primeros pasos</a><a href="https://github.com/atelanceofficial/atelance-verify">GitHub <span aria-hidden="true">↗</span></a></nav>
-<details class="language"><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="sr">Idioma: </span><bdi>Español</bdi><span aria-hidden="true">⌄</span></summary><div class="language-menu"><a href="/" lang="en" hreflang="en" dir="ltr">English<span aria-hidden="true"></span></a><a href="/tr/" lang="tr" hreflang="tr" dir="ltr">Türkçe<span aria-hidden="true"></span></a><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch<span aria-hidden="true"></span></a><a href="/fr/" lang="fr" hreflang="fr" dir="ltr">Français<span aria-hidden="true"></span></a><a href="/es/" lang="es" hreflang="es" dir="ltr" aria-current="page">Español<span aria-hidden="true">✓</span></a><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr">简体中文<span aria-hidden="true"></span></a><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية<span aria-hidden="true"></span></a></div></details></header>
-<main id="main">
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span>Código abierto <bdi class="version">WEB v1.1.0</bdi></div><h1>Revise los cambios de su proyecto.</h1><p class="tagline">Vea qué archivos han cambiado y qué debe comprobar.</p><p class="intro">Analice un archivo, compare versiones o revise los cambios de Git.</p>
-<div class="actions"><a class="button primary" href="#review">Iniciar revisión <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip">Descargar código fuente <span aria-hidden="true">↓</span></a><a class="button secondary" href="/demo-en.html">Ver informe de ejemplo <span aria-hidden="true">↗</span></a></div><p class="fine">Sin cuenta ni clave API. Sus archivos permanecen en el navegador.</p><p class="fine">Herramienta web v1.1.0 · Línea de comandos v0.2.0</p></div>
-<aside class="instrument" aria-label="Informe de ejemplo"><div class="instrument-top"><span class="brand-mini" dir="ltr">V<span class="dot">.</span> / VERIFY</span><span class="chip">Informe de ejemplo</span></div><div class="instrument-inner"><div class="eyebrow">01 — <bdi>VERIFY</bdi></div><h2>Informe de revisión</h2><div class="metrics"><div><span>07</span><p>Rutas modificadas</p></div><div><span>05</span><p>Puntos que revisar</p></div></div><p class="notice"><span aria-hidden="true">◉</span> No se ejecutaron pruebas.</p><div class="finding"><span class="finding-symbol" aria-hidden="true">−</span><div>Se eliminó un archivo de prueba<code dir="ltr">tests/checkout.test.ts</code></div></div><div class="finding"><span class="finding-symbol gold" aria-hidden="true">~</span><div>Cambió un archivo de dependencias<code dir="ltr">package.json</code></div></div><p class="fine">Datos de ejemplo, no una revisión real.</p></div></aside>
-</section>
-<div class="trust"><span>Funciona en su ordenador</span><span>No requiere clave API</span><span>No requiere paquetes de Python adicionales</span><span dir="ltr">Apache 2.0</span></div>
-<section class="section review-workspace" id="review"><div class="section-label"><span>00</span> VERIFY / WEB</div><h2>Iniciar revisión</h2><p class="intro">Sin cuenta ni clave API. Sus archivos permanecen en el navegador.</p><p class="fine">Herramienta web v1.1.0 · Línea de comandos v0.2.0</p><noscript><p class="notice">La revisión web requiere JavaScript. La herramienta de línea de comandos funciona sin él.</p></noscript><div id="review-controls" hidden><div class="review-modes" role="group"><button type="button" class="button secondary" id="mode-single" aria-pressed="true">Analizar un archivo</button><button type="button" class="button secondary" id="mode-files" aria-pressed="false">Comparar archivos</button><button type="button" class="button secondary" id="mode-folder" aria-pressed="false">Comparar carpetas</button><button type="button" class="button secondary" id="mode-git" aria-pressed="false">Revisar cambios de Git</button></div><div id="single-panel"><p>Elija un archivo de cualquier tipo. Verify calcula su huella y comprueba las cabeceras reconocidas. Para texto UTF-8 de hasta 4 MiB, también comprueba las líneas, la sintaxis JSON y posibles marcadores de conflicto.</p><label class="file-box">Elegir archivo<input type="file" id="single-file"></label></div><div id="files-panel" hidden><p>Seleccione cualquier tipo de archivo. Elija las versiones anteriores y nuevas. Los archivos se emparejan por nombre; use carpetas para conservar subcarpetas. Los ZIP no se descomprimen.</p><div class="folder-grid"><label class="file-box">Archivos anteriores<input id="files-old" type="file" multiple></label><label class="file-box">Archivos nuevos<input id="files-new" type="file" multiple></label></div></div><div id="folder-panel" hidden><p>Elija una copia anterior y otra nueva del proyecto. Los archivos se comparan localmente; no se envían.</p><div class="folder-grid"><label class="file-box">Carpeta anterior<input id="folder-old" type="file" webkitdirectory multiple></label><label class="file-box">Carpeta nueva<input id="folder-new" type="file" webkitdirectory multiple></label></div></div><div id="git-panel" hidden><p>Pegue la salida de Git status o seleccione un JSON de Verify o un archivo de estado sin procesar. Ejecute este comando en la carpeta del proyecto:</p><div class="command" dir="ltr"><pre><code>git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all</code></pre></div><p class="fine">Estado Git: el primer carácter indica cambios preparados para el commit, el segundo cambios en la carpeta de trabajo. M = modificado, A = añadido, D = eliminado, T = tipo cambiado, U = conflicto, ?? = sin seguimiento. Un punto representa un espacio.</p><label for="git-input">Estado de Git o JSON</label><textarea id="git-input" dir="ltr" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="8388608"></textarea><label class="file-box">Elegir archivo (opcional)<span class="fine" style="display:block">Elija un archivo de estado Git o JSON de Verify (cualquier extensión). Otros contenidos no son estados Git.</span><input type="file" id="git-file"></label></div><div class="actions"><button type="button" class="button primary" id="run-review">Revisar ahora</button><button type="button" class="button secondary" id="try-example">Probar un ejemplo</button><button type="button" class="button secondary" id="clear-review">Limpiar</button></div><p class="fine">La comparación detecta diferencias de contenido, no la calidad del código ni el historial de Git. No compara carpetas vacías. El navegador debe admitir la selección de carpetas. El modo Git usa solo la lista facilitada.</p><p class="fine">Entrada demasiado grande: 10 000 rutas, 64 MiB por archivo, 512 MiB entre carpetas, 8 MiB de estado.</p><p id="review-message" role="status" aria-live="polite"></p><div id="review-result" hidden><div class="review-result-top"><h3 id="result-title"></h3><button type="button" class="button secondary" id="save-report">Descargar JSON</button></div><p id="example-notice" class="notice" hidden>Datos de ejemplo, no su proyecto.</p><div id="single-details" hidden></div><p class="notice">No se ejecutaron pruebas. No se verificó la corrección ni la seguridad del código.</p><div id="comparison-details"><div class="metrics"><div><span id="changed-count">0</span><p>Rutas modificadas</p></div><div><span id="finding-count">0</span><p>Puntos que revisar</p></div></div><p id="excluded-count" class="fine"></p><div id="finding-list"></div><div class="review-table-wrap"><table class="review-table"><thead><tr><th scope="col">Estado</th><th scope="col">Ruta del archivo</th></tr></thead><tbody id="changed-list"></tbody></table></div></div></div></div></section>
-<section class="section" id="features"><div class="section-label"><span>01</span> Funciones</div><h2>Qué hace Verify</h2><div class="cards"><article class="feature"><div class="number">01<span aria-hidden="true">✳</span></div><h3>Encuentre cambios que debe revisar</h3><p>Vea los archivos de prueba eliminados, los cambios en archivos de dependencias, las rutas que podrían ser sensibles y los conflictos de Git.</p></article><article class="feature"><div class="number">02<span aria-hidden="true">✳</span></div><h3>Sepa qué debe comprobar</h3><p>Cada hallazgo muestra las rutas de los archivos y las comprobaciones sugeridas.</p></article><article class="feature"><div class="number">03<span aria-hidden="true">✳</span></div><h3>Lea o guarde un informe</h3><p>Lea informes en el navegador o en la terminal, o expórtelos en JSON. Los informes están disponibles en inglés y turco.</p></article></div></section>
-<section class="section" id="start"><div class="section-label"><span>02</span> Primeros pasos</div><h2>Cómo usar Verify</h2><div class="steps"><article class="step"><span class="step-num">01</span><h3>Instale Python y Git</h3><p>Instale Python 3.10 o posterior y Git en su ordenador.</p><div class="step-links"><a href="https://www.python.org/downloads/">Python</a><a href="https://git-scm.com/downloads">Git</a></div></article><article class="step"><span class="step-num">02</span><h3>Descargue Verify</h3><p>Descargue el archivo ZIP y extráigalo. Abra una terminal (ventana de comandos) en la carpeta extraída.</p><div class="step-links"><a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip">Descargar código fuente</a></div></article><article class="step"><span class="step-num">03</span><h3>Cree un informe</h3><p>En el comando siguiente, sustituya /path/to/project por la ruta de un proyecto Git local de confianza. Pegue el comando en la terminal y pulse Intro.</p></article></div><div class="command" dir="ltr"><span aria-hidden="true">›</span><pre><code>python -m atelance_verify --repo "/path/to/project" --format html --output review.html</code></pre></div><p class="guide">Abra review.html en el navegador. Guarde los informes fuera del proyecto revisado. Si python no funciona, pruebe python3 o py. <a href="https://github.com/atelanceofficial/atelance-verify#try-it">Instrucciones completas</a></p></section>
-<section class="section limits"><div><div class="section-label"><span>03</span> Política de seguridad</div><h2>Qué no comprueba Verify</h2><p>Verify revisa rutas de archivos y el estado de Git, no el código dentro de los archivos. No ejecuta pruebas ni garantiza que su código funcione o sea seguro. Use solo repositorios locales de confianza. Los informes pueden contener rutas privadas. Verify no ha pasado una auditoría de seguridad independiente.</p><a class="button secondary" href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md">Política de seguridad <span aria-hidden="true">↗</span></a></div><div class="monogram" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" stroke="currentColor" opacity=".45"/><path d="M10 11l8 19 13-20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="29" r="1.6" fill="currentColor"/></svg></div></section>
-</main><footer><div><a class="brand footer-brand" href="https://atelance.com" dir="ltr"><span>Verify<span class="dot">.</span><span class="brand-slash">/ </span><span class="brand-product">Atelance.com</span></span></a><p>Gratis y de código abierto.</p><p class="fine">Desarrollado por Atelance · Apache 2.0</p></div><div class="footer-links"><a href="https://atelance.com">Atelance</a><a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a><a href="https://github.com/atelanceofficial/atelance-verify/issues">Comentarios</a></div></footer>
-</div></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#071310" />
+    <title>Atelance Verify — Verifica archivos. Compara cambios.</title>
+    <meta
+      name="description"
+      content="Cuenta líneas de PDF, valida JSON y compara archivos en tu dispositivo."
+    />
+    <link rel="canonical" href="https://verify.atelance.com/es/" />
+    <link rel="alternate" hreflang="en" href="https://verify.atelance.com/" />
+    <link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/" />
+    <link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/" />
+    <link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/" />
+    <link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/" />
+    <link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Atelance Verify" />
+    <meta property="og:title" content="Atelance Verify — Verifica archivos. Compara cambios." />
+    <meta
+      property="og:description"
+      content="Cuenta líneas de PDF, valida JSON y compara archivos en tu dispositivo."
+    />
+    <meta property="og:url" content="https://verify.atelance.com/es/" />
+    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.4.2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Atelance Verify" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.4.2" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.4.2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.4.2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/inter-latin-wght-normal.woff2" />
+    <link rel="stylesheet" href="/style.css?v=1.4.2" />
+    <script defer="" src="/motion.js?v=1.4.2"></script>
+    <script defer="" src="/review-engine.js?v=1.4.2"></script>
+    <script defer="" src="/file-report.js?v=1.4.2"></script>
+    <script defer="" src="/review.js?v=1.4.2"></script>
+    <noscript
+      ><style>
+        #open-file,
+        #try-example,
+        .menu {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip" href="#main">Ir al contenido</a>
+    <div class="shell">
+      <header class="nav">
+        <a class="brand" href="/es/" dir="ltr" aria-label="Atelance Verify"
+          ><img src="/brand.svg?v=1.4.2" width="892" height="134" alt="Atelance Verify"
+        /></a>
+        <nav class="nav-links" id="links">
+          <a href="#features">Funciones</a><a href="#start">Guía CLI</a
+          ><a href="https://github.com/atelanceofficial/atelance-verify"
+            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-github">
+              <path
+                d="M9 21v-3.5q0-1 .7-1.7C5 15.2 3 13 3 9q0-2 1.6-3.5Q4 4 4.8 2q2 0 4 1.5 3-.9 6.4 0Q17 2 19.2 2q.8 2 .2 3.5Q21 7 21 9q0 6-6.7 6.8.7.7.7 2V21M9 19q-4 1-5-1.5L2 16"
+              ></path></svg
+            >GitHub<svg aria-hidden="true" viewBox="0 0 24 24" class="i-external">
+              <path d="M6 18 18 6M7 6h11v11"></path></svg
+          ></a>
+        </nav>
+        <details class="language">
+          <summary>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="12" cy="12" r="9"></circle>
+              <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+              <path d="M3 12h18"></path></svg
+            ><span class="sr">Idioma: </span><bdi>Español</bdi
+            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-down"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="language-menu">
+            <a href="/" lang="en" hreflang="en" dir="ltr">English<span aria-hidden="true"></span></a
+            ><a href="/tr/" lang="tr" hreflang="tr" dir="ltr">Türkçe<span aria-hidden="true"></span></a
+            ><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch<span aria-hidden="true"></span></a
+            ><a href="/fr/" lang="fr" hreflang="fr" dir="ltr">Français<span aria-hidden="true"></span></a
+            ><a href="/es/" lang="es" hreflang="es" dir="ltr" aria-current="page"
+              >Español<span aria-hidden="true">✓</span></a
+            ><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr"
+              >简体中文<span aria-hidden="true"></span></a
+            ><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية<span aria-hidden="true"></span></a>
+          </div>
+        </details>
+        <button class="menu" aria-label="Menú" aria-controls="links" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="i-menu">
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+        </button>
+      </header>
+      <main id="main">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM9 12l2 2 4-5" /></svg
+              >Ejecución local
+            </div>
+            <h1>Verifica archivos. <span>Compara cambios.</span></h1>
+            <p>Cuenta las líneas de un PDF, detecta errores JSON y compara versiones de un archivo.</p>
+            <div class="actions">
+              <button type="button" class="button primary" id="open-file">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
+                  <path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+                </svg>
+                Elegir archivo
+              </button>
+              <button class="button secondary" id="try-example">
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play">
+                  <path d="M7 4 20 12 7 20Z"></path></svg
+                >Probar ejemplo
+              </button>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <img src="/signature.svg?v=1.4.2" width="568" height="264" fetchpriority="high" alt="" />
+          </div>
+          <button
+            type="button"
+            id="motion"
+            hidden
+            data-replay="Volver a dibujar la firma"
+            data-pause="Pausar el trazado"
+            data-resume="Reanudar el trazado"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-pause"><path d="M9 5v14m6-14v14" /></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play"><path d="M7 4 20 12 7 20Z" /></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-replay">
+              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+            </svg>
+          </button>
+        </section>
+
+        <section class="section review-workspace" id="review" tabindex="-1" aria-labelledby="review-title">
+          <h2 class="sr" id="review-title">Iniciar revisión</h2>
+          <noscript
+            ><p class="notice">
+              La revisión web requiere JavaScript. La herramienta de línea de comandos funciona sin él.
+            </p></noscript
+          >
+          <div
+            id="review-controls"
+            hidden=""
+            data-drop-error="Usa el selector para carpetas. Suelta aquí un solo archivo."
+            data-copied="Copiado"
+            data-failed="Copiar manualmente"
+          >
+            <div class="review-modes" role="group" aria-label="Iniciar revisión">
+              <button
+                type="button"
+                class="button secondary"
+                id="mode-single"
+                aria-pressed="true"
+                aria-controls="single-panel"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-single">
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h5"
+                  ></path></svg
+                ><span>Un archivo</span></button
+              ><button
+                type="button"
+                class="button secondary"
+                id="mode-files"
+                aria-pressed="false"
+                aria-controls="files-panel"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-files">
+                  <path d="M5 8h13l-4-4M19 16H6l4 4"></path></svg
+                ><span>Comparar archivos</span></button
+              ><button
+                type="button"
+                class="button secondary"
+                id="mode-folder"
+                aria-pressed="false"
+                aria-controls="folder-panel"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-folder">
+                  <path
+                    d="M3 5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10h18"
+                  ></path></svg
+                ><span>Comparar carpetas</span></button
+              ><button
+                type="button"
+                class="button secondary"
+                id="mode-git"
+                aria-pressed="false"
+                aria-controls="git-panel"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-git">
+                  <path
+                    d="M6 3v12m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12-12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 9q0 9-9 9"
+                  ></path></svg
+                ><span>Cambios de Git</span>
+              </button>
+            </div>
+            <div id="single-panel" class="review-panel">
+              <label class="file-box drop"
+                ><span class="upload" aria-hidden="true">
+                  <span class="sheet back-sheet"></span>
+                  <span class="sheet front-sheet"
+                    ><svg viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6" /></svg
+                  ></span>
+                </span>
+                <span class="prompt"
+                  >Suelta un archivo aquí <strong>o elige uno en tu dispositivo</strong></span
+                >
+                <small>Cualquier formato <span>·</span> Hasta 64 MiB</small>
+                <input type="file" id="single-file" aria-label="Elegir archivo"
+              /></label>
+            </div>
+            <div id="files-panel" hidden="" class="review-panel">
+              <p>
+                Seleccione cualquier tipo de archivo. Elija las versiones anteriores y nuevas. Los archivos se
+                emparejan por nombre; use carpetas para conservar subcarpetas. Los ZIP no se descomprimen.
+              </p>
+              <div class="folder-grid">
+                <label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
+                  >Archivos anteriores<input id="files-old" type="file" multiple="" /></label
+                ><label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
+                  >Archivos nuevos<input id="files-new" type="file" multiple=""
+                /></label>
+              </div>
+            </div>
+            <div id="folder-panel" hidden="" class="review-panel">
+              <p>
+                Elija una copia anterior y otra nueva del proyecto. Los archivos se comparan localmente; no se
+                envían.
+              </p>
+              <div class="folder-grid">
+                <label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
+                  >Carpeta anterior<input id="folder-old" type="file" webkitdirectory="" multiple="" /></label
+                ><label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
+                  >Carpeta nueva<input id="folder-new" type="file" webkitdirectory="" multiple=""
+                /></label>
+              </div>
+            </div>
+            <div id="git-panel" hidden="" class="review-panel">
+              <p>
+                Pegue la salida de Git status o seleccione un JSON de Verify o un archivo de estado sin
+                procesar. Ejecute este comando en la carpeta del proyecto:
+              </p>
+              <div class="command" dir="ltr">
+                <pre><code id="git-status-command">git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all</code></pre>
+                <button type="button" class="button secondary" id="copy-git-command">Copiar</button>
+              </div>
+              <p class="fine">
+                Estado Git: el primer carácter indica cambios preparados para el commit, el segundo cambios en
+                la carpeta de trabajo. M = modificado, A = añadido, D = eliminado, T = tipo cambiado, U =
+                conflicto, ?? = sin seguimiento. Un punto representa un espacio.
+              </p>
+              <div class="git-source-switch" role="group">
+                <button
+                  class="button secondary"
+                  id="git-source-text"
+                  aria-pressed="true"
+                  aria-controls="git-text-panel"
+                >
+                  Pegar texto</button
+                ><button
+                  class="button secondary"
+                  id="git-source-file"
+                  aria-pressed="false"
+                  aria-controls="git-file-panel"
+                >
+                  Abrir archivo
+                </button>
+              </div>
+              <div id="git-text-panel">
+                <label for="git-input">Estado de Git o JSON</label
+                ><textarea
+                  id="git-input"
+                  dir="ltr"
+                  rows="6"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocapitalize="off"
+                ></textarea>
+              </div>
+              <div id="git-file-panel" hidden="">
+                <label class="file-box"
+                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
+                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
+                  ><span>Estado de Git o JSON de Verify</span
+                  ><span class="fine" style="display: block"
+                    >Elija un archivo de estado Git o JSON de Verify (cualquier extensión). Otros contenidos
+                    no son estados Git.</span
+                  ><input type="file" id="git-file"
+                /></label>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="button primary" id="run-review">Revisar ahora</button
+              ><button type="button" class="button secondary" id="clear-review">Limpiar</button>
+            </div>
+            <p id="review-message" role="status" aria-live="polite"></p>
+            <div class="privacy">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="i-lock">
+                <path
+                  d="M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 5v2"
+                ></path></svg
+              >Tus archivos se quedan en este dispositivo
+            </div>
+            <details class="limits-help">
+              <summary>
+                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-info">
+                  <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v5m0-9v.3"></path></svg
+                >Controles y límites<svg aria-hidden="true" viewBox="0 0 24 24" class="i-down">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </summary>
+              <p>
+                Hasta 64 MiB por archivo. Se cuentan líneas y se revisan JSON y marcadores de conflicto en
+                textos UTF-8 y UTF-16 con BOM. En PDF se estiman las líneas de texto sin incluir imágenes.
+                Límite de 1000 páginas y 25 segundos por PDF.
+              </p>
+              <p class="fine">
+                La comparación detecta diferencias de contenido, no la calidad del código ni el historial de
+                Git. No compara carpetas vacías. El navegador debe admitir la selección de carpetas. El modo
+                Git usa solo la lista facilitada.
+              </p>
+              <p class="fine">
+                Límites · 10 000 rutas, 64 MiB por archivo, 512 MiB entre carpetas, 8 MiB de estado.
+              </p>
+            </details>
+            <div id="review-result" hidden="">
+              <div class="review-result-top">
+                <h3 id="result-title"></h3>
+                <button id="new-file" type="button" hidden=""></button>
+                <div class="review-result-downloads">
+                  <button class="button secondary" id="save-readable-report">Descargar TXT</button
+                  ><button type="button" class="button secondary" id="save-report">Descargar JSON</button>
+                </div>
+              </div>
+              <p id="example-notice" class="notice" hidden="">Datos de ejemplo, no su proyecto.</p>
+              <div id="single-details" hidden="" aria-labelledby="result-title"></div>
+              <div id="checksum" hidden="">
+                <div class="digest-head">
+                  <h4 id="hash-title"></h4>
+                  <button id="copy-hash" type="button" aria-label="Copiar SHA-256">Copiar SHA-256</button>
+                </div>
+                <code id="fingerprint" dir="ltr" translate="no"></code>
+                <label for="expected">SHA-256 esperado</label
+                ><input
+                  id="expected"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="256"
+                  placeholder="SHA-256"
+                  aria-describedby="match"
+                  autocapitalize="off"
+                /><output
+                  id="match"
+                  for="expected"
+                  data-invalid="Introduce 64 caracteres hexadecimales"
+                  data-match="Las huellas coinciden"
+                  data-mismatch="Las huellas no coinciden"
+                ></output>
+              </div>
+              <p class="notice">
+                No se ejecutaron pruebas. No se verificó la corrección ni la seguridad del código.
+              </p>
+              <div id="comparison-details">
+                <div class="metrics">
+                  <div>
+                    <span id="changed-count">0</span>
+                    <p>Rutas modificadas</p>
+                  </div>
+                  <div>
+                    <span id="finding-count">0</span>
+                    <p>Puntos que revisar</p>
+                  </div>
+                </div>
+                <p id="excluded-count" class="fine"></p>
+                <div id="finding-list"></div>
+                <div id="filters" hidden="">
+                  <input
+                    type="search"
+                    id="search"
+                    placeholder="Buscar rutas"
+                    aria-label="Buscar rutas"
+                    autocomplete="off"
+                    spellcheck="false"
+                  /><select id="status-filter" aria-label="Todos los estados">
+                    <option value="">Todos los estados</option></select
+                  ><output id="matches"></output>
+                </div>
+                <div class="review-table-wrap">
+                  <table class="review-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Ruta del archivo</th>
+                      </tr>
+                    </thead>
+                    <tbody id="changed-list"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="section" id="features">
+          <h2>Qué hace Verify</h2>
+          <div class="cards">
+            <article class="feature">
+              <div class="number">
+                <svg viewBox="0 0 86 60" aria-hidden="true">
+                  <path class="etched" d="M9 20V9h11m21 0h11v11M9 42v11h11m21 0h11V42" />
+                  <path
+                    d="M14 29a16 16 0 0 1 32 0l-.5 5M16 41q1-4 1.2-11a12.8 12.8 0 0 1 25.6-1l-.1 5M19 45q2-6 2.2-16a8.9 8.9 0 0 1 17.8 0l-.2 5M23 47q2-6 2-18a5.1 5.1 0 0 1 10.2 0q0 9-2.3 15M27 48q2.8-8 3-19M31 47l.6-1.5"
+                  />
+                  <circle cx="53" cy="43" r="12" class="disc" />
+                  <path class="mark" d="m48 43 3 3 7-7" />
+                </svg>
+              </div>
+              <h3>Verifica una huella</h3>
+              <p>
+                Compara el SHA-256 del archivo con un valor de confianza. Una coincidencia indica contenido
+                idéntico, sin garantizar su seguridad.
+              </p>
+            </article>
+            <article class="feature">
+              <div class="number">
+                <svg viewBox="0 0 86 60" aria-hidden="true">
+                  <path class="etched" d="M10 7h29l8 8v39H10zM37 8v10h10M18 16h12M18 46h20" />
+                  <rect x="19" y="21" rx="2" width="49" height="10" class="minus" />
+                  <path class="removed" d="M23 26h5m6 0h17" />
+                  <rect x="19" y="33" rx="2" width="58" height="10" class="plus" />
+                  <path d="M23 38h5m-2.5-2.5v5m8.5-2.5h32" />
+                </svg>
+              </div>
+              <h3>Consulta los cambios</h3>
+              <p>
+                Abre un archivo modificado para ver las líneas añadidas y eliminadas. Cada archivo UTF-8
+                admite hasta 256 KiB y 1000 líneas.
+              </p>
+            </article>
+            <article class="feature">
+              <div class="number">
+                <svg viewBox="0 0 86 60" aria-hidden="true">
+                  <path class="etched" d="M8 15v39h32m-27-43v38h30" />
+                  <path d="M18 6h27l9 9v29H18zM44 6v10h10M25 17h11M25 24h21M25 30h15M25 36h12" />
+                  <circle class="disc" cx="56" cy="43" r="12" />
+                  <path class="mark" d="M56 37v11m-4-4 4 4 4-4" />
+                </svg>
+              </div>
+              <h3>Guarda el informe</h3>
+              <p>
+                Busca por ruta, filtra por estado o descarga el informe completo en TXT o JSON. Las vistas de
+                líneas no se exportan.
+              </p>
+              <a class="button secondary" href="/demo-en.html"
+                >Ver informe de ejemplo
+                <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M6 18 18 6M7 6h11v11"></path></svg
+              ></a>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="start">
+          <h2>Cómo usar Verify</h2>
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">01</span>
+              <h3>Instale Python y Git</h3>
+              <p>Instale Python 3.10 o posterior y Git en su ordenador.</p>
+              <div class="step-links">
+                <a href="https://www.python.org/downloads/">Python</a
+                ><a href="https://git-scm.com/downloads">Git</a>
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">02</span>
+              <h3>Descargue Verify</h3>
+              <p>
+                Descargue el archivo ZIP y extráigalo. Abra una terminal (ventana de comandos) en la carpeta
+                extraída.
+              </p>
+              <div class="step-links">
+                <a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip"
+                  >Descargar código fuente</a
+                >
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">03</span>
+              <h3>Cree un informe</h3>
+              <p>
+                En el comando siguiente, sustituya /path/to/project por la ruta de un proyecto Git local de
+                confianza. Pegue el comando en la terminal y pulse Intro.
+              </p>
+            </article>
+          </div>
+          <div class="command" dir="ltr">
+            <span aria-hidden="true">›</span>
+            <pre><code>python -m atelance_verify <span class="flag">--repo</span> <span class="path">"/path/to/project"</span> <span class="flag">--format</span> html <span class="flag">--output</span> review.html</code></pre>
+            <button class="button secondary" id="copy-cli" dir="auto">Copiar comando</button>
+          </div>
+          <p class="guide">
+            Abra review.html en el navegador. Guarde los informes fuera del proyecto revisado. Si python no
+            funciona, pruebe python3 o py.
+            <a href="https://github.com/atelanceofficial/atelance-verify#try-it">Instrucciones completas</a>
+          </p>
+        </section>
+        <section class="section limits">
+          <div>
+            <h2>Qué no comprueba Verify</h2>
+            <p>
+              Verify procesa los archivos en el navegador. La revisión de Git utiliza el estado o JSON
+              proporcionado. No ejecuta pruebas ni garantiza que su código funcione o sea seguro. Use solo
+              repositorios locales de confianza. Los informes pueden contener rutas privadas. Verify no ha
+              pasado una auditoría de seguridad independiente.
+            </p>
+            <a
+              class="button secondary"
+              href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md"
+              >Política de seguridad
+              <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 18 18 6M7 6h11v11"></path></svg
+            ></a>
+          </div>
+          <div class="monogram" aria-hidden="true">
+            <img src="/mark.svg?v=1.4.2" width="158" height="112" alt="" />
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div>
+          <a class="brand footer-brand" href="https://atelance.com" dir="ltr"
+            ><img src="/brand.svg?v=1.4.2" width="892" height="134" alt="Atelance Verify"
+          /></a>
+          <p>Gratis y de código abierto.</p>
+          <p class="fine">Desarrollado por Atelance · Apache 2.0 · <bdi>v1.4.2</bdi></p>
+        </div>
+        <div class="footer-links">
+          <a href="https://atelance.com">Atelance</a
+          ><a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a
+          ><a href="https://github.com/atelanceofficial/atelance-verify/issues">Comentarios</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

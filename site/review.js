@@ -4,7 +4,6 @@ const locales={"en":["Start review","Compare folders","Review Git changes","Choo
 const translations={"en":[["Git conflict","Resolve the conflict before committing."],["Test file removed","Check why the test was removed."],["Potentially sensitive path changed","Check configuration, access rules and secrets locally."],["Dependency file changed","Review the dependency changes and licenses."],["Only a lockfile changed","Check whether indirect dependency changes are expected."],["Code changed without detected test changes","Check existing test coverage and run relevant tests."],["Staged and unstaged changes","Review both versions of the file."],["Test file changed","Review the test and run it independently."],["New untracked files","Decide whether to add or ignore these files."]],"tr":[["Birleştirme çakışması","Commit oluşturmadan önce çakışmayı çöz."],["Test dosyası silindi","Silinen testin hâlâ gerekli olup olmadığına bak."],["Dosya gizli bilgi içerebilir","Gizli bilgileri, erişim kurallarını ve ayarları kendi cihazında kontrol et."],["Bağımlılık dosyası değişti","Paket değişikliklerini ve lisanslarını kontrol et."],["Bağımlılık kilit dosyası değişti","Paket listesinde değişiklik görünmüyor. Kilit dosyasındaki değişiklikleri kontrol et."],["Kod değişti, test değişikliği görünmüyor","İlgili testleri çalıştır. Yeni bir test gerekip gerekmediğine bak."],["Dosyanın bazı değişiklikleri commit için hazırlandı","Commit’e girecek değişiklikleri ve çalışma klasöründeki son değişiklikleri incele."],["Test dosyası değişti","Değişen testi incele ve çalıştır."],["Git’in izlemediği yeni dosyalar","Git’e ekleyeceğin ve yok sayacağın dosyaları belirle."]],"de":[["Git-Konflikt","Lösen Sie den Konflikt vor dem Commit."],["Testdatei gelöscht","Prüfen Sie, warum der Test entfernt wurde."],["Potenziell sensibler Pfad geändert","Prüfen Sie Konfiguration, Zugriffsregeln und Geheimnisse lokal."],["Abhängigkeitsdatei geändert","Prüfen Sie Abhängigkeiten und Lizenzen."],["Nur Lockdatei geändert","Prüfen Sie, ob indirekte Abhängigkeitsänderungen erwartet sind."],["Code geändert, keine Teständerung erkannt","Prüfen Sie die Testabdeckung und führen Sie relevante Tests aus."],["Vorgemerkte und nicht vorgemerkte Änderungen","Prüfen Sie beide Dateiversionen."],["Testdatei geändert","Prüfen Sie den Test und führen Sie ihn separat aus."],["Neue nicht erfasste Dateien","Entscheiden Sie, ob diese Dateien hinzugefügt oder ignoriert werden sollen."]],"fr":[["Conflit Git","Résolvez le conflit avant le commit."],["Fichier de test supprimé","Vérifiez pourquoi le test a été supprimé."],["Chemin potentiellement sensible modifié","Vérifiez localement la configuration, les accès et les secrets."],["Fichier de dépendances modifié","Vérifiez les dépendances et les licences."],["Seul le fichier de verrouillage a changé","Vérifiez si les changements de dépendances indirectes sont attendus."],["Code modifié sans changement de test détecté","Vérifiez la couverture et lancez les tests pertinents."],["Changements indexés et non indexés","Examinez les deux versions du fichier."],["Fichier de test modifié","Examinez le test et exécutez-le séparément."],["Nouveaux fichiers non suivis","Décidez de les ajouter ou de les ignorer."]],"es":[["Conflicto de Git","Resuelva el conflicto antes del commit."],["Archivo de prueba eliminado","Compruebe por qué se eliminó la prueba."],["Ruta potencialmente sensible modificada","Revise la configuración, los permisos y los secretos localmente."],["Archivo de dependencias modificado","Revise las dependencias y sus licencias."],["Solo cambió el archivo de bloqueo","Compruebe si se esperaban cambios de dependencias indirectas."],["Código modificado sin cambios de pruebas detectados","Revise la cobertura y ejecute las pruebas pertinentes."],["Cambios preparados y no preparados","Revise ambas versiones del archivo."],["Archivo de prueba modificado","Revise la prueba y ejecútela por separado."],["Archivos nuevos sin seguimiento","Decida si debe añadirlos o ignorarlos."]],"zh":[["Git 冲突","请在提交前解决冲突。"],["测试文件已删除","检查删除测试的原因。"],["可能敏感的路径已更改","在本地检查配置、访问规则和机密信息。"],["依赖文件已更改","检查依赖更改和许可证。"],["仅锁定文件发生更改","确认间接依赖更改是否符合预期。"],["代码已更改，但未检测到测试更改","检查现有测试覆盖率，并运行相关测试。"],["同时存在已暂存和未暂存的更改","检查文件的两个版本。"],["测试文件已更改","检查测试并单独运行。"],["新的未跟踪文件","决定添加还是忽略这些文件。"]],"ar":[["تعارض Git","حلّ التعارض قبل حفظ التغييرات."],["حُذف ملف اختبار","تحقق من سبب حذف الاختبار."],["تغيّر مسار قد يكون حساساً","راجع الإعدادات والصلاحيات والأسرار محلياً."],["تغيّر ملف التبعيات","راجع التغييرات في التبعيات وتراخيصها."],["تغيّر ملف القفل فقط","تحقق مما إذا كانت تغييرات التبعيات غير المباشرة متوقعة."],["تغيّرت الشيفرة ولم تُرصد تغييرات في الاختبارات","تحقق من تغطية الاختبارات وشغّل الاختبارات المناسبة."],["تغييرات مجهّزة وغير مجهّزة للحفظ","راجع نسختي الملف."],["تغيّر ملف اختبار","راجع الاختبار وشغّله بشكل مستقل."],["ملفات جديدة غير متتبّعة","حدد ما إذا كنت ستضيف هذه الملفات أم تتجاهلها."]]};
 const ids=["conflict","test_removed","sensitive","manifest","lock_only","no_test_change","partial","test_changed","untracked"];
 const fileCopy={"en":["Compare files","Select any file type. Choose the earlier and newer files to compare. Multiple files are matched by name; use folder mode to preserve subfolders. ZIP files are compared as files, not extracted.","Earlier files","Newer files","File comparison","Select at least one file on each side. Duplicate file names are not supported in file mode. Each file must be at most 64 MiB.","Choose a Git status or Verify JSON file (any extension). Other file contents cannot be read as Git status.","Compare files or folders to see changes. For Git-specific checks, choose Git review."],"tr":["Dosyaları karşılaştır","Eski ve yeni dosyaları seç. Verify aynı adlı dosyaları eşleştirir. Alt klasörleri de karşılaştırmak için “Klasör farkları”nı seç.","Eski dosyalar","Yeni dosyalar","Dosya farkları","Dosyalar karşılaştırılamadı. Bir tarafta aynı ada sahip dosyalar varsa bunlardan birini seçip yeniden dene.","Git çıktısını veya Verify raporunu dosyadan aç.","Sürümler arasındaki farkı görmek için dosyaları veya klasörleri karşılaştır. Projendeki Git değişiklikleri için “Git durumu”nu seç."],"de":["Dateien vergleichen","Wählen Sie beliebige Dateitypen. Wählen Sie ältere und neuere Dateien. Mehrere Dateien werden nach Namen zugeordnet; für Unterordner nutzen Sie den Ordnermodus. ZIP-Dateien werden nicht entpackt.","Ältere Dateien","Neuere Dateien","Dateivergleich","Wählen Sie auf beiden Seiten mindestens eine Datei. Doppelte Dateinamen sind nicht möglich. Maximal 64 MiB pro Datei.","Wählen Sie eine Git-Status- oder Verify-JSON-Datei (beliebige Endung). Andere Inhalte sind kein Git-Status.","Vergleichen Sie Dateien oder Ordner. Für Git-spezifische Prüfungen wählen Sie Git."],"fr":["Comparer des fichiers","Choisissez tout type de fichier. Sélectionnez les anciennes et nouvelles versions. Les fichiers sont associés par nom ; utilisez le mode dossiers pour conserver les sous-dossiers. Les ZIP ne sont pas décompressés.","Anciens fichiers","Nouveaux fichiers","Comparaison de fichiers","Choisissez au moins un fichier de chaque côté. Les noms en double ne sont pas acceptés. Maximum 64 Mio par fichier.","Choisissez un fichier de statut Git ou JSON Verify (toute extension). Les autres contenus ne sont pas des statuts Git.","Comparez des fichiers ou des dossiers. Pour les vérifications propres à Git, choisissez le mode Git."],"es":["Comparar archivos","Seleccione cualquier tipo de archivo. Elija las versiones anteriores y nuevas. Los archivos se emparejan por nombre; use carpetas para conservar subcarpetas. Los ZIP no se descomprimen.","Archivos anteriores","Archivos nuevos","Comparación de archivos","Seleccione al menos un archivo en cada lado. No se admiten nombres duplicados. Máximo 64 MiB por archivo.","Elija un archivo de estado Git o JSON de Verify (cualquier extensión). Otros contenidos no son estados Git.","Compare archivos o carpetas. Para las comprobaciones específicas de Git, elija el modo Git."],"zh":["比较文件","可选择任意文件类型。请选择旧文件和新文件。多个文件按名称匹配；如需保留子文件夹，请使用文件夹模式。ZIP 文件不会解压。","旧文件","新文件","文件比较","请在两侧各选择至少一个文件。文件模式不支持重复文件名。单个文件最多 64 MiB。","选择 Git 状态文件或 Verify JSON 文件（不限扩展名）。其他文件内容不能作为 Git 状态读取。","比较文件或文件夹以查看更改。如需 Git 专用检查，请选择 Git 模式。"],"ar":["قارن الملفات","اختر أي نوع من الملفات. حدّد الملفات القديمة والجديدة للمقارنة. تُطابق الملفات حسب الاسم؛ استخدم وضع المجلدات للحفاظ على المجلدات الفرعية. لا تُفك ملفات ZIP.","الملفات القديمة","الملفات الجديدة","مقارنة الملفات","اختر ملفاً واحداً على الأقل في كل جانب. لا تُقبل أسماء الملفات المكررة. الحد الأقصى لكل ملف 64 MiB.","اختر ملف حالة Git أو JSON من Verify (أي امتداد). لا يمكن قراءة المحتويات الأخرى كحالة Git.","قارن الملفات أو المجلدات لمعرفة التغييرات. اختر وضع Git للفحوص الخاصة به."]};
-const singleCopy={"en":["Analyze one file","Select a single file of any type. Verify calculates its fingerprint and checks recognized file headers. For UTF-8 text up to 4 MiB, it also checks line count, JSON syntax and possible conflict markers.","Select file","File analysis","File name","Size (bytes)","Detected format","SHA-256 fingerprint","Lines","JSON syntax","Valid","Invalid","Not checked","Unknown / binary","No findings from these limited checks.","Choose one file and try again.","A single file cannot reveal changes from an earlier version. Archives and documents are not unpacked or fully validated. No code is executed.","Empty file","Check whether the file should contain data.","File header does not match extension","Check the file format; this is not proof of corruption.","Invalid JSON syntax","Check the JSON structure.","Possible merge conflict markers","Review the text for unresolved merge conflicts.","JSON not checked","UTF-8 text up to 4 MiB is required for the syntax check.","Potentially sensitive file name","Avoid sharing private keys or credentials.","Analyze one file, compare versions, or review Git changes."],"tr":["Tek dosya","Dosya türünü, boyutunu ve SHA-256 parmak izini gör. Verify 4 MiB’a kadar UTF-8 metinlerde satırları sayar, JSON biçimini ve çakışma işaretlerini kontrol eder.","İncelemek için bir dosya seç.","Dosya raporu","Dosya adı","Boyut (bayt)","Dosya türü","Dosya parmak izi (SHA-256)","Satır sayısı","JSON biçimi","Geçerli","Geçersiz","Kontrol edilmedi","Bilinmiyor","Kontrol önerisi yok.","Dosya okunamadı. Dosyayı yeniden seçip dene.","Verify dosyanı tarayıcıda okur. Sürümleri karşılaştırmak için “Dosya farkları”na geç.","Dosya boş","Dosyanın boş olması gerekip gerekmediğine bak.","Dosya uzantısı içeriğiyle eşleşmiyor","Dosyanın doğru biçimde kaydedildiğini kontrol et.","JSON biçimi geçersiz","Dosyadaki JSON yazımını kontrol et.","Olası birleştirme çakışması","Çakışan satırları incele ve gerekirse çakışmayı çöz.","JSON biçimi kontrol edilemedi","Kontrol için dosya UTF-8 biçiminde ve en fazla 4 MiB olmalı.","Dosya gizli bilgi içerebilir","Özel anahtar ve giriş bilgisi içeren dosyaları kendi cihazında tut.","Bir dosyayı incele, iki sürümü karşılaştır veya Git durumuna bak."],"de":["Eine Datei analysieren","Wählen Sie eine Datei beliebigen Typs. Verify berechnet den Fingerabdruck und prüft bekannte Dateiköpfe. UTF-8-Text bis 4 MiB wird auch auf Zeilenzahl, JSON-Syntax und mögliche Konfliktmarkierungen geprüft.","Datei auswählen","Dateianalyse","Dateiname","Größe (Bytes)","Erkanntes Format","SHA-256-Fingerabdruck","Zeilen","JSON-Syntax","Gültig","Ungültig","Nicht geprüft","Unbekannt / binär","Keine Hinweise bei diesen begrenzten Prüfungen.","Wählen Sie eine Datei und versuchen Sie es erneut.","Eine einzelne Datei zeigt keine Änderungen gegenüber einer früheren Version. Archive und Dokumente werden nicht entpackt oder vollständig geprüft. Kein Code wird ausgeführt.","Leere Datei","Prüfen Sie, ob die Datei Daten enthalten sollte.","Dateikopf passt nicht zur Endung","Prüfen Sie das Format; dies beweist keinen Defekt.","Ungültige JSON-Syntax","Prüfen Sie die JSON-Struktur.","Mögliche Konfliktmarkierungen","Prüfen Sie den Text auf ungelöste Zusammenführungskonflikte.","JSON nicht geprüft","Für die Syntaxprüfung ist UTF-8-Text bis 4 MiB nötig.","Potenziell sensibler Dateiname","Teilen Sie keine privaten Schlüssel oder Zugangsdaten.","Analysieren Sie eine Datei, vergleichen Sie Versionen oder prüfen Sie Git-Änderungen."],"fr":["Analyser un fichier","Choisissez un fichier de tout type. Verify calcule son empreinte et vérifie les en-têtes reconnus. Pour le texte UTF-8 jusqu’à 4 Mio, il vérifie aussi le nombre de lignes, la syntaxe JSON et les marqueurs de conflit possibles.","Choisir un fichier","Analyse du fichier","Nom du fichier","Taille (octets)","Format détecté","Empreinte SHA-256","Lignes","Syntaxe JSON","Valide","Invalide","Non vérifié","Inconnu / binaire","Aucun constat lors de ces vérifications limitées.","Choisissez un fichier et réessayez.","Un fichier seul ne révèle pas les changements par rapport à une version précédente. Les archives et documents ne sont ni décompressés ni entièrement validés. Aucun code n’est exécuté.","Fichier vide","Vérifiez si le fichier doit contenir des données.","En-tête incompatible avec l’extension","Vérifiez le format ; cela ne prouve pas une corruption.","Syntaxe JSON invalide","Vérifiez la structure JSON.","Marqueurs de conflit possibles","Recherchez les conflits de fusion non résolus.","JSON non vérifié","La vérification nécessite du texte UTF-8 jusqu’à 4 Mio.","Nom de fichier potentiellement sensible","Ne partagez pas de clés privées ni d’identifiants.","Analysez un fichier, comparez des versions ou examinez les changements Git."],"es":["Analizar un archivo","Elija un archivo de cualquier tipo. Verify calcula su huella y comprueba las cabeceras reconocidas. Para texto UTF-8 de hasta 4 MiB, también comprueba las líneas, la sintaxis JSON y posibles marcadores de conflicto.","Elegir archivo","Análisis del archivo","Nombre del archivo","Tamaño (bytes)","Formato detectado","Huella SHA-256","Líneas","Sintaxis JSON","Válida","No válida","No comprobada","Desconocido / binario","Sin hallazgos en estas comprobaciones limitadas.","Elija un archivo e inténtelo de nuevo.","Un solo archivo no revela cambios frente a una versión anterior. No se descomprimen ni validan por completo archivos comprimidos o documentos. No se ejecuta código.","Archivo vacío","Compruebe si el archivo debería contener datos.","La cabecera no coincide con la extensión","Compruebe el formato; esto no demuestra corrupción.","Sintaxis JSON no válida","Revise la estructura JSON.","Posibles marcadores de conflicto","Revise el texto en busca de conflictos de fusión pendientes.","JSON no comprobado","La comprobación requiere texto UTF-8 de hasta 4 MiB.","Nombre de archivo potencialmente sensible","No comparta claves privadas ni credenciales.","Analice un archivo, compare versiones o revise los cambios de Git."],"zh":["分析单个文件","选择任意类型的单个文件。Verify 计算文件指纹并检查可识别的文件头。对不超过 4 MiB 的 UTF-8 文本，还检查行数、JSON 语法及可能的合并冲突标记。","选择文件","文件分析","文件名","大小（字节）","检测到的格式","SHA-256 指纹","行数","JSON 语法","有效","无效","未检查","未知 / 二进制","这些有限检查未发现问题。","请选择一个文件后重试。","单个文件无法确定与旧版本的差异。压缩包和文档不会被解包或完整验证。不会执行代码。","空文件","检查文件是否应包含数据。","文件头与扩展名不符","请检查文件格式；这并不能证明文件损坏。","JSON 语法无效","检查 JSON 结构。","可能存在合并冲突标记","检查文本是否存在未解决的合并冲突。","未检查 JSON","语法检查需要不超过 4 MiB 的 UTF-8 文本。","文件名可能涉及敏感信息","请勿分享私钥或凭据。","分析单个文件、比较版本或审查 Git 更改。"],"ar":["حلّل ملفاً واحداً","اختر ملفاً واحداً من أي نوع. يحسب Verify بصمته ويفحص ترويسات الملفات المعروفة. ويفحص عدد الأسطر وصياغة JSON وعلامات التعارض المحتملة في نص UTF-8 حتى 4 MiB.","اختر ملفاً","تحليل الملف","اسم الملف","الحجم (بايت)","الصيغة المكتشفة","بصمة SHA-256","الأسطر","صياغة JSON","صحيحة","غير صحيحة","لم تُفحص","غير معروف / ثنائي","لا ملاحظات في هذه الفحوص المحدودة.","اختر ملفاً واحداً وحاول مجدداً.","لا يكشف ملف واحد التغييرات مقارنة بإصدار سابق. لا تُفك الأرشيفات والوثائق ولا تُفحص بالكامل. لا تُنفّذ الشيفرة.","ملف فارغ","تحقق مما إذا كان ينبغي أن يحتوي الملف على بيانات.","ترويسة الملف لا تطابق الامتداد","تحقق من الصيغة؛ لا يثبت هذا تلف الملف.","صياغة JSON غير صحيحة","راجع بنية JSON.","علامات تعارض دمج محتملة","راجع النص بحثاً عن تعارضات دمج لم تُحل.","لم يُفحص JSON","يتطلب فحص الصياغة نص UTF-8 حتى 4 MiB.","اسم ملف قد يكون حساساً","لا تشارك المفاتيح الخاصة أو بيانات الاعتماد.","حلّل ملفاً واحداً أو قارن الإصدارات أو راجع تغييرات Git."]};
 const formCopy = {
  en: {
   inspect: "Inspect file",
@@ -87,7 +86,7 @@ const formCopy = {
 };
 
 (function browser(){
- const lang=document.documentElement.lang.split("-")[0],a=locales[lang]||locales.en, f=translations[lang]||translations.en, b=fileCopy[lang]||fileCopy.en, q=singleCopy[lang]||singleCopy.en, E=VerifyEngine;
+ const lang=document.documentElement.lang.split("-")[0],a=locales[lang]||locales.en, f=translations[lang]||translations.en, b=fileCopy[lang]||fileCopy.en, E=VerifyEngine;
  const $=id=>document.getElementById(id),controls=$("review-controls");if(!controls)return;
  const copy = formCopy[lang] || formCopy.en;
  const modeNames = ["single", "files", "folder", "git"];
@@ -102,52 +101,92 @@ const formCopy = {
  const readableDownload = $("save-readable-report");
  const gitText = $("git-input");
  const gitFile = $("git-file");
- const gitSourceIds = ["git-source-text", "git-source-file", "git-text-panel", "git-file-panel"];
- const hasGitSourceSwitch = gitSourceIds.every(id => $(id));
+ const search = $("search");
+ const statusFilter = $("status-filter");
+ const expected = $("expected");
+ const match = $("match");
+ const copyHash = $("copy-hash");
+ FileReport.init();
+ const actionsRow = run.parentElement;
+ const downloads = resultPanel.querySelector(".review-result-downloads");
+ const comparisonTop = resultPanel.querySelector(".review-result-top");
+ const warning = resultPanel.querySelector(".notice:not(#example-notice)");
+ const comparisonWarning = warning.textContent.trim();
+ const copyText = copyHash.querySelector(".copy-label");
+ const copyLabel = copyText.textContent;
+ const clear = $("clear-review");
+ const clearLabel = clear.textContent;
+ const progress = document.createElement("progress");
+ progress.id = "progress";
+ progress.setAttribute("aria-hidden", "true");
+ progress.hidden = true;
+ $("single-panel").append(progress);
+ let inspection;
  const number = new Intl.NumberFormat(formCopy[lang] ? lang : "en", {maximumFractionDigits: 1});
  const lockable = [...pickers, gitText, ...modeNames.map(value => $(`mode-${value}`)),
-  ...["try-example", "clear-review", "save-report", "save-readable-report", "git-source-text", "git-source-file", "copy-git-command"].map($).filter(Boolean)];
+  ...["open-file", "try-example", "clear-review", "save-report", "save-readable-report", "git-source-text", "git-source-file", "copy-git-command"].map($).filter(Boolean)];
  let mode = "single";
  let gitSource = "text";
  let busy = false;
  let result = null;
 
  function missingInput() {
-  if (mode === "single") return singleFile.files.length ? "" : q[2];
+  if (mode === "single") return singleFile.files.length ? "" : FileReport.prompt;
   if (mode === "files") return $("files-old").files.length && $("files-new").files.length ? "" : copy.missingFiles;
   if (mode === "folder") return $("folder-old").files.length && $("folder-new").files.length ? "" : copy.missingFolders;
-  if (hasGitSourceSwitch) {
-   if (gitSource === "file") return gitFile.files.length ? "" : (copy.missingGitFile || copy.missingGit);
-   return /\S/.test(gitText.value) ? "" : (copy.missingGitText || copy.missingGit);
-  }
-  return gitFile.files.length || /\S/.test(gitText.value) ? "" : copy.missingGit;
+  if (gitSource === "file") return gitFile.files.length ? "" : (copy.missingGitFile || copy.missingGit);
+  return /\S/.test(gitText.value) ? "" : (copy.missingGitText || copy.missingGit);
  }
 
  function updateAction(missing = missingInput()) {
+  const automatic = mode === "single" || (mode === "git" && gitSource === "file");
+  run.hidden = automatic && Boolean(missing || result || busy);
+  clear.hidden = !result && !busy && !pickers.some(input => input.files.length) && !gitText.value;
   run.disabled = busy || Boolean(missing);
   run.textContent = busy ? a[17] : actions[mode];
  }
 
  function lock(flag) {
-  busy = flag;
-  controls.dataset.busy = String(flag);
-  for (const input of lockable) input.disabled = flag;
-  updateAction();
+   busy = flag;
+   controls.dataset.busy = String(flag);
+   for (const input of lockable) input.disabled = flag;
+   const canCancel = flag && mode === "single";
+   clear.textContent = canCancel ? FileReport.cancel : clearLabel;
+   if (canCancel) clear.disabled = false;
+   if (!flag) progress.hidden = true;
+   updateAction();
  }
 
  function clearResult() {
-  result = null;
-  resultPanel.hidden = true;
-  message.textContent = "";
-  message.removeAttribute("data-error");
-  $("finding-list").replaceChildren();
-  $("changed-list").replaceChildren();
+   result = null;
+   filtered = [];
+   versions = null;
+   resultPanel.hidden = true;
+   $("single-details").replaceChildren();
+   $("checksum").hidden = true;
+   expected.value = search.value = match.textContent = "";
+   copyText.textContent = copyLabel;
+   $("fingerprint").textContent = "";
+   $("new-file").hidden = true;
+   if (controls.dataset.report === "single") {
+     controls.append(resultPanel);
+     comparisonTop.append(downloads);
+     warning.textContent = comparisonWarning;
+   }
+   delete controls.dataset.report;
+   delete match.dataset.state;
+   statusFilter.length = 1;
+   $("matches").textContent = "";
+   message.textContent = "";
+   message.removeAttribute("data-error");
+   $("finding-list").replaceChildren();
+   $("changed-list").replaceChildren();
  }
  function inputChanged() {
   clearResult();
   const missing = missingInput();
   updateAction(missing);
-  message.textContent = missing;
+  message.textContent = missing && !run.hidden ? missing : "";
  }
 
  function setMode(value) {
@@ -162,11 +201,9 @@ const formCopy = {
 
  function setGitSource(value) {
   gitSource = value;
-  if (hasGitSourceSwitch) {
-   for (const name of ["text", "file"]) {
+  for (const name of ["text", "file"]) {
     $(`git-source-${name}`).setAttribute("aria-pressed", String(name === value));
     $(`git-${name}-panel`).hidden = name !== value;
-   }
   }
   inputChanged();
  }
@@ -200,54 +237,273 @@ const formCopy = {
  function elem(tag,value,cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;}
  function render(changes,source,example=false,excluded=0){
   $("single-details").hidden=true;$("comparison-details").hidden=false;
-  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.1.0",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
+  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.4.2",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
   $("result-title").textContent=source==="files"?b[4]:source==="folder"?a[21]:a[22];$("example-notice").hidden=!example;$("changed-count").textContent=String(rows.length);$("finding-count").textContent=String(findings.length);$("excluded-count").textContent=source==="folder"?a[23]+": "+excluded:"";
   const list=document.createDocumentFragment();
   const emptyMessage = source === "git" ? copy.unchangedGit : copy.unchangedFiles;
   if (!findings.length) list.append(elem("p", !rows.length && emptyMessage ? emptyMessage : a[15], "fine"));
-  for(const finding of result.findings){const card=elem("article",undefined,"review-finding"),title=elem("h4",finding.title),step=elem("p",finding.next_step),detail=elem("details"),summary=elem("summary",a[27]+" · "+finding.paths.length),ul=elem("ul");for(const path of finding.paths){const li=elem("li"),code=elem("code",E.visible(path));code.dir="ltr";li.append(code);ul.append(li);}detail.append(summary,ul);card.append(title,step,detail);list.append(card);}
+  for (const finding of result.findings) {
+   const card = elem("article", undefined, "review-finding");
+   const detail = elem("details");
+   const paths = elem("ul");
+   // Large Git imports can have thousands of paths across several findings.
+   // Create evidence nodes only while a finding is expanded.
+   detail.addEventListener("toggle", () => {
+    paths.replaceChildren();
+    if (!detail.open) return;
+    const items = document.createDocumentFragment();
+    for (const path of finding.paths) {
+     const li = elem("li");
+     const code = elem("code", E.visible(path));
+     code.dir = "ltr";
+     li.append(code);
+     items.append(li);
+    }
+    paths.append(items);
+   });
+   detail.append(elem("summary", a[27] + " · " + number.format(finding.paths.length)), paths);
+   card.append(elem("h4", finding.title), elem("p", finding.next_step), detail);
+   list.append(card);
+  }
   $("finding-list").replaceChildren(list);
-  const table=document.createDocumentFragment();for(const row of rows){const tr=elem("tr"),td=elem("td",statusLabel(row.status,source)),p=elem("td"),code=elem("code",E.visible(row.path));code.dir="ltr";p.append(code);tr.append(td,p);table.append(tr);}
-  $("changed-list").replaceChildren(table);
-  $("changed-list").closest(".review-table-wrap").hidden = !rows.length;
+  $("filters").hidden = !rows.length;
+  for (const status of new Set(rows.map(row => row.status))) {
+   statusFilter.add(new Option(statusLabel(status, source), status));
+  }
+  filterChanges();
  }
+
+ const labels = {
+  en: ["Show changed lines", "Preview unavailable. Use readable UTF-8 text up to 256 KiB and 1,000 lines per file.", "Previous page", "Next page"],
+  tr: ["Değişen satırları göster", "Önizleme açılamadı. Her dosya okunabilir UTF-8 metni olmalı ve 256 KiB ile 1.000 satırı geçmemeli.", "Önceki sayfa", "Sonraki sayfa"],
+  de: ["Geänderte Zeilen anzeigen", "Keine Vorschau. Nur lesbarer UTF-8-Text bis 256 KiB und 1.000 Zeilen pro Datei.", "Vorige Seite", "Nächste Seite"],
+  es: ["Mostrar líneas modificadas", "Vista previa no disponible. Usa texto UTF-8 legible de hasta 256 KiB y 1000 líneas por archivo.", "Página anterior", "Página siguiente"],
+  fr: ["Voir les lignes modifiées", "Aperçu indisponible. Utilisez du texte UTF-8 lisible de 256 Kio et 1 000 lignes maximum par fichier.", "Page précédente", "Page suivante"],
+  ar: ["عرض الأسطر المتغيرة", "المعاينة غير متاحة. استخدم نص UTF-8 قابلًا للقراءة بحجم أقصاه 256 KiB و1000 سطر لكل ملف.", "الصفحة السابقة", "الصفحة التالية"],
+  zh: ["查看更改的行", "无法预览。请使用可读的 UTF-8 文本，每个文件最多 256 KiB 和 1000 行。", "上一页", "下一页"]
+ }[lang];
+
+ // Keep file handles out of the serializable report. Read contents only on demand.
+ let versions = null;
+ function indexVersions(files) {
+  return new Map(files.map(file => [
+   mode === "folder" ? file.webkitRelativePath.split("/").slice(1).join("/") : file.name, file
+  ]));
+ }
+
+ function linePreview(path) {
+  const panel = elem("details", undefined, "diff");
+  const content = elem("div");
+  const summary = elem("summary", labels[0]);
+  panel.append(summary, content);
+  panel.addEventListener("toggle", async () => {
+   content.replaceChildren();
+   if (!panel.open || !panel.isConnected) return;
+   const output = elem("div", a[17]);
+   output.setAttribute("role","status");
+   content.append(output);
+   try {
+    const changes = await E.changedLines(versions[0].get(path), versions[1].get(path));
+    if (!output.isConnected) return;
+    const lines = document.createDocumentFragment();
+    for (const {sign, line, text} of changes) {
+     const row = elem("div", undefined, sign === "+" ? "added" : "deleted");
+     const ending = text.match(/(\r\n|\r|\n)$/)?.[0] || "";
+     const body = text.slice(0, text.length - ending.length);
+     row.append(elem("span", sign + line), elem("code", E.visible(body)),
+      elem("small", {"\r\n":"CRLF","\n":"LF","\r":"CR","":"EOF"}[ending]));
+     lines.append(row);
+    }
+    output.dir = "ltr";
+    output.replaceChildren(lines);
+   } catch {
+    output.textContent = labels[1];
+   }
+  });
+  return panel;
+ }
+
+ // Render a bounded page of rows. Filtering and downloads always use the full report.
+ const pageSize = 100;
+ let filtered = [];
+ let page = 0;
+ const previous = elem("button", "‹", "button secondary");
+ const next = elem("button", "›", "button secondary");
+ previous.type = next.type = "button";
+ $("filters").append(previous, next);
+ previous.addEventListener("click", () => { page--; showPage(); });
+ next.addEventListener("click", () => { page++; showPage(); });
+
+ function showPage() {
+  const start = page * pageSize;
+  const end = Math.min(filtered.length, start + pageSize);
+  const list = $("changed-list");
+  const table = document.createDocumentFragment();
+  for (const row of filtered.slice(start, end)) {
+   const tr = elem("tr");
+   const label = elem("td", statusLabel(row.status, result.source));
+   if (result.source === "git") label.dir = "ltr";
+   const cell = elem("td");
+   const code = elem("code", E.visible(row.path));
+   code.dir = "ltr";
+   cell.append(code);
+   if (versions && row.status === " M") cell.append(linePreview(row.path));
+   tr.append(label, cell);
+   table.append(tr);
+  }
+  list.replaceChildren(table);
+  list.closest(".review-table-wrap").hidden = !filtered.length;
+  list.closest(".review-table-wrap").scrollTop = 0;
+  const count = number.format(filtered.length);
+  const range = filtered.length > pageSize ? number.format(start+1) + "–" + number.format(end) + " / " : "";
+  $("matches").textContent = range + count + (filtered.length === result.changes.length ? "" : " / " + number.format(result.changes.length));
+  previous.hidden = next.hidden = filtered.length <= pageSize;
+  previous.disabled = page === 0;
+  next.disabled = end >= filtered.length;
+  previous.setAttribute("aria-label", labels[2]);
+  next.setAttribute("aria-label", labels[3]);
+ }
+
+ function filterChanges() {
+  if (!result?.changes) return;
+  const query = search.value.toLowerCase();
+  filtered = result.changes.filter(row =>
+   (!statusFilter.value || row.status === statusFilter.value) &&
+   (!query || E.visible(row.path).toLowerCase().includes(query)));
+  page = 0;
+  showPage();
+ }
+ search.addEventListener("input", filterChanges);
+ statusFilter.addEventListener("change", filterChanges);
+
+ expected.addEventListener("input", () => {
+  if (!result?.file) return;
+  const value = expected.value.trim().toLowerCase();
+  const state = !/^[0-9a-f]{64}$/.test(value) ? "invalid" :
+   value === result.file.sha256 ? "match" : "mismatch";
+  match.dataset.state = state;
+  match.textContent = value ? match.dataset[state] : "";
+ });
+ // Fall back to selecting the visible text if clipboard access is restricted.
+ function addCopyAction(button, getSource) {
+  const label = button.querySelector(".copy-label") || button;
+  const original = label.textContent;
+  label.setAttribute("aria-live", "polite");
+  let timer;
+  button.addEventListener("click", async () => {
+   const source = getSource();
+   const current = result;
+   if (!source) return;
+   try {
+    await navigator.clipboard.writeText(source.textContent.trim());
+    if (!source.isConnected || (button === copyHash && current !== result)) return;
+    label.textContent = controls.dataset.copied;
+   } catch {
+    if (!source.isConnected || (button === copyHash && current !== result)) return;
+    window.getSelection().selectAllChildren(source);
+    label.textContent = controls.dataset.failed;
+   }
+   clearTimeout(timer);
+   timer = setTimeout(() => { label.textContent = original; }, 2400);
+  });
+ }
+ addCopyAction(copyHash, () => $("fingerprint"));
+ addCopyAction($("copy-cli"), () => $("start").querySelector(".command code"));
+ addCopyAction($("copy-git-command"), () => $("git-status-command"));
 
  function statusLabel(status, source) {
   if (source === "git") return status.replace(/ /g, "·");
   return status === "A " ? a[24] : status === " D" ? a[25] : a[26];
  }
 
- function singleFacts(file) {
-  return [
-   [q[4], E.visible(file.name)],
-   [q[5], number.format(file.size)],
-   [q[6], file.format === "unknown" ? q[13] : file.format],
-   [q[8], file.lines === null ? q[12] : number.format(file.lines)],
-   [q[9], q[file.json === "valid" ? 10 : file.json === "invalid" ? 11 : 12]],
-   [q[7], file.sha256],
-  ];
+ async function readPdf(bytes, signal) {
+   const { inspectPdf } = await import("/pdf-lines.mjs?v=1.4.2");
+   return inspectPdf(
+     bytes,
+     (page, total) => {
+       progress.max = total;
+       progress.value = page;
+       progress.hidden = false;
+       message.textContent = `${a[17]} ${FileReport.pageLabel} ${number.format(page)} / ${number.format(total)}`;
+     },
+     signal,
+   );
  }
 
-function renderSingle(r){
- const lookup={empty:17,signature:19,json:21,conflict:23,json_unchecked:25,sensitive:27};
- const findings=r.findings.map(id=>({id,title:q[lookup[id]],next_step:q[lookup[id]+1]}));
- result={schema_version:"verify-single-1",version:"1.1.0",language:lang,source:"single",test_status:"not_run",file:{...r,findings:undefined},findings};
- $("result-title").textContent=q[3];$("example-notice").hidden=true;$("comparison-details").hidden=true;$("single-details").hidden=false;
- const box=$("single-details");box.replaceChildren();
- const dl=elem("dl",undefined,"single-facts");
- for(const [key,val] of singleFacts(r)){const dt=elem("dt",key),dd=elem("dd",val);dd.dir="auto";dl.append(dt,dd);}
- box.append(dl);
- if(!findings.length)box.append(elem("p",q[14],"fine"));
- for(const f of findings){const card=elem("article",undefined,"review-finding");card.append(elem("h4",f.title),elem("p",f.next_step));box.append(card);}
+ async function readText(bytes, isJson, signal) {
+   if (bytes.length < 512 * 1024 || !window.Worker) return E.readText(bytes, isJson);
+   const worker = new Worker("/text-worker.js?v=1.4.2");
+   let timer;
+   try {
+     return await new Promise((resolve, reject) => {
+       signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+       timer = setTimeout(() => reject(Error("unreadable")), 20000);
+       worker.onmessage = ({ data }) => resolve(data);
+       worker.onerror = () => reject(Error("unreadable"));
+       worker.postMessage({ bytes, isJson }, [bytes.buffer]);
+     });
+   } finally {
+     clearTimeout(timer);
+     worker.terminate();
+   }
+ }
+
+ // The browser cannot interrupt File.arrayBuffer() or a module download.
+ // Release the UI immediately and let readers discard any pending data.
+ async function inspectSingle(file, example) {
+   inspection = new AbortController();
+   const { signal } = inspection;
+   const cancel = new Promise((_, reject) => {
+     signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+   });
+   async function read() {
+     if (example) {
+       const { exampleFile } = await import("/demo-file.mjs?v=1.4.2");
+       signal.throwIfAborted();
+       file = exampleFile(example);
+     }
+     return E.inspect(file, hashBytes, undefined, { pdf: readPdf, text: readText, signal });
+   }
+   try {
+     return await Promise.race([read(), cancel]);
+   } finally {
+     inspection = null;
+   }
+ }
+
+ function renderSingle({ findings: ids, ...file }, example) {
+   const findings = ids.map((id) => FileReport.finding(id, file));
+   result = {
+     schema_version: "verify-single-2",
+     version: "1.4.2",
+     language: lang,
+     source: "single",
+     example: Boolean(example),
+     test_status: "not_run",
+     file,
+     findings,
+   };
+   $("example-notice").hidden = $("comparison-details").hidden = true;
+   $("new-file").hidden = $("single-details").hidden = false;
+   FileReport.render(file, findings, formatSize, example);
+   // Keep Tab order consistent with the simpler, single-document layout.
+   actionsRow.before(resultPanel);
+   $("checksum").after(downloads);
+   warning.textContent = FileReport.notice;
  }
 
  function showResult() {
-  resultPanel.hidden = false;
-  message.textContent = a[32];
-  resultTitle.focus({preventScroll: true});
-  resultPanel.scrollIntoView({block: "start", behavior: "instant"});
+   controls.dataset.report = result.source;
+   $("checksum").hidden = result.source !== "single";
+   clear.hidden = false;
+   resultPanel.hidden = false;
+   message.textContent = a[32];
+   updateAction();
+   resultTitle.focus({ preventScroll: true });
+   const wide = matchMedia("(min-width: 861px)").matches;
+   const target = result.source === "single" && wide ? $("review") : resultPanel;
+   target.scrollIntoView({ block: "start", behavior: "instant" });
  }
-
  function showError(text) {
   clearResult();
   message.textContent = text;
@@ -271,7 +527,7 @@ function renderSingle(r){
   const lines = ["Atelance Verify", resultTitle.textContent, ""];
   if (result.example) lines.push(a[20], "");
   if (result.source === "single") {
-   for (const [label, value] of singleFacts(result.file)) lines.push(`${label}: ${value}`);
+   for (const [label, value] of FileReport.facts(result.file)) lines.push(`${label}: ${value}`);
   } else {
    lines.push(`${a[13]}: ${number.format(result.changes.length)}`);
    lines.push(`${a[14]}: ${number.format(result.findings.length)}`);
@@ -288,7 +544,7 @@ function renderSingle(r){
    lines.push("", finding.title, finding.next_step);
    for (const path of finding.paths || []) lines.push(`- ${E.visible(path)}`);
   }
-  lines.push("", a[16]);
+  lines.push("", result.source === "single" ? FileReport.notice : a[16]);
   return lines.join("\r\n") + "\r\n";
  }
  async function hashBytes(bytes){const hash=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");}
@@ -296,49 +552,92 @@ function renderSingle(r){
   return hashBytes(await file.arrayBuffer());
  }
 
+ // Keep accidental drops from replacing the app. Never treat directories as files.
+ for (const event of ["dragover", "drop"]) {
+  window.addEventListener(event, e => {
+   if (e.dataTransfer.types.includes("Files")) e.preventDefault();
+  });
+ }
+ for (const input of pickers) {
+  const box = input.closest("label");
+  const folder = input.hasAttribute("webkitdirectory");
+  box.addEventListener("dragover", event => {
+   if (!event.dataTransfer.types.includes("Files")) return;
+   event.preventDefault();
+   event.dataTransfer.dropEffect = busy || folder ? "none" : "copy";
+   if (!busy && !folder) box.classList.add("over");
+  });
+  box.addEventListener("dragleave", event => {
+   if (!box.contains(event.relatedTarget)) box.classList.remove("over");
+  });
+  box.addEventListener("drop", event => {
+   event.preventDefault();
+   box.classList.remove("over");
+   if (busy || folder) return;
+   const {items,files} = event.dataTransfer;
+   if (!files.length || (!input.multiple && files.length !== 1) ||
+       Array.from(items).some(item => item.webkitGetAsEntry?.()?.isDirectory)) {
+    message.textContent = controls.dataset.dropError;
+    message.dataset.error = "true";
+    return;
+   }
+   input.files = files;
+   input.dispatchEvent(new Event("change"));
+  });
+ }
+
+ // Keep the active selection (including a report in another mode) on
+ // cancel. A fresh picker can also reopen the same file after it was edited.
+ function chooseSingleFile() {
+   if (busy) return;
+   const picker = document.createElement("input");
+   picker.type = "file";
+   picker.addEventListener("change", () => {
+     if (!picker.files.length || busy) return;
+     singleFile.files = picker.files;
+     singleFile.dispatchEvent(new Event("change"));
+   }, { once: true });
+   picker.click();
+ }
+ $("open-file").addEventListener("click", chooseSingleFile);
  const pickerFeedback = new Map(pickers.map(input => [input, addPickerFeedback(input)]));
  for (const input of pickers) {
   pickerFeedback.get(input)();
   input.addEventListener("change", () => {
-   if (!hasGitSourceSwitch && input === gitFile && gitFile.files.length) gitText.value = "";
    pickerFeedback.get(input)();
-   inputChanged();
+   if (input === singleFile && input.files.length && mode !== "single") setMode("single");
+   else inputChanged();
    if ((mode === "single" && input === singleFile) ||
-       (mode === "git" && input === gitFile && (!hasGitSourceSwitch || gitSource === "file"))) {
+       (mode === "git" && input === gitFile && gitSource === "file")) {
     runReview();
    }
   });
  }
 
- gitText.addEventListener("input", () => {
-  if (!hasGitSourceSwitch) {
-   gitFile.value = "";
-   pickerFeedback.get(gitFile)();
-  }
-  inputChanged();
- });
-
- for (const name of modeNames) $(`mode-${name}`).addEventListener("click", () => setMode(name));
- if (hasGitSourceSwitch) {
-  for (const name of ["file", "text"]) {
-   $(`git-source-${name}`).addEventListener("click", () => {
-    if (!busy && name !== gitSource) setGitSource(name);
-   });
-  }
+ function exceedsGitLimit(text) {
+  return text.length > E.BYTES || new TextEncoder().encode(text).length > E.BYTES;
  }
 
- const copyCommand = $("copy-git-command");
- const gitCommand = $("git-status-command");
- if (copyCommand && gitCommand) {
-  copyCommand.addEventListener("click", async () => {
-   let status;
-   try {
-    await navigator.clipboard.writeText(gitCommand.textContent.trim());
-    status = copy.commandCopied;
-   } catch {
-    status = copy.copyFailed;
-   }
-   if (mode === "git" && !busy) message.textContent = status;
+ gitText.addEventListener("paste", event => {
+  const pasted = event.clipboardData?.getData("text/plain");
+  if (!pasted) return;
+  const {value, selectionStart, selectionEnd} = gitText;
+  const combined = value.slice(0, selectionStart) + pasted + value.slice(selectionEnd);
+  // Reject oversized pastes before the browser lays out millions of characters.
+  if (exceedsGitLimit(combined)) {
+   event.preventDefault();
+   showError(copy.gitLimit || a[19]);
+   updateAction();
+   gitText.focus({preventScroll:true});
+  }
+ });
+ gitText.addEventListener("input", inputChanged);
+ for (const name of modeNames) {
+  $(`mode-${name}`).addEventListener("click", () => { if (mode !== name) setMode(name); });
+ }
+ for (const name of ["file", "text"]) {
+  $(`git-source-${name}`).addEventListener("click", () => {
+   if (!busy && name !== gitSource) setGitSource(name);
   });
  }
 
@@ -346,71 +645,120 @@ function renderSingle(r){
  message.tabIndex = -1;
  run.setAttribute("aria-describedby", [run.getAttribute("aria-describedby"), message.id].filter(Boolean).join(" "));
 
- async function runReview() {
-  if (busy || missingInput()) return;
-  clearResult();
-  lock(true);
-  message.textContent = a[17];
+ async function runReview(example = null) {
+   if (busy || (!example && missingInput())) return;
+   clearResult();
+   lock(true);
+   message.textContent = a[17];
 
-  try {
-   if (mode === "single") {
-    const data = await E.inspect(singleFile.files[0], hashBytes, bytes => new TextDecoder("utf-8", {fatal: true}).decode(bytes));
-    renderSingle(data);
-   } else if (mode === "files" || mode === "folder") {
-    const prefix = mode === "files" ? "files" : "folder";
-    const before = Array.from($(`${prefix}-old`).files);
-    const after = Array.from($(`${prefix}-new`).files);
-    const data = await E.compare(before, after, digest, mode);
-    render(data.changes, mode, false, data.excluded);
-   } else {
-    const file = hasGitSourceSwitch && gitSource === "text" ? null : gitFile.files[0];
-    if (file && file.size > E.BYTES) throw Error("limit");
-    let input = gitText.value;
-    if (file) {
-     const bytes = await file.arrayBuffer().catch(() => { throw Error("unreadable"); });
-     input = new TextDecoder("utf-8", {fatal: true}).decode(bytes);
-    }
-    const changes = file && !input.trim() ? [] : E.parse(input);
-    const importedExample = input.trimStart().startsWith("{") && JSON.parse(input).example === true;
-    render(changes, "git", importedExample);
+   try {
+     if (mode === "single") {
+       // Make progress and cancellation reachable during long reads without
+       // sending the viewport to the picker for an instant result.
+       const showProgress = setTimeout(() => {
+         $("review").scrollIntoView({ block: "nearest", behavior: "instant" });
+       }, 280);
+       const data = await inspectSingle(singleFile.files[0], example).finally(() => clearTimeout(showProgress));
+       renderSingle(data, example);
+     } else if (mode === "files" || mode === "folder") {
+       const prefix = mode === "files" ? "files" : "folder";
+       const before = Array.from($(`${prefix}-old`).files);
+       const after = Array.from($(`${prefix}-new`).files);
+       const data = await E.compare(before, after, digest, mode);
+       versions = [indexVersions(before), indexVersions(after)];
+       render(data.changes, mode, false, data.excluded);
+     } else {
+       const file = gitSource === "text" ? null : gitFile.files[0];
+       if (file && file.size > E.BYTES) throw Error("limit");
+       let input = gitText.value;
+       if (!file && exceedsGitLimit(input)) {
+         throw Error("limit");
+       }
+       if (file) {
+         const bytes = await file.arrayBuffer().catch(() => {
+           throw Error("unreadable");
+         });
+         input = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+       }
+       const changes = file && !input.trim() ? [] : E.parse(input);
+       const importedExample = input.trimStart().startsWith("{") && JSON.parse(input).example === true;
+       render(changes, "git", importedExample);
+     }
+   } catch (error) {
+     if (mode === "single" && error?.name === "AbortError") {
+       singleFile.value = "";
+       pickerFeedback.get(singleFile)();
+       message.textContent = FileReport.aborted;
+       message.focus({ preventScroll: true });
+       return;
+     }
+     const readErrors = {
+       single: FileReport.readError,
+       files: b[5],
+       folder: copy.folderError,
+       git: copy.gitError,
+     };
+     const limits = { single: copy.singleLimit, git: copy.gitLimit };
+     const help =
+       error?.message === "limit"
+         ? limits[mode] || a[19]
+         : error?.message === "unreadable"
+           ? FileReport.readError
+           : readErrors[mode];
+     showError(help);
+   } finally {
+     lock(false);
    }
-  } catch (error) {
-   const readErrors = {single: q[15], files: b[5], folder: copy.folderError, git: copy.gitError};
-   const limits = {single: copy.singleLimit, git: copy.gitLimit};
-   const help = error?.message === "limit" ? limits[mode] || a[19] :
-    error?.message === "unreadable" ? q[15] : readErrors[mode];
-   showError(help);
-  } finally {
-   lock(false);
-  }
 
-  if (result) showResult();
+   if (result) showResult();
  }
 
- run.addEventListener("click", runReview);
+ run.addEventListener("click", () => runReview());
+ $("new-file").addEventListener("click", chooseSingleFile);
 
- $("try-example").addEventListener("click", () => {
-  if (busy) return;
-  setMode("git");
-  const example = " M src/checkout.ts\n D tests/checkout.test.ts\n M package.json\n?? docs/notes.md\n";
-  render(E.parse(example), "git", true);
-  showResult();
- });
+ function openExample(kind) {
+   if (busy) return;
+   if (kind !== "git") {
+     setMode("single");
+     runReview(kind);
+     return;
+   }
+   setMode("git");
+   setGitSource("text");
+   const example = " M src/checkout.ts\n D tests/checkout.test.ts\n M package.json\n?? docs/notes.md\n";
+   render(E.parse(example), "git", true);
+   showResult();
+ }
 
- $("clear-review").addEventListener("click", () => {
-  if (busy) return;
-  for (const input of pickers) {
-   input.value = "";
-   pickerFeedback.get(input)();
-  }
-  gitText.value = "";
-  inputChanged();
+ clear.addEventListener("click", () => {
+   if (busy) {
+     inspection?.abort();
+     return;
+   }
+   for (const input of pickers) {
+     input.value = "";
+     pickerFeedback.get(input)();
+   }
+   gitText.value = "";
+   inputChanged();
+   if (mode === "single") {
+     singleFile.focus({ preventScroll: true });
+     $("review").scrollIntoView({ block: "start", behavior: "instant" });
+   }
  });
  $("save-report").addEventListener("click", () => {
-  if (result) downloadReport(JSON.stringify(result, null, 2) + "\n", "application/json", "verify-review.json");
+   if (result)
+     downloadReport(JSON.stringify(result, null, 2) + "\n", "application/json", "verify-review.json");
  });
  readableDownload?.addEventListener("click", () => {
-  if (result) downloadReport("\uFEFF" + reportAsText(), "text/plain;charset=utf-8", "verify-rapor.txt");
+   if (result)
+     downloadReport(
+       "\uFEFF" + reportAsText(),
+       "text/plain;charset=utf-8",
+       lang === "tr" ? "verify-rapor.txt" : "verify-review.txt",
+     );
  });
- setMode("single");controls.hidden=false;
+ setMode("single");
+ controls.hidden = false;
+ FileReport.setupExamples(openExample);
 })();

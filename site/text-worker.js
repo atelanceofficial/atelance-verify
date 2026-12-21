@@ -1,6 +1,6 @@
 // Large text analysis runs off the UI thread. Return only report metadata.
 "use strict";
-importScripts("/review-engine.js?v=1.4.2");
+importScripts("/review-engine.js?v=1.5.0");
 self.onmessage = ({ data }) => {
   self.postMessage(VerifyEngine.readText(data.bytes, data.isJson));
 };

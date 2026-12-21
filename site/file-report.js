@@ -5,6 +5,8 @@
 const FileReport = (() => {
   const labels = {
     tr: {
+      largePdf: "Bu PDF’nin boyutu 64 MiB sınırını aşıyor. SHA-256 değeri hesaplandı, satırlar sayılmadı.",
+      largeText: "64 MiB üzerindeki metinlerde satırlar sayılır. JSON ve çakışma kontrolü yapılmaz.",
       examples: {
         choose: "Örnek seç",
         close: "Kapat",
@@ -36,7 +38,7 @@ const FileReport = (() => {
       json: "JSON biçimi",
       valid: "Geçerli",
       invalid: "Geçersiz",
-      unknown: "Bilinmiyor",
+      unknown: "İkili dosya",
       readError: "Dosya okunamadı. Dosyayı yeniden seçip dene.",
       notice: "Bu rapor dosyanın güvenli olduğunu garanti etmez.",
       findings: {
@@ -66,7 +68,7 @@ const FileReport = (() => {
       pages: "Sayfa sayısı",
       distribution: "Sayfa başına satır",
       bytes: "bayt",
-      pdf: "PDF’de aynı hizada bulunan metinler bir satır sayılır. Görsellerdeki yazılar sayılmaz.",
+      pdf: "Satır sayısı yaklaşıktır. Görsellerdeki yazılar hesaba katılmaz.",
       scan: "Bu PDF’de okunabilir metin katmanı bulunamadı. Görsellerdeki yazılar için OCR gerekir.",
       password: "Metin satırlarını saymak için PDF’nin şifresiz bir kopyasını seç.",
       capped: "PDF inceleme sınırına ulaşıldı. Kısmi bir toplam gösterilmedi.",
@@ -80,6 +82,9 @@ const FileReport = (() => {
       size: "Boyut",
     },
     en: {
+      largePdf: "This PDF exceeds 64 MiB. Its SHA-256 is ready. Line counting was skipped.",
+      largeText:
+        "This file exceeds 64 MiB. Lines were counted. JSON and conflict checks are limited to smaller files.",
       examples: {
         choose: "Choose an example",
         close: "Close",
@@ -152,6 +157,10 @@ const FileReport = (() => {
       size: "Size",
     },
     de: {
+      largePdf:
+        "Diese PDF-Datei ist größer als 64 MiB. Der SHA-256-Wert liegt vor. Die Zeilenzahl wurde nicht ermittelt.",
+      largeText:
+        "Über 64 MiB werden die Zeilen gezählt. Die Prüfung auf JSON und Konfliktmarkierungen entfällt.",
       examples: {
         choose: "Beispiel auswählen",
         close: "Schließen",
@@ -170,8 +179,7 @@ const FileReport = (() => {
         colon: "Füge zwischen Schlüssel und Wert einen Doppelpunkt ein.",
         separator: "Prüfe das Komma zwischen den Einträgen oder die schließende Klammer.",
         string: "Prüfe das schließende Anführungszeichen und die Escape-Sequenzen.",
-        trailing_content:
-          "Verwende einen einzigen JSON-Wert. Mehrere Datensätze können in einem Array stehen.",
+        trailing_content: "Verwende einen einzigen JSON-Wert. Mehrere Datensätze können in einem Array stehen.",
         value: "Hier wird ein gültiger JSON-Wert erwartet.",
       },
       prompt: "Datei auswählen",
@@ -195,10 +203,7 @@ const FileReport = (() => {
           "Mögliche Konfliktmarkierungen",
           "Prüfen Sie den Text auf ungelöste Zusammenführungskonflikte.",
         ],
-        sensitive: [
-          "Potenziell sensibler Dateiname",
-          "Teilen Sie keine privaten Schlüssel oder Zugangsdaten.",
-        ],
+        sensitive: ["Potenziell sensibler Dateiname", "Teilen Sie keine privaten Schlüssel oder Zugangsdaten."],
       },
       notJson: "Kein JSON",
       binary: "Entfällt",
@@ -228,6 +233,9 @@ const FileReport = (() => {
       size: "Größe",
     },
     fr: {
+      largePdf: "Ce PDF dépasse 64 Mio. Son empreinte SHA-256 est disponible. Les lignes ne sont pas comptées.",
+      largeText:
+        "Le fichier dépasse 64 Mio. Les lignes sont comptées. Les contrôles JSON et des conflits sont désactivés à cette taille.",
       examples: {
         choose: "Choisir un exemple",
         close: "Fermer",
@@ -303,6 +311,9 @@ const FileReport = (() => {
       size: "Taille",
     },
     es: {
+      largePdf: "Este PDF supera los 64 MiB. Se calculó la huella SHA-256 y se omitió el recuento de líneas.",
+      largeText:
+        "Este archivo supera los 64 MiB. Se contaron las líneas y se omitieron las comprobaciones de JSON y de conflictos.",
       examples: {
         choose: "Elige un ejemplo",
         close: "Cerrar",
@@ -381,6 +392,8 @@ const FileReport = (() => {
       size: "Tamaño",
     },
     zh: {
+      largePdf: "此 PDF 超过 64 MiB，已计算 SHA-256，未统计行数。",
+      largeText: "此文件超过 64 MiB，已统计行数，未检查 JSON 语法或冲突标记。",
       examples: {
         choose: "选择示例",
         close: "关闭",
@@ -450,6 +463,8 @@ const FileReport = (() => {
       size: "大小",
     },
     ar: {
+      largePdf: "يتجاوز ملف PDF هذا 64 MiB. حُسبت بصمة SHA-256 دون عدّ الأسطر.",
+      largeText: "يتجاوز الملف 64 MiB. عُدّت الأسطر دون التحقق من JSON أو علامات التعارض.",
       examples: {
         choose: "اختر مثالاً",
         close: "إغلاق",
@@ -532,6 +547,9 @@ const FileReport = (() => {
     return node;
   }
   const paths = {
+    compare: "M3 7h17l-4-4m5 14H4l4 4",
+    link: "M9 15l6-6M10 6l1-1a5.7 5.7 0 0 1 8 8l-2 2M14 18l-1 1a5.7 5.7 0 0 1-8-8l2-2",
+    search: "M19 19l-4-4m2-5a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z",
     copy: "M9 9h12v12H9zM5 15H3V3h12v2",
     close: "M6 6l12 12M6 18 18 6",
     arrow: "M4 12h16m-6-6 6 6-6 6",
@@ -612,16 +630,21 @@ const FileReport = (() => {
             ? t.invalid
             : file.json === "depth_limit"
               ? t.depth
-              : t.notJson,
+              : file.json === "size_limit"
+                ? t.limit
+                : t.notJson,
       detail: type || (error ? t.position(fmt(error.line), fmt(error.column)) : ""),
-      note: {
-        no_text: t.scan,
-        locked: t.password,
-        limit: t.capped,
-        unreadable: t.failed,
-        unavailable: t.missing,
-        ok: [t.pdf, coverage].filter(Boolean).join(" "),
-      }[status],
+      note:
+        file.json === "size_limit"
+          ? t.largeText
+          : {
+              no_text: t.scan,
+              locked: t.password,
+              limit: file.streamed ? t.largePdf : t.capped,
+              unreadable: t.failed,
+              unavailable: t.missing,
+              ok: [t.pdf, coverage].filter(Boolean).join(" "),
+            }[status],
     };
   }
   function facts(file) {
@@ -632,11 +655,9 @@ const FileReport = (() => {
       [t.format, info.format],
       ...(file.pages ? [[t.pages, fmt(file.pages)]] : []),
       [t.lines, info.lines],
-      [t.json, [info.json, info.detail].filter(Boolean).join(" · ")],
-      ...(info.note ? [["PDF", info.note]] : []),
-      ...(file.page_lines?.length && file.lines
-        ? [[t.distribution, file.page_lines.map(fmt).join(", ")]]
-        : []),
+      [t.json, [info.json, info.detail, file.json === "size_limit" && info.note].filter(Boolean).join(" · ")],
+      ...(file.format === "PDF" && info.note ? [["PDF", info.note]] : []),
+      ...(file.page_lines?.length && file.lines ? [[t.distribution, file.page_lines.map(fmt).join(", ")]] : []),
       [t.digest, file.sha256],
     ];
   }
@@ -732,6 +753,7 @@ const FileReport = (() => {
     const identity = el("div", "identity");
     const paper = el("span", "file-symbol");
     paper.setAttribute("aria-hidden", "true");
+    const shortName = { SQLite: "DB", BZIP2: "BZ2", WOFF2: "WOFF", "ISO BMFF": "BMFF", unknown: "BIN" };
     const badge =
       file.format === "PDF"
         ? "PDF"
@@ -739,11 +761,9 @@ const FileReport = (() => {
           ? "{ }"
           : file.text_checked
             ? "TXT"
-            : file.format === "unknown"
-              ? "BIN"
-              : file.format;
+            : shortName[file.format] || file.format;
     paper.dataset.kind = file.format === "PDF" ? "pdf" : "other";
-    paper.append(el("bdi", "", badge));
+    paper.append(el("bdi", "", badge.length <= 4 ? badge : "BIN"));
     const meta = el("div", "file-meta");
     const title = el("h4", "file-name");
     title.append(el("bdi", "", VerifyEngine.visible(file.name)));
@@ -786,6 +806,23 @@ const FileReport = (() => {
     const hint = id === "json" && file.json_error ? t.hints[file.json_error.code] : null;
     return { id, title, next_step: hint || next_step };
   }
+  const examples = ["compare", "fields", "pdf", "json", "error", "git"];
+  // Only built-in examples may be carried across locales. An inspection of
+  // the visitor’s own files clears any previous example from the address.
+  function syncExample(kind) {
+    const example = examples.includes(kind) ? kind : null;
+    function update(href) {
+      const url = new URL(href);
+      if (example) url.searchParams.set("example", example);
+      else url.searchParams.delete("example");
+      return url.href;
+    }
+    for (const link of document.querySelectorAll(".language-menu a")) link.href = update(link.href);
+    if (location.protocol !== "file:" && (example || new URLSearchParams(location.search).has("example"))) {
+      const url = update(location.href);
+      if (url !== location.href) history.replaceState(history.state, "", url);
+    }
+  }
   function setupExamples(onChoose) {
     const open = $("try-example");
     const dialog = el("dialog", "example-dialog");
@@ -800,12 +837,14 @@ const FileReport = (() => {
     close.addEventListener("click", () => dialog.close());
     header.append(title, close);
     dialog.append(header);
-    const examples = ["pdf", "json", "error", "git"];
     for (const kind of examples) {
       const item = el("button", "example-choice");
       item.type = "button";
       item.dataset.example = kind;
-      item.append(icon(kind === "pdf" ? "pages" : kind), t.examples[kind], icon("arrow"));
+      const text = el("span", "", t.examples[kind] || VersionReport.t[kind]);
+      if (kind === "compare") text.append(el("small", "", VersionReport.t.sampleNote));
+      const symbol = { pdf: "pages", fields: "json" }[kind] || kind;
+      item.append(icon(symbol), text, icon("arrow"));
       item.addEventListener("click", () => {
         dialog.close();
         onChoose(kind);
@@ -843,7 +882,7 @@ const FileReport = (() => {
     const masthead = el("div", "print-masthead");
     const logo = el("img");
     logo.alt = "Atelance Verify";
-    logo.src = "/brand-light.svg?v=1.4.2";
+    logo.src = "/brand-light.svg?v=1.5.0";
     masthead.append(logo, el("bdi", "", "verify.atelance.com"));
     $("single-details").before(masthead);
 
@@ -857,7 +896,20 @@ const FileReport = (() => {
   }
   return {
     init,
+    icon,
+    copy: t.copy,
+    exampleTitle: t.examples.title,
     setupExamples,
+    syncExample,
+    lineSummary(file) {
+      if (file.lines == null) return "";
+      const info = describe(file);
+      const text = t.lines + " " + info.lines;
+      return !file.json || file.json === "not_json"
+        ? text
+        : [text, "JSON " + info.json, info.detail].filter(Boolean).join(" · ");
+    },
+    format: (file) => describe(file).format,
     facts,
     render,
     finding,

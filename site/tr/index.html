@@ -7,7 +7,7 @@
     <title>Atelance Verify — Dosyanı incele. Farkı gör.</title>
     <meta
       name="description"
-      content="PDF satırlarını say, JSON biçimini doğrula ve dosyaları karşılaştır. Tüm işlemler cihazında gerçekleşir."
+      content="PDF’leri karşılaştır, satırları say ve JSON hatalarını bul. Dosyaların cihazında kalır."
     />
     <link rel="canonical" href="https://verify.atelance.com/tr/" />
     <link rel="alternate" hreflang="en" href="https://verify.atelance.com/" />
@@ -23,23 +23,24 @@
     <meta property="og:title" content="Atelance Verify — Dosyanı incele. Farkı gör." />
     <meta
       property="og:description"
-      content="PDF satırlarını say, JSON biçimini doğrula ve dosyaları karşılaştır. Tüm işlemler cihazında gerçekleşir."
+      content="PDF’leri karşılaştır, satırları say ve JSON hatalarını bul. Dosyaların cihazında kalır."
     />
     <meta property="og:url" content="https://verify.atelance.com/tr/" />
-    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.4.2" />
+    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.5.0" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Atelance Verify" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.4.2" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.4.2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.4.2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.5.0" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.5.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.5.0" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/inter-latin-wght-normal.woff2" />
-    <link rel="stylesheet" href="/style.css?v=1.4.2" />
-    <script defer="" src="/motion.js?v=1.4.2"></script>
-    <script defer="" src="/review-engine.js?v=1.4.2"></script>
-    <script defer="" src="/file-report.js?v=1.4.2"></script>
-    <script defer="" src="/review.js?v=1.4.2"></script>
+    <link rel="stylesheet" href="/style.css?v=1.5.0" />
+    <script defer="" src="/motion.js?v=1.5.0"></script>
+    <script defer="" src="/review-engine.js?v=1.5.0"></script>
+    <script defer="" src="/file-report.js?v=1.5.0"></script>
+    <script defer="" src="/version-report.js?v=1.5.0"></script>
+    <script defer="" src="/review.js?v=1.5.0"></script>
     <noscript
       ><style>
         #open-file,
@@ -55,7 +56,7 @@
     <div class="shell">
       <header class="nav">
         <a class="brand" href="/tr/" dir="ltr" aria-label="Atelance Verify"
-          ><img src="/brand.svg?v=1.4.2" width="892" height="134" alt="Atelance Verify"
+          ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
         /></a>
         <nav class="nav-links" id="links">
           <a href="#features">Özellikler</a><a href="#start">Komut satırı</a
@@ -104,7 +105,7 @@
               >Cihazında çalışır
             </div>
             <h1>Dosyanı incele. <span>Farkı gör.</span></h1>
-            <p>PDF’deki satırları say, JSON hatalarını bul ve dosyalarının sürümlerini karşılaştır.</p>
+            <p>PDF’leri karşılaştır, satırları say ve JSON hatalarını bul. Dosyaların cihazında kalır.</p>
             <div class="actions">
               <button type="button" class="button primary" id="open-file">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
@@ -120,7 +121,7 @@
             </div>
           </div>
           <div class="art" aria-hidden="true">
-            <img src="/signature.svg?v=1.4.2" width="568" height="264" fetchpriority="high" alt="" />
+            <img src="/signature.svg?v=1.5.0" width="568" height="264" fetchpriority="high" alt="" />
           </div>
           <button
             type="button"
@@ -216,14 +217,15 @@
                   ></span>
                 </span>
                 <span class="prompt">Dosyanı buraya bırak <strong>veya cihazından seç</strong></span>
-                <small>Tüm dosya türleri <span>·</span> En fazla 64 MiB</small>
+                <small>Tüm dosya türleri <span>·</span> Uzantı gerekmez</small>
                 <input type="file" id="single-file" aria-label="Dosya seç"
               /></label>
             </div>
 
             <div class="review-panel" id="files-panel" hidden="">
               <p class="panel-description">
-                Eski ve yeni dosyaları seç. Aynı adlı dosyaların içeriği karşılaştırılır.
+                İki dosya seç. Adları farklı olabilir. Birden fazla dosya
+                seçersen aynı adlı dosyalar eşleşir.
               </p>
               <div class="folder-grid">
                 <label class="file-box"
@@ -364,15 +366,23 @@
                 </svg>
               </summary>
               <p class="panel-description">
-                Her dosya en fazla 64 MiB olabilir. Verify, UTF-8 ve bayt sırası işaretli UTF-16 metinlerde
-                satırları sayar, JSON biçimini ve çakışma işaretlerini denetler. PDF’lerde gömülü metin
-                satırlarını yaklaşık olarak sayar. Görsellerdeki metni okumaz. PDF sınırı 1.000 sayfa ve 25
-                saniyedir.
+                Verify her dosyanın SHA-256 değerini hesaplar. UTF-8 ve bayt sırası işaretli UTF-16
+                metinlerde satırları sayar. PDF’lerde satır sayısını metnin sayfadaki yerleşimine göre
+                tahmin eder. Ayrı sütunlardaki metinleri bazen tek satır sayabilir. Görsellerdeki yazıları
+                hesaba katmaz. PDF incelemesi, JSON doğrulama ve çakışma kontrolü en fazla 64 MiB
+                boyutundaki dosyalarda çalışır. PDF incelemesi ayrıca 1.000 sayfa
+                ve 25 saniyeyle sınırlıdır.
+              </p>
+              <p class="fine">
+                İki sürümde ayrıntılı metin karşılaştırması 1 MiB ve 5.000 satırla sınırlıdır. Çok büyük
+                farklarda yalnızca parmak izleri gösterilir. Birden fazla dosya veya klasör seçtiğinde satır
+                önizlemesi için dosya başına sınır 256 KiB ve 1.000 UTF-8 satırıdır.
               </p>
               <ul>
                 <li>
-                  Karşılaştırma sınırı toplam 512 MiB ve 10.000 dosya yoludur. Klasör içindeki dosyalar aynı
-                  konumdaysa eşleşir. ZIP arşivleri tek dosya olarak karşılaştırılır.
+                  Toplu dosya ve klasör karşılaştırmalarında sınır toplam 512 MiB ve 10.000 dosya yoludur.
+                  Klasörlerdeki dosyalar konumlarına göre eşleşir. ZIP arşivleri tek dosya olarak
+                  karşılaştırılır.
                 </li>
                 <li>Klasör seçimi tarayıcıya bağlıdır. Boş klasörler raporda görünmez.</li>
                 <li>
@@ -492,10 +502,10 @@
                   <path d="M23 38h5m-2.5-2.5v5m8.5-2.5h32" />
                 </svg>
               </div>
-              <h3>Satırları karşılaştır</h3>
+              <h3>İki sürümü karşılaştır</h3>
               <p>
-                Değişen dosyayı açıp eklenen ve silinen satırları gör. Her iki dosya da UTF-8 metni olmalı ve
-                256 KiB ile 1.000 satırı geçmemeli.
+                İki PDF’de değişen tutarı veya tarihi gör. JSON alanlarını karşılaştır ya da iki metni
+                yapıştırıp değişen satırları bul.
               </p>
             </article>
             <article class="feature">
@@ -576,17 +586,17 @@
             ></a>
           </div>
           <div class="monogram" aria-hidden="true">
-            <img src="/mark.svg?v=1.4.2" width="158" height="112" alt="" />
+            <img src="/mark.svg?v=1.5.0" width="158" height="112" alt="" />
           </div>
         </section>
       </main>
       <footer>
         <div>
           <a class="brand footer-brand" href="https://atelance.com" dir="ltr"
-            ><img src="/brand.svg?v=1.4.2" width="892" height="134" alt="Atelance Verify"
+            ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
           /></a>
           <p>Ücretsiz ve açık kaynaklı.</p>
-          <p class="fine">Atelance tarafından geliştirildi · Apache 2.0 · <bdi>v1.4.2</bdi></p>
+          <p class="fine">Atelance tarafından geliştirildi · Apache 2.0 · <bdi>v1.5.0</bdi></p>
         </div>
         <div class="footer-links">
           <a href="https://atelance.com">Atelance</a

@@ -7,7 +7,7 @@
     <title>Atelance Verify — Dateien prüfen. Unterschiede sehen.</title>
     <meta
       name="description"
-      content="PDF-Zeilen zählen, JSON prüfen und Dateien vergleichen. Alles direkt auf Ihrem Gerät."
+      content="Änderungen in PDFs erkennen, JSON-Felder vergleichen und Zeilen zählen. Ihre Dateien bleiben auf Ihrem Gerät."
     />
     <link rel="canonical" href="https://verify.atelance.com/de/" />
     <link rel="alternate" hreflang="en" href="https://verify.atelance.com/" />
@@ -23,23 +23,24 @@
     <meta property="og:title" content="Atelance Verify — Dateien prüfen. Unterschiede sehen." />
     <meta
       property="og:description"
-      content="PDF-Zeilen zählen, JSON prüfen und Dateien vergleichen. Alles direkt auf Ihrem Gerät."
+      content="Änderungen in PDFs erkennen, JSON-Felder vergleichen und Zeilen zählen. Ihre Dateien bleiben auf Ihrem Gerät."
     />
     <meta property="og:url" content="https://verify.atelance.com/de/" />
-    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.4.2" />
+    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.5.0" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Atelance Verify" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.4.2" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.4.2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.4.2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.5.0" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.5.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.5.0" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/inter-latin-wght-normal.woff2" />
-    <link rel="stylesheet" href="/style.css?v=1.4.2" />
-    <script defer="" src="/motion.js?v=1.4.2"></script>
-    <script defer="" src="/review-engine.js?v=1.4.2"></script>
-    <script defer="" src="/file-report.js?v=1.4.2"></script>
-    <script defer="" src="/review.js?v=1.4.2"></script>
+    <link rel="stylesheet" href="/style.css?v=1.5.0" />
+    <script defer="" src="/motion.js?v=1.5.0"></script>
+    <script defer="" src="/review-engine.js?v=1.5.0"></script>
+    <script defer="" src="/file-report.js?v=1.5.0"></script>
+    <script defer="" src="/version-report.js?v=1.5.0"></script>
+    <script defer="" src="/review.js?v=1.5.0"></script>
     <noscript
       ><style>
         #open-file,
@@ -55,7 +56,7 @@
     <div class="shell">
       <header class="nav">
         <a class="brand" href="/de/" dir="ltr" aria-label="Atelance Verify"
-          ><img src="/brand.svg?v=1.4.2" width="892" height="134" alt="Atelance Verify"
+          ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
         /></a>
         <nav class="nav-links" id="links">
           <a href="#features">Funktionen</a><a href="#start">CLI-Anleitung</a
@@ -104,7 +105,7 @@
               >Läuft lokal
             </div>
             <h1>Dateien prüfen. <span>Unterschiede sehen.</span></h1>
-            <p>Textzeilen in PDFs zählen, JSON-Fehler finden und Dateiversionen vergleichen.</p>
+            <p>Änderungen in PDFs erkennen, JSON-Felder vergleichen und Zeilen zählen. Ihre Dateien bleiben auf Ihrem Gerät.</p>
             <div class="actions">
               <button type="button" class="button primary" id="open-file">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
@@ -120,7 +121,7 @@
             </div>
           </div>
           <div class="art" aria-hidden="true">
-            <img src="/signature.svg?v=1.4.2" width="568" height="264" fetchpriority="high" alt="" />
+            <img src="/signature.svg?v=1.5.0" width="568" height="264" fetchpriority="high" alt="" />
           </div>
           <button
             type="button"
@@ -211,15 +212,14 @@
                   ></span>
                 </span>
                 <span class="prompt">Datei hier ablegen <strong>oder vom Gerät auswählen</strong></span>
-                <small>Alle Dateitypen <span>·</span> Bis zu 64 MiB</small>
+                <small>Alle Dateitypen <span>·</span> Auch ohne Endung</small>
                 <input type="file" id="single-file" aria-label="Datei wählen"
               /></label>
             </div>
             <div id="files-panel" hidden="" class="review-panel">
-              <p>
-                Wählen Sie beliebige Dateitypen. Wählen Sie ältere und neuere Dateien. Mehrere Dateien werden
-                nach Namen zugeordnet; für Unterordner nutzen Sie den Ordnermodus. ZIP-Dateien werden nicht
-                entpackt.
+              <p class="panel-description">
+                Wählen Sie auf jeder Seite eine Datei. Die Namen dürfen unterschiedlich sein.
+                Mehrere Dateien werden nach Namen zugeordnet.
               </p>
               <div class="folder-grid">
                 <label class="file-box"
@@ -325,9 +325,15 @@
                 </svg>
               </summary>
               <p>
-                Bis zu 64 MiB pro Datei. Für UTF-8 und UTF-16 mit BOM werden Zeilen gezählt sowie JSON und
-                Konfliktmarker geprüft. PDF-Zeilen werden nur für eingebetteten Text geschätzt. Grenzen für
-                PDF sind 1.000 Seiten und 25 Sekunden.
+                Verify berechnet den SHA-256-Wert jeder Datei und zählt die Zeilen in UTF-8 und UTF-16 mit
+                BOM. Die Schätzung für PDFs erfasst nur eingebetteten Text. PDF-Analyse, JSON-Prüfung und
+                Konfliktsuche sind bis 64 MiB verfügbar. Für PDFs gelten außerdem 1.000 Seiten und 25
+                Sekunden als Obergrenze.
+              </p>
+              <p class="fine">
+                Der Detailvergleich unterstützt bis zu 1 MiB Text und 5.000 Zeilen je Version. Bei großen
+                Änderungen werden ggf. nur Prüfsummen angezeigt. Für die Vorschau in Dateigruppen und
+                Ordnern gelten 256 KiB und 1.000 UTF-8-Zeilen je Datei.
               </p>
               <p class="fine">
                 Der Ordnervergleich prüft Dateiinhalte auf Unterschiede, nicht Git-Historie oder Codequalität.
@@ -335,8 +341,7 @@
                 Git-Modus nutzt nur die bereitgestellte Liste.
               </p>
               <p class="fine">
-                Dateigrenzen · maximal 10.000 Pfade, 64 MiB pro Datei, 512 MiB für beide Ordner, 8 MiB
-                Statuseingabe.
+                Dateigruppen und Ordner · 10.000 Pfade und 512 MiB insgesamt. Git-Status · 8 MiB.
               </p>
             </details>
             <div id="review-result" hidden="">
@@ -447,10 +452,10 @@
                   <path d="M23 38h5m-2.5-2.5v5m8.5-2.5h32" />
                 </svg>
               </div>
-              <h3>Änderungen im Detail</h3>
+              <h3>Zwei Versionen vergleichen</h3>
               <p>
-                Öffnen Sie geänderte Textdateien im Vergleich, um neue und entfernte Zeilen zu sehen. Pro
-                UTF-8-Datei gelten 256 KiB und 1.000 Zeilen.
+                Geänderte Beträge oder Termine in zwei PDFs finden, JSON-Felder vergleichen oder zwei Texte
+                einfügen und die geänderten Zeilen sehen.
               </p>
             </article>
             <article class="feature">
@@ -538,17 +543,17 @@
             ></a>
           </div>
           <div class="monogram" aria-hidden="true">
-            <img src="/mark.svg?v=1.4.2" width="158" height="112" alt="" />
+            <img src="/mark.svg?v=1.5.0" width="158" height="112" alt="" />
           </div>
         </section>
       </main>
       <footer>
         <div>
           <a class="brand footer-brand" href="https://atelance.com" dir="ltr"
-            ><img src="/brand.svg?v=1.4.2" width="892" height="134" alt="Atelance Verify"
+            ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
           /></a>
           <p>Kostenlos und Open Source.</p>
-          <p class="fine">Entwickelt von Atelance · Apache 2.0 · <bdi>v1.4.2</bdi></p>
+          <p class="fine">Entwickelt von Atelance · Apache 2.0 · <bdi>v1.5.0</bdi></p>
         </div>
         <div class="footer-links">
           <a href="https://atelance.com">Atelance</a

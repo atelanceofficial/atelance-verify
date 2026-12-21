@@ -7,7 +7,7 @@
     <title>Atelance Verify — تحقّق من ملفاتك. شاهد الفرق.</title>
     <meta
       name="description"
-      content="احسب أسطر PDF وتحقّق من JSON وقارن الملفات. تتم كل العمليات على جهازك."
+      content="اكتشف الفروق بين ملفي PDF وقارن حقول JSON واحسب عدد الأسطر. تبقى ملفاتك على جهازك."
     />
     <link rel="canonical" href="https://verify.atelance.com/ar/" />
     <link rel="alternate" hreflang="en" href="https://verify.atelance.com/" />
@@ -23,23 +23,24 @@
     <meta property="og:title" content="Atelance Verify — تحقّق من ملفاتك. شاهد الفرق." />
     <meta
       property="og:description"
-      content="احسب أسطر PDF وتحقّق من JSON وقارن الملفات. تتم كل العمليات على جهازك."
+      content="اكتشف الفروق بين ملفي PDF وقارن حقول JSON واحسب عدد الأسطر. تبقى ملفاتك على جهازك."
     />
     <meta property="og:url" content="https://verify.atelance.com/ar/" />
-    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.4.2" />
+    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.5.0" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Atelance Verify" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.4.2" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.4.2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.4.2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.5.0" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.5.0" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.5.0" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/inter-latin-wght-normal.woff2" />
-    <link rel="stylesheet" href="/style.css?v=1.4.2" />
-    <script defer="" src="/motion.js?v=1.4.2"></script>
-    <script defer="" src="/review-engine.js?v=1.4.2"></script>
-    <script defer="" src="/file-report.js?v=1.4.2"></script>
-    <script defer="" src="/review.js?v=1.4.2"></script>
+    <link rel="stylesheet" href="/style.css?v=1.5.0" />
+    <script defer="" src="/motion.js?v=1.5.0"></script>
+    <script defer="" src="/review-engine.js?v=1.5.0"></script>
+    <script defer="" src="/file-report.js?v=1.5.0"></script>
+    <script defer="" src="/version-report.js?v=1.5.0"></script>
+    <script defer="" src="/review.js?v=1.5.0"></script>
     <noscript
       ><style>
         #open-file,
@@ -55,7 +56,7 @@
     <div class="shell">
       <header class="nav">
         <a class="brand" href="/ar/" dir="ltr" aria-label="Atelance Verify"
-          ><img src="/brand.svg?v=1.4.2" width="892" height="134" alt="Atelance Verify"
+          ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
         /></a>
         <nav class="nav-links" id="links">
           <a href="#features">المزايا</a><a href="#start">دليل الأوامر</a
@@ -105,7 +106,7 @@
               >يعمل محليًا
             </div>
             <h1>تحقّق من ملفاتك. <span>شاهد الفرق.</span></h1>
-            <p>احسب أسطر النص في ملف PDF، واعثر على أخطاء JSON وقارن بين إصدارات ملفاتك.</p>
+            <p>اكتشف الفروق بين ملفي PDF وقارن حقول JSON واحسب عدد الأسطر. تبقى ملفاتك على جهازك.</p>
             <div class="actions">
               <button type="button" class="button primary" id="open-file">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
@@ -121,7 +122,7 @@
             </div>
           </div>
           <div class="art" aria-hidden="true">
-            <img src="/signature.svg?v=1.4.2" width="568" height="264" fetchpriority="high" alt="" />
+            <img src="/signature.svg?v=1.5.0" width="568" height="264" fetchpriority="high" alt="" />
           </div>
           <button
             type="button"
@@ -211,14 +212,14 @@
                   ></span>
                 </span>
                 <span class="prompt">أفلت ملفك هنا <strong>أو اختر ملفًا من جهازك</strong></span>
-                <small>جميع أنواع الملفات <span>·</span> حتى 64 MiB</small>
+                <small>جميع أنواع الملفات <span>·</span> حتى بدون امتداد</small>
                 <input type="file" id="single-file" aria-label="اختر ملفًا"
               /></label>
             </div>
             <div id="files-panel" hidden="" class="review-panel">
-              <p>
-                اختر أي نوع من الملفات. حدّد الملفات القديمة والجديدة للمقارنة. تُطابق الملفات حسب الاسم؛ استخدم
-                وضع المجلدات للحفاظ على المجلدات الفرعية. لا تُفك ملفات ZIP.
+              <p class="panel-description">
+                اختر ملفًا من كل جانب حتى لو اختلف الاسمان. عند اختيار عدة ملفات، تتم مطابقتها
+                حسب الاسم.
               </p>
               <div class="folder-grid">
                 <label class="file-box"
@@ -321,15 +322,20 @@
                 </svg>
               </summary>
               <p>
-                الحد الأقصى للملف 64 MiB. تُعدّ الأسطر وتُفحص صيغة JSON وعلامات التعارض في نصوص UTF-8 وUTF-16 ذات
-                علامة ترتيب البايت. يُقدّر عدد أسطر النص المضمّن في PDF دون الصور بحد أقصى 1000 صفحة و25 ثانية.
+                يحسب Verify بصمة SHA-256 لأي ملف ويعدّ الأسطر في نصوص UTF-8 وUTF-16 ذات علامة ترتيب البايت.
+                يشمل تقدير أسطر PDF النص المضمّن فقط. تتوفر قراءة PDF وفحوص JSON وعلامات التعارض للملفات حتى
+                64 MiB. تقتصر قراءة PDF أيضًا على 1000 صفحة و25 ثانية.
+              </p>
+              <p class="fine">
+                تدعم المقارنة التفصيلية حتى 1 MiB من النص و5000 سطر لكل نسخة. عند كثرة الفروق قد تظهر
+                البصمات فقط. معاينة مجموعات الملفات والمجلدات محدودة بـ 256 KiB و1000 سطر UTF-8 لكل ملف.
               </p>
               <p class="fine">
                 تقارن الأداة محتوى الملفات للكشف عن الاختلافات، لا سجل Git أو جودة الشيفرة. لا تُقارن المجلدات
                 الفارغة. يجب أن يدعم المتصفح اختيار المجلدات. يستخدم وضع Git القائمة المقدّمة فقط.
               </p>
               <p class="fine">
-                حدود الملفات · 10,000 مسار، 64 MiB لكل ملف، 512 MiB للمجلدين معاً، 8 MiB لمدخلات الحالة.
+                مجموعات الملفات والمجلدات · 10,000 مسار و512 MiB إجمالاً. حالة Git · 8 MiB.
               </p>
             </details>
             <div id="review-result" hidden="">
@@ -435,10 +441,10 @@
                   <path d="M23 38h5m-2.5-2.5v5m8.5-2.5h32" />
                 </svg>
               </div>
-              <h3>راجع تفاصيل التعديلات</h3>
+              <h3>قارن بين نسختين</h3>
               <p>
-                افتح الملف المعدّل لعرض الأسطر المضافة والمحذوفة. يجب أن يكون كل ملف نصًا بترميز UTF-8 بحد أقصى
-                256 KiB و1000 سطر.
+                اكتشف تغيّر مبلغ أو تاريخ في ملفي PDF، أو قارن حقول JSON، أو الصق نصين لترى الأسطر التي
+                تغيّرت.
               </p>
             </article>
             <article class="feature">
@@ -522,17 +528,17 @@
             ></a>
           </div>
           <div class="monogram" aria-hidden="true">
-            <img src="/mark.svg?v=1.4.2" width="158" height="112" alt="" />
+            <img src="/mark.svg?v=1.5.0" width="158" height="112" alt="" />
           </div>
         </section>
       </main>
       <footer>
         <div>
           <a class="brand footer-brand" href="https://atelance.com" dir="ltr"
-            ><img src="/brand.svg?v=1.4.2" width="892" height="134" alt="Atelance Verify"
+            ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
           /></a>
           <p>مجاني ومفتوح المصدر.</p>
-          <p class="fine">من تطوير Atelance · Apache 2.0 · <bdi>v1.4.2</bdi></p>
+          <p class="fine">من تطوير Atelance · Apache 2.0 · <bdi>v1.5.0</bdi></p>
         </div>
         <div class="footer-links">
           <a href="https://atelance.com">Atelance</a

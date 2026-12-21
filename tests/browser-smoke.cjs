@@ -239,6 +239,169 @@ const errors = [],
       assert.equal(await txt("#fingerprint"), hash);
       await verify("Locale checks passed for " + (lang || "en"));
     }
+    // Cancel on the first progress notification, independent of CPU speed.
+    const cancelOnProgress = () =>
+      p.evaluate(() => {
+        const progress = document.getElementById("progress");
+        const observer = new MutationObserver(() => {
+          if (!progress.hidden) {
+            observer.disconnect();
+            document.getElementById("clear-review").click();
+          }
+        });
+        observer.observe(progress, { attributes: true, attributeFilter: ["hidden"] });
+      });
+
+    // Two renamed documents follow the same path as local examples. Neither
+    // report downloads nor the print layout include the displayed excerpts.
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.goto(base + "tr/?example=compare&campaign=other#review");
+    await l(".version-edit").first().waitFor();
+    assert.equal(await count(".version-edit"), 4);
+    assert.deepEqual(await l(".version-delta").allTextContents(), ["+8.000 TL", "+7 gün"]);
+    assert.match(await txt(".version-edits"), /Sayfa 2/);
+    assert.equal(await count('.language-menu a[href$="?example=compare"]'), 7);
+    await click(".version-link button");
+    assert.equal(await p.evaluate(() => navigator.clipboard.readText()), base + "tr/?example=compare");
+    await click('.version-filters [data-kind="changed"]');
+    assert.equal(await count(".version-edit"), 2);
+    await fill(".version-search input", "Teslim");
+    assert.equal(await count(".version-edit"), 1);
+    await fill(".version-search input", "absent");
+    assert(await l(".version-empty").isVisible());
+    const comparison = JSON.parse(await download("#save-report"));
+    assert.equal(comparison.schema_version, "verify-pair-1");
+    assert.equal(comparison.example, true);
+    assert.deepEqual(comparison.comparison.counts, { changed: 2, added: 1, removed: 1 });
+    assert.equal(comparison.comparison.before.lines, 11);
+    assert.equal(comparison.comparison.before.pages, 2);
+    assert(!JSON.stringify(comparison).includes("Kargo"));
+    await click(".version-reset");
+    assert.equal(new URL(p.url()).search, "?campaign=other");
+    assert.equal(await count('.language-menu a[href*="example="]'), 0);
+    assert.equal(await count("#version-heading"), 0);
+    await click("#version-paste");
+    await click("#version-sample");
+    await l(".version-edit").first().waitFor();
+    assert.match(await txt(".version-edits"), /\$\.order\.total/);
+    assert(!JSON.stringify(await download("#save-report")).includes("order.total"));
+    assert.equal(new URL(p.url()).searchParams.get("example"), "fields");
+    await click(".version-reset");
+    await fill("#text-old", '{\n  "qty": 1,\n}');
+    await l('#text-old-metrics[data-status="invalid"]').waitFor();
+    assert.match(await txt("#text-old-metrics"), /Geçersiz/);
+    await fill("#text-old", '{\n "private_key": "secret one",\n "qty": 1\n}');
+    await fill("#text-new", '{"qty":3,"private_key":"secret two"}');
+    await l('#text-old-metrics[data-status="valid"]').waitFor();
+    assert.match(await txt("#text-old-metrics"), /Satır sayısı 4/);
+    await click("#version-swap");
+    assert.match(await l("#text-old").inputValue(), /secret two/);
+    await click("#run-review");
+    await l(".version-edit").first().waitFor();
+    assert.equal(await txt(".version-delta"), "-2");
+    assert.equal(await count(".version-link"), 0);
+    assert.equal(await l("#checksum").isVisible(), false);
+    assert.equal(new URL(p.url()).searchParams.get("example"), null);
+    const fields = JSON.parse(await download("#save-report"));
+    assert.equal(fields.example, false);
+    assert.equal(fields.comparison.method, "json");
+    assert.equal(fields.comparison.before.json_type, "object");
+    assert.equal(fields.comparison.after.lines, 4);
+    for (const report of [JSON.stringify(fields), await download("#save-readable-report")]) {
+      assert.doesNotMatch(report, /private_key|secret/);
+      assert(report.includes(fields.comparison.after.sha256));
+    }
+    await click(".version-digests summary");
+    await l(".version-digests button").first().click();
+    assert.equal(await p.evaluate(() => navigator.clipboard.readText()), fields.comparison.before.sha256);
+    await p.emulateMedia({ media: "print" });
+    const print = await l("body").innerText();
+    assert.doesNotMatch(print, /private_key|secret|Yeni karşılaştırma/);
+    assert(print.includes(fields.comparison.before.sha256));
+    assert(print.includes(fields.comparison.after.sha256));
+    assert.match(print, /Değişen 2/);
+    await p.emulateMedia({ media: "screen" });
+    await click(".version-reset");
+    assert.match(await l("#text-old").inputValue(), /secret two/);
+    await fill("#text-old", Array.from({ length: 25 }, (_, i) => "before" + i).join("\n"));
+    await fill("#text-new", Array.from({ length: 25 }, (_, i) => "<img>" + i).join("\n"));
+    await click("#run-review");
+    await l(".version-pages").waitFor();
+    assert.equal(await count(".version-edit"), 10);
+    assert.equal(await count(".version-value img"), 0);
+    await click(".version-pages button:last-child");
+    assert.match(await txt(".version-pages output"), /11–20/);
+    await fill(".version-search input", "before24");
+    assert.equal(await count(".version-edit"), 1);
+    assert(await l(".version-pages").isHidden());
+    await click("#clear-review");
+    assert.equal(await l("#text-old").inputValue(), "");
+    assert.equal(await l("#text-new").inputValue(), "");
+    assert.equal(await count(".version-edit"), 0);
+
+    await click("#version-files");
+    await upload("#files-old", file("large.json", '[\n"' + "z".repeat(1048576) + '"\n]'));
+    await upload("#files-new", file("small.json", "[]"));
+    await p.evaluate(() => {
+      const selected = document.querySelector("#files-old").files[0];
+      selected.arrayBuffer = async () => {
+        delete selected.arrayBuffer;
+        throw new DOMException("File changed", "NotReadableError");
+      };
+    });
+    await click("#run-review");
+    await l('#review-message[data-error="true"]').waitFor();
+    assert.match(await txt("#review-message"), /Sürümlerden biri okunamadı/);
+    assert(await l("#run-review").isEnabled());
+    await click("#run-review");
+    await l(".version-files").waitFor();
+    const largePair = JSON.parse(await download("#save-report")).comparison;
+    assert.equal(largePair.reason, "limit");
+    assert.equal(largePair.before.lines, 3);
+    assert.equal(largePair.before.json, "valid");
+    assert.equal(largePair.before.json_type, "array");
+    assert.equal(largePair.before.format, "UTF-8");
+    await click("#clear-review");
+    const older = { ...pdfFile([1, 0, 3]), name: "v1.pdf" };
+    const newer = { ...pdfFile([1, 0, 4]), name: "v2.pdf" };
+    await upload("#files-old", older);
+    await upload("#files-new", newer);
+    await click("#version-swap");
+    assert.match(await txt("#files-old-feedback"), /v2\.pdf/);
+    await cancelOnProgress();
+    await click("#run-review");
+    await p.waitForFunction(() =>
+      document.getElementById("review-message").textContent.includes("iptal edildi"),
+    );
+    assert(await l("#review-result").isHidden());
+    assert(await l("#progress").isHidden());
+    assert(await l("#run-review").isEnabled());
+    await click("#run-review");
+    await l(".version-alert").waitFor();
+    assert.match(await txt(".version-edits"), /Sayfa 3/);
+    assert.match(await txt(".version-edits"), /Private sample Second run/);
+    const custom = JSON.parse(await download("#save-report"));
+    assert.equal(custom.comparison.reason, "partial");
+    assert.equal(custom.comparison.counts.removed, 1);
+    assert(!JSON.stringify(custom).includes("Private sample"));
+    await click("#clear-review");
+    await click("#mode-single");
+    await upload("#single-file", file("A.txt", "one"));
+    await l("#compare-with").waitFor();
+    const second = async (value) => {
+      const [picker] = await Promise.all([p.waitForEvent("filechooser"), click("#compare-with")]);
+      await picker.setFiles(value);
+    };
+    await second([]);
+    assert.equal(await txt(".file-name"), "A.txt");
+    await second(file("B.txt", "two"));
+    await l(".version-edit").waitFor();
+    assert.deepEqual(await l(".version-file > bdi").allTextContents(), ["A.txt", "B.txt"]);
+    await click("#mode-git");
+    assert.equal(await count("#version-heading"), 0);
+    assert.equal(await count(".version-edit"), 0);
+    await verify("Deep links, PDF and JSON comparisons, filters, paste, swapping, paging, private exports");
+
     await p.goto(base + "tr/");
     await p.setViewportSize({ width: 390, height: 844 });
     const single = async (f) => {
@@ -305,6 +468,9 @@ const errors = [],
     assert(await p.evaluate(() => window.printRequested));
     await p.emulateMedia({ media: "print" });
     assert(await l(".print-masthead img").isVisible());
+    const pdfNote = "Satır sayısı yaklaşıktır. Görsellerdeki yazılar hesaba katılmaz.";
+    assert.equal(await p.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
+    assert((await l(".print-note").innerText()).includes(pdfNote));
     assert(await l(".print-chart").isVisible());
     assert.equal(await count(".print-chart text"), 2 * pages.length);
     assert(await l("#fingerprint").isVisible());
@@ -326,12 +492,14 @@ const errors = [],
     assert.equal(exported.file.pages_with_text, 6);
     assert.equal(exported.file.lines_approximate, true);
     assert((await txt(".distribution p")).includes("6 / 7"));
+    assert((await txt(".distribution p")).includes(pdfNote));
     assert.deepEqual(exported.file.page_lines, pages);
     assert.equal(exported.file.lines, 93);
     assert.equal(exported.file.json, "not_json");
     assert(!JSON.stringify(exported).includes("Private sample"));
     const plain = await download("#save-readable-report");
     assert(plain.includes("Satır sayısı: ≈ 93"));
+    assert(plain.includes(pdfNote));
     assert(plain.includes("JSON biçimi: JSON değil"));
     assert(plain.includes(pages.join(", ")));
     assert(!plain.includes("Private sample"));
@@ -348,17 +516,7 @@ const errors = [],
     await single(pdfFile(new Array(1001).fill(0)));
     assert.equal(await txt(".measure-lines dd"), "Sınır aşıldı");
     assert.equal(JSON.parse(await download("#save-report")).file.lines, null);
-    // Cancel on the first progress notification, independent of CPU speed.
-    await p.evaluate(() => {
-      const progress = document.getElementById("progress");
-      const observer = new MutationObserver(() => {
-        if (!progress.hidden) {
-          observer.disconnect();
-          document.getElementById("clear-review").click();
-        }
-      });
-      observer.observe(progress, { attributes: true, attributeFilter: ["hidden"] });
-    });
+    await cancelOnProgress();
     await upload("#single-file", pdfFile([10, 20, 30]));
     await p.waitForFunction(() =>
       document.getElementById("review-message").textContent.includes("iptal edildi"),
@@ -389,6 +547,41 @@ const errors = [],
     await verify(
       "Mobile PDF, per-page counts, reader errors, JSON diagnostics, large text worker, TXT and JSON downloads",
     );
+    // Build the File in the browser. Reuse one Blob to avoid transferring
+    // a whole 65 MiB fixture over the automation protocol.
+    for (const id of ["#single-file", "#files-old", "#files-new"]) {
+      assert.equal(await l(id).getAttribute("accept"), null);
+    }
+    const pickBinary = () =>
+      l("#single-file").evaluate((input) => {
+        const part = new Blob([new Uint8Array(1024 * 1024)]);
+        const transfer = new DataTransfer();
+        transfer.items.add(new File(Array(65).fill(part), "uzantısız", { type: "image/jpeg" }));
+        input.files = transfer.files;
+        input.dispatchEvent(new Event("change"));
+      });
+    await cancelOnProgress();
+    await pickBinary();
+    await p.waitForFunction(() =>
+      document.getElementById("review-message").textContent.includes("iptal edildi"),
+    );
+    assert(await l("#review-result").isHidden());
+    assert(await l("#progress").isHidden());
+    await pickBinary();
+    await l("#checksum").waitFor();
+    const streamed = JSON.parse(await download("#save-report")).file;
+    const expectedHash = crypto.createHash("sha256");
+    const block = Buffer.alloc(1024 * 1024);
+    for (let i = 0; i < 65; i++) expectedHash.update(block);
+    assert.equal(streamed.sha256, expectedHash.digest("hex"));
+    assert.equal(streamed.streamed, true);
+    assert.equal(streamed.name, "uzantısız");
+    assert.equal(streamed.size, 65 * block.length);
+    assert.equal(streamed.format, "unknown");
+    assert.equal(streamed.lines, null);
+    assert((await txt(".file-meta")).includes("İkili dosya"));
+    await click("#clear-review");
+    await verify("Extensionless 65 MiB file, streaming worker, cancellation and independent checksum");
     await p.setViewportSize({ width: 1280, height: 900 });
     await click("#mode-folder");
     for (const side of ["old", "new"]) {

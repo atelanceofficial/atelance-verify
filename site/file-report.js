@@ -66,7 +66,7 @@ const FileReport = (() => {
       pages: "Sayfa sayısı",
       distribution: "Sayfa başına satır",
       bytes: "bayt",
-      pdf: "PDF’de aynı hizada bulunan metinler bir satır sayılır. Görsellerdeki yazılar sayılmaz.",
+      pdf: "Satır sayısı yaklaşıktır. Görsellerdeki yazılar hesaba katılmaz.",
       scan: "Bu PDF’de okunabilir metin katmanı bulunamadı. Görsellerdeki yazılar için OCR gerekir.",
       password: "Metin satırlarını saymak için PDF’nin şifresiz bir kopyasını seç.",
       capped: "PDF inceleme sınırına ulaşıldı. Kısmi bir toplam gösterilmedi.",

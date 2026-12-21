@@ -2094,6 +2094,7 @@ footer p {
 }
 .distribution p {
   margin: 0 0 12px;
+  text-wrap: balance;
 }
 .distribution ol {
   margin: 0 0 14px;

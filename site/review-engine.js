@@ -182,13 +182,13 @@ function makeEngine(){
    };
  }
 
- // Look for known containers and file signatures in a short prefix only.
+ // Look for known containers and file signatures in a short prefix.
  // Never trust a filename or a MIME hint enough to run a decoder or open
  // an archive. Anything unrecognized still gets a byte-level report.
- function detectFormat(bytes) {
+ async function detectFormat(bytes, file) {
    const starts = (...magic) => magic.every((value, i) => bytes[i] === value);
-   const tag = (at, text) => {
-     for (let i = 0; i < text.length; i++) if (bytes[at + i] !== text.charCodeAt(i)) return false;
+   const tag = (at, text, source = bytes) => {
+     for (let i = 0; i < text.length; i++) if (source[at + i] !== text.charCodeAt(i)) return false;
      return true;
    };
    const fourCC = (at) => String.fromCharCode(...bytes.subarray(at, at + 4));
@@ -249,7 +249,13 @@ function makeEngine(){
    if (tag(0, "\0asm\x01\0\0\0")) return "WASM";
    if (tag(0, "MZ") && bytes.length >= 64) {
      const start = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(60, true);
-     if (start >= 64 && tag(start, "PE\0\0")) return "PE";
+     // A DOS stub can extend past the initial slice. Read just the four
+     // signature bytes when they are outside the buffer and inside the file.
+     if (start < 64 || start > file.size - 4) return;
+     if (start + 4 <= bytes.length) return tag(start, "PE\0\0") ? "PE" : undefined;
+     const signature = new Uint8Array(await file.slice(start, start + 4).arrayBuffer());
+     if (signature.length !== 4) fail();
+     if (tag(0, "PE\0\0", signature)) return "PE";
    }
  }
 
@@ -269,7 +275,8 @@ function makeEngine(){
    const bytes = new Uint8Array(await source.arrayBuffer());
    if (bytes.length !== (streamed ? 4096 : file.size)) fail();
    readers.signal?.throwIfAborted();
-   const format = detectFormat(bytes.subarray(0, 4096));
+   const format = await detectFormat(bytes, file);
+   readers.signal?.throwIfAborted();
    const stream = streamed
      ? await (readers.large || (await import("./file-stream.mjs?v=1.5.0")).inspectStream)(
          file, !format, readers.progress, readers.signal,

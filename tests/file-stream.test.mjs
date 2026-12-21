@@ -71,6 +71,53 @@ test("recognize common media, archives and documents by content, without opening
   }
 });
 
+test("identify PE headers spanning or following the prefix with at most one four-byte lookup", async () => {
+  const data = Buffer.alloc(16384);
+  data.write("MZ");
+  data.writeUInt32LE(8192, 60);
+  data.write("PE\0\0", 8192);
+  const small = await engine.inspect(new File([data], "no-extension"), hash);
+  assert.equal(small.format, "PE");
+  assert.equal(small.sha256, hash(data));
+
+  const size = engine.MAXFILE + 1;
+  for (const [offset, marker, expected] of [
+    [4094, "PE\0\0", "PE"],
+    [8192, "PE\0\0", "PE"],
+    [size - 4, "PE\0\0", "PE"],
+    [8192, "abcd", "unknown"],
+    [size - 3, "PE\0\0", "unknown"],
+    [0xffffffff, "PE\0\0", "unknown"],
+  ]) {
+    const reads = [];
+    data.writeUInt32LE(offset, 60);
+    const input = {
+      name: "sample",
+      size,
+      slice(start, end) {
+        reads.push([start, end]);
+        return new Blob([start === 0 ? data.subarray(0, end) : marker]);
+      },
+    };
+    const info = await engine.inspect(input, hash, undefined, {
+      large: async (_, tryText) => {
+        assert.equal(tryText, expected === "unknown");
+        return { sha256: "a".repeat(64) };
+      },
+    });
+    assert.equal(info.format, expected);
+    assert.deepEqual(
+      reads,
+      offset <= size - 4
+        ? [
+            [0, 4096],
+            [offset, offset + 4],
+          ]
+        : [[0, 4096]],
+    );
+  }
+});
+
 test("streamed UTF-8 handles split CRLF, multibyte letters and incomplete trailing data", async () => {
   for (const [ending, lines] of [
     ["\r\nlast\r", 2],

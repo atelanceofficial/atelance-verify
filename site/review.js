@@ -122,8 +122,24 @@ const formCopy = {
  progress.hidden = true;
  $("single-panel").append(progress);
  let inspection;
+ let comparing = false;
+ const versionDetails = elem("div");
+ versionDetails.id = "version-details";
+ versionDetails.hidden = true;
+ versionDetails.setAttribute("aria-labelledby", "result-title");
+ $("single-details").after(versionDetails);
+ const versionInputs = VersionReport.setup({
+   changed: inputChanged,
+   demo: openExample,
+   swapFiles() {
+     const old = $("files-old"), fresh = $("files-new");
+     [old.files, fresh.files] = [fresh.files, old.files];
+     pickerFeedback.get(old)();
+     pickerFeedback.get(fresh)();
+   },
+ });
  const number = new Intl.NumberFormat(formCopy[lang] ? lang : "en", {maximumFractionDigits: 1});
- const lockable = [...pickers, gitText, ...modeNames.map(value => $(`mode-${value}`)),
+ const lockable = [...pickers, ...versionInputs.controls, gitText, ...modeNames.map(value => $(`mode-${value}`)),
   ...["open-file", "try-example", "clear-review", "save-report", "save-readable-report", "git-source-text", "git-source-file", "copy-git-command"].map($).filter(Boolean)];
  let mode = "single";
  let gitSource = "text";
@@ -132,6 +148,7 @@ const formCopy = {
 
  function missingInput() {
   if (mode === "single") return singleFile.files.length ? "" : FileReport.prompt;
+  if (mode === "files" && versionInputs.isText()) return versionInputs.missing();
   if (mode === "files") return $("files-old").files.length && $("files-new").files.length ? "" : copy.missingFiles;
   if (mode === "folder") return $("folder-old").files.length && $("folder-new").files.length ? "" : copy.missingFolders;
   if (gitSource === "file") return gitFile.files.length ? "" : (copy.missingGitFile || copy.missingGit);
@@ -140,17 +157,18 @@ const formCopy = {
 
  function updateAction(missing = missingInput()) {
   const automatic = mode === "single" || (mode === "git" && gitSource === "file");
-  run.hidden = automatic && Boolean(missing || result || busy);
-  clear.hidden = !result && !busy && !pickers.some(input => input.files.length) && !gitText.value;
+  run.hidden = result?.source === "pair" || (automatic && Boolean(missing || result || busy));
+  clear.hidden = !result && !busy && !pickers.some(input => input.files.length) && !gitText.value && !versionInputs.hasText();
   run.disabled = busy || Boolean(missing);
-  run.textContent = busy ? a[17] : actions[mode];
+  run.textContent = busy ? a[17] : mode === "files" && versionInputs.isText() ? VersionReport.t.compareText : actions[mode];
+  if (!busy) versionInputs.refresh();
  }
 
  function lock(flag) {
    busy = flag;
    controls.dataset.busy = String(flag);
    for (const input of lockable) input.disabled = flag;
-   const canCancel = flag && mode === "single";
+   const canCancel = flag && (mode === "single" || comparing);
    clear.textContent = canCancel ? FileReport.cancel : clearLabel;
    if (canCancel) clear.disabled = false;
    if (!flag) progress.hidden = true;
@@ -158,17 +176,21 @@ const formCopy = {
  }
 
  function clearResult() {
+   if (result?.example) FileReport.syncExample(null);
    result = null;
    filtered = [];
    versions = null;
    resultPanel.hidden = true;
    $("single-details").replaceChildren();
+   $("version-heading")?.remove();
+   versionDetails.replaceChildren();
+   versionDetails.hidden = true;
    $("checksum").hidden = true;
    expected.value = search.value = match.textContent = "";
    copyText.textContent = copyLabel;
    $("fingerprint").textContent = "";
    $("new-file").hidden = true;
-   if (controls.dataset.report === "single") {
+   if (["single", "pair"].includes(controls.dataset.report)) {
      controls.append(resultPanel);
      comparisonTop.append(downloads);
      warning.textContent = comparisonWarning;
@@ -237,7 +259,7 @@ const formCopy = {
  function elem(tag,value,cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;}
  function render(changes,source,example=false,excluded=0){
   $("single-details").hidden=true;$("comparison-details").hidden=false;
-  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.4.2",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
+  const rows=E.validate(changes),findings=E.analyze(rows,source);result={schema_version:source==="git"?1:source==="files"?"verify-files-1":"verify-folder-1",version:"1.5.0",language:lang,source,example,test_status:"not_run",excluded_files:excluded,changes:rows,findings:findings.map(x=>({id:x.id,paths:x.paths,title:f[ids.indexOf(x.id)][0],next_step:f[ids.indexOf(x.id)][1]}))};
   $("result-title").textContent=source==="files"?b[4]:source==="folder"?a[21]:a[22];$("example-notice").hidden=!example;$("changed-count").textContent=String(rows.length);$("finding-count").textContent=String(findings.length);$("excluded-count").textContent=source==="folder"?a[23]+": "+excluded:"";
   const list=document.createDocumentFragment();
   const emptyMessage = source === "git" ? copy.unchangedGit : copy.unchangedFiles;
@@ -416,23 +438,25 @@ const formCopy = {
   return status === "A " ? a[24] : status === " D" ? a[25] : a[26];
  }
 
- async function readPdf(bytes, signal) {
-   const { inspectPdf } = await import("/pdf-lines.mjs?v=1.4.2");
+ async function readPdf(bytes, signal, collect, side) {
+   const { inspectPdf } = await import("/pdf-lines.mjs?v=1.5.0");
    return inspectPdf(
      bytes,
      (page, total) => {
        progress.max = total;
        progress.value = page;
        progress.hidden = false;
-       message.textContent = `${a[17]} ${FileReport.pageLabel} ${number.format(page)} / ${number.format(total)}`;
+       const prefix = collect ? (side ? VersionReport.t.after : VersionReport.t.before) + " · " : "";
+       message.textContent = prefix + `${a[17]} ${FileReport.pageLabel} ${number.format(page)} / ${number.format(total)}`;
      },
      signal,
+     collect,
    );
  }
 
  async function readText(bytes, isJson, signal) {
    if (bytes.length < 512 * 1024 || !window.Worker) return E.readText(bytes, isJson);
-   const worker = new Worker("/text-worker.js?v=1.4.2");
+   const worker = new Worker("/text-worker.js?v=1.5.0");
    let timer;
    try {
      return await new Promise((resolve, reject) => {
@@ -450,15 +474,29 @@ const formCopy = {
 
  // The browser cannot interrupt File.arrayBuffer() or a module download.
  // Release the UI immediately and let readers discard any pending data.
- async function inspectSingle(file, example) {
+ async function inspectSelection(file, example, pair) {
    inspection = new AbortController();
    const { signal } = inspection;
    const cancel = new Promise((_, reject) => {
      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
    });
    async function read() {
+     if (pair) {
+       const { compareVersions, describeEdit } = await import("/compare-versions.mjs?v=1.5.0");
+       signal.throwIfAborted();
+       let files;
+       if (example) {
+         const { exampleVersions } = await import("/demo-file.mjs?v=1.5.0");
+         signal.throwIfAborted();
+         files = exampleVersions(example, lang);
+       } else {
+         files = versionInputs.isText() ? versionInputs.asFiles() : [$("files-old").files[0], $("files-new").files[0]];
+       }
+       const data = await compareVersions(...files, { engine: E, hash: hashBytes, pdf: readPdf, signal });
+       return { ...data, describeEdit };
+     }
      if (example) {
-       const { exampleFile } = await import("/demo-file.mjs?v=1.4.2");
+       const { exampleFile } = await import("/demo-file.mjs?v=1.5.0");
        signal.throwIfAborted();
        file = exampleFile(example);
      }
@@ -475,7 +513,7 @@ const formCopy = {
    const findings = ids.map((id) => FileReport.finding(id, file));
    result = {
      schema_version: "verify-single-2",
-     version: "1.4.2",
+     version: "1.5.0",
      language: lang,
      source: "single",
      example: Boolean(example),
@@ -486,10 +524,45 @@ const formCopy = {
    $("example-notice").hidden = $("comparison-details").hidden = true;
    $("new-file").hidden = $("single-details").hidden = false;
    FileReport.render(file, findings, formatSize, example);
+   if (!example) VersionReport.compareFromSingle(chooseSecondFile);
    // Keep Tab order consistent with the simpler, single-document layout.
    actionsRow.before(resultPanel);
    $("checksum").after(downloads);
    warning.textContent = FileReport.notice;
+ }
+
+ function renderPair(data, example) {
+   result = {
+     schema_version: "verify-pair-1",
+     version: "1.5.0",
+     language: lang,
+     source: "pair",
+     example: Boolean(example),
+     comparison: data.summary,
+   };
+   $("example-notice").hidden = $("comparison-details").hidden = $("single-details").hidden = true;
+   versionDetails.hidden = false;
+   VersionReport.render(data, {
+     container: versionDetails,
+     example,
+     size: formatSize,
+     copy: addCopyAction,
+     describeEdit: data.describeEdit,
+     previous: labels[2],
+     next: labels[3],
+     restart() {
+       setMode("files");
+       focusComparison();
+     },
+   });
+   actionsRow.before(resultPanel);
+   versionDetails.after(downloads);
+   warning.textContent = VersionReport.t.privacy;
+ }
+
+ function focusComparison() {
+   $(versionInputs.isText() ? "text-old" : "files-old").focus({ preventScroll: true });
+   $("review").scrollIntoView({ block: "start", behavior: "instant" });
  }
 
  function showResult() {
@@ -501,7 +574,7 @@ const formCopy = {
    updateAction();
    resultTitle.focus({ preventScroll: true });
    const wide = matchMedia("(min-width: 861px)").matches;
-   const target = result.source === "single" && wide ? $("review") : resultPanel;
+   const target = ["single", "pair"].includes(result.source) && wide ? $("review") : resultPanel;
    target.scrollIntoView({ block: "start", behavior: "instant" });
  }
  function showError(text) {
@@ -524,6 +597,7 @@ const formCopy = {
  }
 
  function reportAsText() {
+  if (result.source === "pair") return VersionReport.asText(result.comparison, result.example);
   const lines = ["Atelance Verify", resultTitle.textContent, ""];
   if (result.example) lines.push(a[20], "");
   if (result.source === "single") {
@@ -599,6 +673,22 @@ const formCopy = {
    }, { once: true });
    picker.click();
  }
+ function chooseSecondFile() {
+   const current = result;
+   const picker = document.createElement("input");
+   picker.type = "file";
+   picker.addEventListener("change", () => {
+     if (busy || result !== current || !picker.files.length) return;
+     $("files-old").files = singleFile.files;
+     $("files-new").files = picker.files;
+     pickerFeedback.get($("files-old"))();
+     pickerFeedback.get($("files-new"))();
+     versionInputs.useFiles();
+     setMode("files");
+     runReview();
+   }, { once: true });
+   picker.click();
+ }
  $("open-file").addEventListener("click", chooseSingleFile);
  const pickerFeedback = new Map(pickers.map(input => [input, addPickerFeedback(input)]));
  for (const input of pickers) {
@@ -648,18 +738,23 @@ const formCopy = {
  async function runReview(example = null) {
    if (busy || (!example && missingInput())) return;
    clearResult();
+   comparing = mode === "files" && (Boolean(example) || versionInputs.isText() ||
+     ($("files-old").files.length === 1 && $("files-new").files.length === 1));
+   if (mode === "single" || comparing) $(comparing ? "files-panel" : "single-panel").append(progress);
    lock(true);
    message.textContent = a[17];
 
    try {
-     if (mode === "single") {
+     if (mode === "single" || comparing) {
        // Make progress and cancellation reachable during long reads without
        // sending the viewport to the picker for an instant result.
        const showProgress = setTimeout(() => {
          $("review").scrollIntoView({ block: "nearest", behavior: "instant" });
        }, 280);
-       const data = await inspectSingle(singleFile.files[0], example).finally(() => clearTimeout(showProgress));
-       renderSingle(data, example);
+       const data = await inspectSelection(singleFile.files[0], example, comparing)
+         .finally(() => clearTimeout(showProgress));
+       if (comparing) renderPair(data, example);
+       else renderSingle(data, example);
      } else if (mode === "files" || mode === "folder") {
        const prefix = mode === "files" ? "files" : "folder";
        const before = Array.from($(`${prefix}-old`).files);
@@ -685,9 +780,11 @@ const formCopy = {
        render(changes, "git", importedExample);
      }
    } catch (error) {
-     if (mode === "single" && error?.name === "AbortError") {
-       singleFile.value = "";
-       pickerFeedback.get(singleFile)();
+     if ((mode === "single" || comparing) && error?.name === "AbortError") {
+       if (mode === "single") {
+         singleFile.value = "";
+         pickerFeedback.get(singleFile)();
+       }
        message.textContent = FileReport.aborted;
        message.focus({ preventScroll: true });
        return;
@@ -698,7 +795,7 @@ const formCopy = {
        folder: copy.folderError,
        git: copy.gitError,
      };
-     const limits = { single: copy.singleLimit, git: copy.gitLimit };
+     const limits = { single: copy.singleLimit, files: comparing ? copy.singleLimit : null, git: copy.gitLimit };
      const help =
        error?.message === "limit"
          ? limits[mode] || a[19]
@@ -707,10 +804,14 @@ const formCopy = {
            : readErrors[mode];
      showError(help);
    } finally {
+     comparing = false;
      lock(false);
    }
 
-   if (result) showResult();
+   if (result) {
+     if (example) FileReport.syncExample(example);
+     showResult();
+   }
  }
 
  run.addEventListener("click", () => runReview());
@@ -718,6 +819,12 @@ const formCopy = {
 
  function openExample(kind) {
    if (busy) return;
+   if (kind === "compare" || kind === "fields") {
+     if (kind === "compare") versionInputs.useFiles();
+     setMode("files");
+     runReview(kind);
+     return;
+   }
    if (kind !== "git") {
      setMode("single");
      runReview(kind);
@@ -727,6 +834,7 @@ const formCopy = {
    setGitSource("text");
    const example = " M src/checkout.ts\n D tests/checkout.test.ts\n M package.json\n?? docs/notes.md\n";
    render(E.parse(example), "git", true);
+   FileReport.syncExample(kind);
    showResult();
  }
 
@@ -740,7 +848,9 @@ const formCopy = {
      pickerFeedback.get(input)();
    }
    gitText.value = "";
+   versionInputs.clear();
    inputChanged();
+   if (mode === "files") focusComparison();
    if (mode === "single") {
      singleFile.focus({ preventScroll: true });
      $("review").scrollIntoView({ block: "start", behavior: "instant" });

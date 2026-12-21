@@ -532,6 +532,9 @@ const FileReport = (() => {
     return node;
   }
   const paths = {
+    compare: "M3 7h17l-4-4m5 14H4l4 4",
+    link: "M9 15l6-6M10 6l1-1a5.7 5.7 0 0 1 8 8l-2 2M14 18l-1 1a5.7 5.7 0 0 1-8-8l2-2",
+    search: "M19 19l-4-4m2-5a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z",
     copy: "M9 9h12v12H9zM5 15H3V3h12v2",
     close: "M6 6l12 12M6 18 18 6",
     arrow: "M4 12h16m-6-6 6 6-6 6",
@@ -786,6 +789,23 @@ const FileReport = (() => {
     const hint = id === "json" && file.json_error ? t.hints[file.json_error.code] : null;
     return { id, title, next_step: hint || next_step };
   }
+  const examples = ["compare", "fields", "pdf", "json", "error", "git"];
+  // Only built-in examples may be carried across locales. An inspection of
+  // the visitor’s own files clears any previous example from the address.
+  function syncExample(kind) {
+    const example = examples.includes(kind) ? kind : null;
+    function update(href) {
+      const url = new URL(href);
+      if (example) url.searchParams.set("example", example);
+      else url.searchParams.delete("example");
+      return url.href;
+    }
+    for (const link of document.querySelectorAll(".language-menu a")) link.href = update(link.href);
+    if (location.protocol !== "file:" && (example || new URLSearchParams(location.search).has("example"))) {
+      const url = update(location.href);
+      if (url !== location.href) history.replaceState(history.state, "", url);
+    }
+  }
   function setupExamples(onChoose) {
     const open = $("try-example");
     const dialog = el("dialog", "example-dialog");
@@ -800,12 +820,14 @@ const FileReport = (() => {
     close.addEventListener("click", () => dialog.close());
     header.append(title, close);
     dialog.append(header);
-    const examples = ["pdf", "json", "error", "git"];
     for (const kind of examples) {
       const item = el("button", "example-choice");
       item.type = "button";
       item.dataset.example = kind;
-      item.append(icon(kind === "pdf" ? "pages" : kind), t.examples[kind], icon("arrow"));
+      const text = el("span", "", t.examples[kind] || VersionReport.t[kind]);
+      if (kind === "compare") text.append(el("small", "", VersionReport.t.sampleNote));
+      const symbol = { pdf: "pages", fields: "json" }[kind] || kind;
+      item.append(icon(symbol), text, icon("arrow"));
       item.addEventListener("click", () => {
         dialog.close();
         onChoose(kind);
@@ -843,7 +865,7 @@ const FileReport = (() => {
     const masthead = el("div", "print-masthead");
     const logo = el("img");
     logo.alt = "Atelance Verify";
-    logo.src = "/brand-light.svg?v=1.4.2";
+    logo.src = "/brand-light.svg?v=1.5.0";
     masthead.append(logo, el("bdi", "", "verify.atelance.com"));
     $("single-details").before(masthead);
 
@@ -857,7 +879,18 @@ const FileReport = (() => {
   }
   return {
     init,
+    icon,
+    copy: t.copy,
+    exampleTitle: t.examples.title,
     setupExamples,
+    syncExample,
+    lineSummary(file) {
+      if (file.lines == null) return "";
+      const info = describe(file);
+      const text = t.lines + " " + info.lines;
+      return !file.json || file.json === "not_json" ? text :
+        [text, "JSON " + info.json, info.detail].filter(Boolean).join(" · ");
+    },
     facts,
     render,
     finding,

@@ -147,7 +147,7 @@ function makeEngine(){
    }
  }
 
- function readText(bytes, isJson, decode) {
+ function decodeText(bytes, decode) {
    const encoding =
      bytes[0] === 255 && bytes[1] === 254
        ? "UTF-16LE"
@@ -155,16 +155,22 @@ function makeEngine(){
          ? "UTF-16BE"
          : "UTF-8";
    let text;
-   const binary = { format: "unknown", lines: null, text_checked: false, json: "not_json" };
    try {
      text =
        decode && encoding === "UTF-8"
          ? decode(bytes)
          : new TextDecoder(encoding, { fatal: true }).decode(bytes);
    } catch {
-     return binary;
+     return null;
    }
-   if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text)) return binary;
+   if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text)) return null;
+   return { text, encoding };
+ }
+
+ function readText(bytes, isJson, decode) {
+   const decoded = decodeText(bytes, decode);
+   if (!decoded) return { format: "unknown", lines: null, text_checked: false, json: "not_json" };
+   const { text, encoding } = decoded;
    const syntax = jsonSyntax(text);
    const json = syntax.json === "invalid" && !isJson ? { json: "not_json" } : syntax;
    return {
@@ -292,7 +298,7 @@ function makeEngine(){
   }
   return changes;
  }
- return {parse,analyze,compare,visible,validate,inspect,readText,jsonSyntax,changedLines,MAX,BYTES};
+ return {parse,analyze,compare,visible,validate,inspect,readText,decodeText,countLines,jsonSyntax,changedLines,MAX,MAXFILE,BYTES};
 }
 const VerifyEngine=makeEngine();
 if(typeof module!=="undefined")module.exports=VerifyEngine;

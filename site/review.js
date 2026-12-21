@@ -492,7 +492,7 @@ const formCopy = {
        } else {
          files = versionInputs.isText() ? versionInputs.asFiles() : [$("files-old").files[0], $("files-new").files[0]];
        }
-       const data = await compareVersions(...files, { engine: E, hash: hashBytes, pdf: readPdf, signal });
+       const data = await compareVersions(...files, { engine: E, hash: hashBytes, pdf: readPdf, readText, signal });
        return { ...data, describeEdit };
      }
      if (example) {
@@ -791,7 +791,7 @@ const formCopy = {
      }
      const readErrors = {
        single: FileReport.readError,
-       files: b[5],
+       files: comparing ? VersionReport.t.readError : b[5],
        folder: copy.folderError,
        git: copy.gitError,
      };
@@ -799,7 +799,7 @@ const formCopy = {
      const help =
        error?.message === "limit"
          ? limits[mode] || a[19]
-         : error?.message === "unreadable"
+         : error?.message === "unreadable" && !comparing
            ? FileReport.readError
            : readErrors[mode];
      showError(help);

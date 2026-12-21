@@ -64,6 +64,39 @@ test("object order and equivalent string escapes do not create changes", async (
   assert.deepEqual(edits, []);
 });
 
+test("added, removed and replaced containers omit indentation but preserve meaningful spaces and numbers", async () => {
+  const nested = '{\r\n\t"\\u0061" : [ "A  B", 9007199254740993, 4.20e-2, "\\n" ],\n"b": {}\n}';
+  const compact = '{"a":["A  B",9007199254740993,4.20e-2,"\\n"],"b":{}}';
+  const { edits } = await pair(
+    '{"old":' + nested + ',"row":[]}',
+    '{"row":' + nested + ',"new":' + nested + "}",
+  );
+  assert.deepEqual(
+    edits.map(({ kind, path, before, after }) => [kind, path, before?.text, after?.text]),
+    [
+      ["removed", "$.old", compact, undefined],
+      ["changed", "$.row", "[]", compact],
+      ["added", "$.new", undefined, compact],
+    ],
+  );
+});
+
+test("large text retains encoding, line counts and JSON metadata without retaining excerpts", async () => {
+  const text = '{\r\n "secret": "' + "a".repeat(1024 * 1024) + '"\r\n}';
+  const next = Buffer.from("\ufeff{\r\n" + " ".repeat(540000) + "}", "utf16le");
+  const { summary, edits } = await pair(text, next);
+  assert.equal(summary.reason, "limit");
+  assert.deepEqual(edits, []);
+  assert.equal(summary.before.format, "UTF-8");
+  assert.equal(summary.before.lines, 3);
+  assert.equal(summary.before.json, "valid");
+  assert.equal(summary.before.json_type, "object");
+  assert.equal(summary.after.format, "UTF-16LE");
+  assert.equal(summary.after.lines, 2);
+  assert.equal(summary.after.json, "valid");
+  assert(!JSON.stringify(summary).includes("secret"));
+});
+
 test("JSON preserves very large numbers, array positions, path escaping and special keys", async () => {
   const a = '{"total":9007199254740992,"a.b":[1,"abc"],"__proto__":{"x":1},"no":false}';
   const b = '{"a.b":[2,"abc"],"total":9007199254740993,"__proto__":{"x":null},"yes":true}';

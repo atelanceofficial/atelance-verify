@@ -3,6 +3,7 @@
 const VersionReport = (() => {
   const labels = {
     tr: {
+      readError: "Sürümlerden biri okunamadı. İki sürümü kontrol edip yeniden dene.",
       files: "Dosyalar",
       paste: "Metin yapıştır",
       before: "Önceki",
@@ -47,6 +48,7 @@ const VersionReport = (() => {
       textLimit: "Metin çok uzun. Her alana en fazla 1 MiB yapıştır.",
     },
     en: {
+      readError: "Could not read one of the versions. Check both inputs and try again.",
       files: "Files",
       paste: "Paste text",
       before: "Before",
@@ -90,6 +92,8 @@ const VersionReport = (() => {
       textLimit: "Text too long. Paste up to 1 MiB per field.",
     },
     de: {
+      readError:
+        "Eine Version konnte nicht gelesen werden. Prüfen Sie beide Eingaben und versuchen Sie es erneut.",
       files: "Dateien",
       paste: "Text einfügen",
       before: "Vorher",
@@ -133,6 +137,7 @@ const VersionReport = (() => {
       textLimit: "Text zu lang. Pro Feld höchstens 1 MiB einfügen.",
     },
     fr: {
+      readError: "Impossible de lire l’une des versions. Vérifiez les deux et réessayez.",
       files: "Fichiers",
       paste: "Coller du texte",
       before: "Avant",
@@ -177,6 +182,7 @@ const VersionReport = (() => {
       textLimit: "Texte trop long. Collez au maximum 1 Mio par champ.",
     },
     es: {
+      readError: "No se pudo leer una de las versiones. Revisa ambas e inténtalo de nuevo.",
       files: "Archivos",
       paste: "Pegar texto",
       before: "Antes",
@@ -220,6 +226,7 @@ const VersionReport = (() => {
       textLimit: "Texto demasiado largo. Pega hasta 1 MiB por campo.",
     },
     ar: {
+      readError: "تعذرت قراءة إحدى النسختين. تحقّق من النسختين وحاول مرة أخرى.",
       files: "ملفات",
       paste: "لصق نص",
       before: "قبل",
@@ -261,6 +268,7 @@ const VersionReport = (() => {
       textLimit: "النص طويل جدًا. الحد الأقصى هو 1 MiB لكل حقل.",
     },
     zh: {
+      readError: "无法读取其中一个版本。请检查两个版本后重试。",
       files: "文件",
       paste: "粘贴文本",
       before: "旧版",

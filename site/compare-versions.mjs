@@ -90,7 +90,6 @@ function tree(text) {
   }
   function read(depth) {
     if (++nodes > MAX_NODES || depth > 64) throw new RangeError("tree");
-    const start = token.index;
     const value = take();
     if (value !== "{" && value !== "[") {
       return { type: "value", text: value[0] === '"' ? JSON.stringify(JSON.parse(value)) : value };
@@ -104,11 +103,32 @@ function tree(text) {
       children.set(key, read(depth + 1));
       if (token[0] === ",") take();
     }
-    const end = token.index + 1;
     take();
-    return { type: array ? "array" : "object", children, text: text.slice(start, end) };
+    return { type: array ? "array" : "object", children };
   }
   return read(0);
+}
+
+// Only render complete subtrees when added, removed or replaced. Keep
+// whitespace inside strings, exact number tokens and the original key order.
+function fieldValue(node) {
+  if (!node) return null;
+  const tokens = [];
+  function append(item) {
+    if (item.type === "value") return tokens.push(item.text);
+    const object = item.type === "object";
+    tokens.push(object ? "{" : "[");
+    let first = true;
+    for (const [key, child] of item.children) {
+      if (!first) tokens.push(",");
+      first = false;
+      if (object) tokens.push(JSON.stringify(key), ":");
+      append(child);
+    }
+    tokens.push(object ? "}" : "]");
+  }
+  append(node);
+  return { text: tokens.join("") };
 }
 
 function compareFields(before, after) {
@@ -118,8 +138,8 @@ function compareFields(before, after) {
     budget -= path.length;
     if (budget < 0 || edits.length > MAX_ROWS) throw new RangeError("fields");
     if (!a || !b || a.type !== b.type || a.type === "value") {
-      if (a?.text !== b?.text) {
-        edits.push(change(a ? { text: a.text } : null, b ? { text: b.text } : null, path));
+      if (a?.type !== b?.type || a?.text !== b?.text) {
+        edits.push(change(fieldValue(a), fieldValue(b), path));
       }
       return;
     }
@@ -137,7 +157,7 @@ function compareFields(before, after) {
   return edits;
 }
 
-async function readVersion(file, side, { engine, hash, pdf, signal }) {
+async function readVersion(file, side, { engine, hash, pdf, readText, signal }) {
   let text = null,
     rows = [],
     page = 0,
@@ -146,7 +166,10 @@ async function readVersion(file, side, { engine, hash, pdf, signal }) {
     signal,
     text(bytes, isJson) {
       limited = bytes.length > MAX_TEXT;
-      const decoded = limited ? null : engine.decodeText(bytes);
+      // The diff budget only limits retained text. The same cancellable
+      // worker used for single files can still return the file's metadata.
+      if (limited) return readText ? readText(bytes, isJson, signal) : engine.readText(bytes, isJson);
+      const decoded = engine.decodeText(bytes);
       text = decoded?.text ?? null;
       if (!decoded) return { format: "unknown", lines: null, json: "not_json" };
       const syntax = engine.jsonSyntax(text);
@@ -175,7 +198,7 @@ async function readVersion(file, side, { engine, hash, pdf, signal }) {
   const { name, size, sha256, format, pages, pages_with_text, pdf_status, lines, json, json_type } = facts;
   const info = { name, size, sha256, format };
   if (lines != null) info.lines = lines;
-  if (text !== null) Object.assign(info, { json, json_type });
+  if (lines != null && format !== "PDF") Object.assign(info, { json, json_type });
   if (format === "PDF") Object.assign(info, { pages, pages_with_text, pdf_status });
   return { info, text, rows, limited };
 }

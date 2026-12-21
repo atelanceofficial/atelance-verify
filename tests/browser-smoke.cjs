@@ -340,6 +340,28 @@ const errors = [],
     assert.equal(await count(".version-edit"), 0);
 
     await click("#version-files");
+    await upload("#files-old", file("large.json", '[\n"' + "z".repeat(1048576) + '"\n]'));
+    await upload("#files-new", file("small.json", "[]"));
+    await p.evaluate(() => {
+      const selected = document.querySelector("#files-old").files[0];
+      selected.arrayBuffer = async () => {
+        delete selected.arrayBuffer;
+        throw new DOMException("File changed", "NotReadableError");
+      };
+    });
+    await click("#run-review");
+    await l('#review-message[data-error="true"]').waitFor();
+    assert.match(await txt("#review-message"), /Sürümlerden biri okunamadı/);
+    assert(await l("#run-review").isEnabled());
+    await click("#run-review");
+    await l(".version-files").waitFor();
+    const largePair = JSON.parse(await download("#save-report")).comparison;
+    assert.equal(largePair.reason, "limit");
+    assert.equal(largePair.before.lines, 3);
+    assert.equal(largePair.before.json, "valid");
+    assert.equal(largePair.before.json_type, "array");
+    assert.equal(largePair.before.format, "UTF-8");
+    await click("#clear-review");
     const older = { ...pdfFile([1, 0, 3]), name: "v1.pdf" };
     const newer = { ...pdfFile([1, 0, 4]), name: "v2.pdf" };
     await upload("#files-old", older);

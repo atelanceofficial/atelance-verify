@@ -213,7 +213,7 @@
                 <span class="prompt"
                   >Suelta un archivo aquí <strong>o elige uno en tu dispositivo</strong></span
                 >
-                <small>Cualquier formato <span>·</span> Hasta 64 MiB</small>
+                <small>Cualquier formato <span>·</span> Sin extensión también</small>
                 <input type="file" id="single-file" aria-label="Elegir archivo"
               /></label>
             </div>
@@ -326,9 +326,9 @@
                 </svg>
               </summary>
               <p>
-                Hasta 64 MiB por archivo. Se cuentan líneas y se revisan JSON y marcadores de conflicto en
-                textos UTF-8 y UTF-16 con BOM. En PDF se estiman las líneas de texto sin incluir imágenes.
-                Límite de 1000 páginas y 25 segundos por PDF.
+                Verify calcula el SHA-256 de cualquier archivo y cuenta líneas en UTF-8 y UTF-16 con BOM. En
+                los PDF solo se estiman las líneas del texto incrustado. Se leen PDF y se comprueban JSON y
+                conflictos en archivos de hasta 64 MiB. El límite por PDF es de 1000 páginas y 25 segundos.
               </p>
               <p class="fine">
                 La comparación detallada admite hasta 1 MiB de texto y 5000 líneas por versión. Si hay
@@ -341,7 +341,7 @@
                 Git usa solo la lista facilitada.
               </p>
               <p class="fine">
-                Límites · 10 000 rutas, 64 MiB por archivo, 512 MiB entre carpetas, 8 MiB de estado.
+                Grupos de archivos y carpetas · 10 000 rutas y 512 MiB en total. Estado de Git · 8 MiB.
               </p>
             </details>
             <div id="review-result" hidden="">

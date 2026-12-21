@@ -157,13 +157,15 @@ function compareFields(before, after) {
   return edits;
 }
 
-async function readVersion(file, side, { engine, hash, pdf, readText, signal }) {
+async function readVersion(file, side, { engine, hash, pdf, readText, large, onProgress, signal }) {
   let text = null,
     rows = [],
     page = 0,
     limited = false;
   const facts = await engine.inspect(file, hash, undefined, {
     signal,
+    large,
+    progress: (percent) => onProgress?.(percent, side),
     text(bytes, isJson) {
       limited = bytes.length > MAX_TEXT;
       // The diff budget only limits retained text. The same cancellable
@@ -200,13 +202,13 @@ async function readVersion(file, side, { engine, hash, pdf, readText, signal }) 
   if (lines != null) info.lines = lines;
   if (lines != null && format !== "PDF") Object.assign(info, { json, json_type });
   if (format === "PDF") Object.assign(info, { pages, pages_with_text, pdf_status });
-  return { info, text, rows, limited };
+  if (facts.streamed) info.streamed = true;
+  return { info, text, rows, limited: limited || Boolean(facts.streamed) };
 }
 
 export async function compareVersions(before, after, options) {
-  const { engine, signal } = options;
+  const { signal } = options;
   signal?.throwIfAborted();
-  if (before.size > engine.MAXFILE || after.size > engine.MAXFILE) throw Error("limit");
   const a = await readVersion(before, 0, options);
   const b = await readVersion(after, 1, options);
   signal?.throwIfAborted();

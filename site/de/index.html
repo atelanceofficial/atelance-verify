@@ -212,7 +212,7 @@
                   ></span>
                 </span>
                 <span class="prompt">Datei hier ablegen <strong>oder vom Gerät auswählen</strong></span>
-                <small>Alle Dateitypen <span>·</span> Bis zu 64 MiB</small>
+                <small>Alle Dateitypen <span>·</span> Auch ohne Endung</small>
                 <input type="file" id="single-file" aria-label="Datei wählen"
               /></label>
             </div>
@@ -325,9 +325,10 @@
                 </svg>
               </summary>
               <p>
-                Bis zu 64 MiB pro Datei. Für UTF-8 und UTF-16 mit BOM werden Zeilen gezählt sowie JSON und
-                Konfliktmarker geprüft. PDF-Zeilen werden nur für eingebetteten Text geschätzt. Grenzen für
-                PDF sind 1.000 Seiten und 25 Sekunden.
+                Verify berechnet den SHA-256-Wert jeder Datei und zählt die Zeilen in UTF-8 und UTF-16 mit
+                BOM. Die Schätzung für PDFs erfasst nur eingebetteten Text. PDF-Analyse, JSON-Prüfung und
+                Konfliktsuche sind bis 64 MiB verfügbar. Für PDFs gelten außerdem 1.000 Seiten und 25
+                Sekunden als Obergrenze.
               </p>
               <p class="fine">
                 Der Detailvergleich unterstützt bis zu 1 MiB Text und 5.000 Zeilen je Version. Bei großen
@@ -340,8 +341,7 @@
                 Git-Modus nutzt nur die bereitgestellte Liste.
               </p>
               <p class="fine">
-                Dateigrenzen · maximal 10.000 Pfade, 64 MiB pro Datei, 512 MiB für beide Ordner, 8 MiB
-                Statuseingabe.
+                Dateigruppen und Ordner · 10.000 Pfade und 512 MiB insgesamt. Git-Status · 8 MiB.
               </p>
             </details>
             <div id="review-result" hidden="">

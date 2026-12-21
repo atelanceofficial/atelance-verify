@@ -468,6 +468,9 @@ const errors = [],
     assert(await p.evaluate(() => window.printRequested));
     await p.emulateMedia({ media: "print" });
     assert(await l(".print-masthead img").isVisible());
+    const pdfNote = "Satır sayısı yaklaşıktır. Görsellerdeki yazılar hesaba katılmaz.";
+    assert.equal(await p.evaluate(() => getComputedStyle(document.documentElement).colorScheme), "light");
+    assert((await l(".print-note").innerText()).includes(pdfNote));
     assert(await l(".print-chart").isVisible());
     assert.equal(await count(".print-chart text"), 2 * pages.length);
     assert(await l("#fingerprint").isVisible());
@@ -489,12 +492,14 @@ const errors = [],
     assert.equal(exported.file.pages_with_text, 6);
     assert.equal(exported.file.lines_approximate, true);
     assert((await txt(".distribution p")).includes("6 / 7"));
+    assert((await txt(".distribution p")).includes(pdfNote));
     assert.deepEqual(exported.file.page_lines, pages);
     assert.equal(exported.file.lines, 93);
     assert.equal(exported.file.json, "not_json");
     assert(!JSON.stringify(exported).includes("Private sample"));
     const plain = await download("#save-readable-report");
     assert(plain.includes("Satır sayısı: ≈ 93"));
+    assert(plain.includes(pdfNote));
     assert(plain.includes("JSON biçimi: JSON değil"));
     assert(plain.includes(pages.join(", ")));
     assert(!plain.includes("Private sample"));
@@ -542,6 +547,41 @@ const errors = [],
     await verify(
       "Mobile PDF, per-page counts, reader errors, JSON diagnostics, large text worker, TXT and JSON downloads",
     );
+    // Build the File in the browser. Reuse one Blob to avoid transferring
+    // a whole 65 MiB fixture over the automation protocol.
+    for (const id of ["#single-file", "#files-old", "#files-new"]) {
+      assert.equal(await l(id).getAttribute("accept"), null);
+    }
+    const pickBinary = () =>
+      l("#single-file").evaluate((input) => {
+        const part = new Blob([new Uint8Array(1024 * 1024)]);
+        const transfer = new DataTransfer();
+        transfer.items.add(new File(Array(65).fill(part), "uzantısız", { type: "image/jpeg" }));
+        input.files = transfer.files;
+        input.dispatchEvent(new Event("change"));
+      });
+    await cancelOnProgress();
+    await pickBinary();
+    await p.waitForFunction(() =>
+      document.getElementById("review-message").textContent.includes("iptal edildi"),
+    );
+    assert(await l("#review-result").isHidden());
+    assert(await l("#progress").isHidden());
+    await pickBinary();
+    await l("#checksum").waitFor();
+    const streamed = JSON.parse(await download("#save-report")).file;
+    const expectedHash = crypto.createHash("sha256");
+    const block = Buffer.alloc(1024 * 1024);
+    for (let i = 0; i < 65; i++) expectedHash.update(block);
+    assert.equal(streamed.sha256, expectedHash.digest("hex"));
+    assert.equal(streamed.streamed, true);
+    assert.equal(streamed.name, "uzantısız");
+    assert.equal(streamed.size, 65 * block.length);
+    assert.equal(streamed.format, "unknown");
+    assert.equal(streamed.lines, null);
+    assert((await txt(".file-meta")).includes("İkili dosya"));
+    await click("#clear-review");
+    await verify("Extensionless 65 MiB file, streaming worker, cancellation and independent checksum");
     await p.setViewportSize({ width: 1280, height: 900 });
     await click("#mode-folder");
     for (const side of ["old", "new"]) {

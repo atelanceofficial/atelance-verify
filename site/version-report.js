@@ -507,7 +507,7 @@ const VersionReport = (() => {
       const caption = el("span", "", t[side]);
       caption.append(" · ", el("bdi", "", size(file.size)));
       cell.append(icon("pages"), caption, name);
-      if (file.lines != null) cell.append(el("small", "", FileReport.lineSummary(file)));
+      cell.append(el("small", "", file.lines != null ? FileReport.lineSummary(file) : FileReport.format(file)));
       bar.append(cell);
     }
     return bar;
@@ -728,7 +728,7 @@ const VersionReport = (() => {
     for (const side of ["before", "after"]) {
       const file = summary[side];
       lines.push("", t[side], visible(file.name), String(file.size) + " B");
-      if (file.lines != null) lines.push(FileReport.lineSummary(file));
+      lines.push(file.lines != null ? FileReport.lineSummary(file) : FileReport.format(file));
       lines.push("SHA-256 " + file.sha256);
     }
     if (summary.counts) {

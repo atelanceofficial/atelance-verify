@@ -2600,8 +2600,10 @@ footer p {
   }
 }
 @media print {
-  body:has(:is([data-report="single"], [data-report="pair"])) {
+  :root:has(:is([data-report="single"], [data-report="pair"])) {
     color-scheme: light;
+  }
+  body:has(:is([data-report="single"], [data-report="pair"])) {
     --ink: #0c2115;
     --line: #c0d4c7;
     --mint: #14603f;

@@ -22,7 +22,7 @@ function makeEngine(){
  // and the fillers and variation selectors that can hide code in text that looks unchanged.
  // The mark that makes a symbol an emoji is left alone, once, where it belongs.
  // (Matched together with its symbol instead of by looking back, which older Safari can't read.)
- const UNSEEN=/(\p{Extended_Pictographic}[\uFE0E\uFE0F])|[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}\u2800]/gu;
+ const UNSEEN=/(\p{Extended_Pictographic}[\uFE0E\uFE0F]|[0-9#*]\uFE0F\u20E3)|[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}\u2800]/gu;
  function visible(s){return s.replace(UNSEEN,(c,emoji)=>{if(emoji)return c;const hex=c.codePointAt(0).toString(16);return hex.length>4?`\\u{${hex}}`:"\\u"+hex.padStart(4,"0")})}
  // Count logical lines without allocating an array per newline. CRLF is one
  // terminator. A final terminator doesn't create an extra empty line.

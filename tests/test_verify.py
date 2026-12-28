@@ -40,6 +40,7 @@ class Rules(unittest.TestCase):
         self.assertEqual(visible_path('config\ufe01.js'),'config\\ufe01.js')
         self.assertEqual(visible_path('a\U000e0141\u2028\u3164\u2800'),'a\\U000e0141\\u2028\\u3164\\u2800')
         self.assertEqual(visible_path('\u26a0\ufe0f\ufe0f ı\u0307ğ 中文 عربي'),'\u26a0\ufe0f\\ufe0f ı\u0307ğ 中文 عربي')
+        self.assertEqual(visible_path('1\ufe0f\u20e3 1\ufe0f.txt'),'1\ufe0f\u20e3 1\\ufe0f.txt')
 
 class GitIntegration(unittest.TestCase):
     def setUp(self):

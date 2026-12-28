@@ -144,7 +144,7 @@ def visible_path(s):
     shown = []
     for i, c in enumerate(s):
         # The mark that makes a symbol an emoji is left alone, once, where it belongs.
-        emoji = c in '\ufe0e\ufe0f' and i > 0 and unicodedata.category(s[i-1]) == 'So'
+        emoji = c in '\ufe0e\ufe0f' and i > 0 and (unicodedata.category(s[i-1]) == 'So' or s[i+1:i+2] == '\u20e3' and s[i-1] in '0123456789#*')
         hidden = unicodedata.category(c) in {'Cc','Cf','Cs','Co','Zl','Zp'} or BLANK.match(c)
         shown.append(c if emoji or not hidden else ('\\u%04x' if ord(c) < 0x10000 else '\\U%08x') % ord(c))
     return ''.join(shown)

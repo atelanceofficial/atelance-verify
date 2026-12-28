@@ -251,7 +251,11 @@ export async function compareVersions(before, after, options) {
 // Keep whole amounts and dates legible. A number changed from 24.500 to
 // 27.900 is highlighted in full. Bound work for long or minified lines.
 export function highlighted(before, after) {
-  const split = (text) => text.match(/\p{N}+(?:[.,/:-]\p{N}+)*|[\p{L}\p{M}]+|\s+|./gu) || [];
+  // An emoji and the mark that makes it one stay together, or the mark reads as hidden text.
+  const split = (text) =>
+    text.match(
+      /\p{Extended_Pictographic}[\uFE0E\uFE0F]|[0-9#*]\uFE0F\u20E3|\p{N}+(?:[.,/:-]\p{N}+)*|[\p{L}\p{M}]+|\s+|./gu,
+    ) || [];
   if (before.length + after.length > 4096) return null;
   const a = split(before),
     b = split(after);

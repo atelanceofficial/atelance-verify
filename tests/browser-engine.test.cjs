@@ -53,7 +53,7 @@ test("text that can't be seen is written out, ordinary text and emoji are left a
   assert.equal(shown.startsWith('const label = "\\u{e0151}'), true);
   assert.notEqual(visible("a\u{E0041}"), visible("a\u{E0042}"));
   assert.equal(visible("a\u2028b\u3164\u2800\n\u202e"), "a\\u2028b\\u3164\\u2800\\u000a\\u202e");
-  for (const text of ["i\u0307ğüşİı", "中文かな", "عربي שלום", "⚠️ ❤️ ok", "👍🏽"]) assert.equal(visible(text), text);
+  for (const text of ["i\u0307ğüşİı", "中文かな", "عربي שלום", "⚠️ ❤️ ok", "👍🏽", "1️⃣ #️⃣"]) assert.equal(visible(text), text);
   assert.equal(visible("⚠️\ufe0f"), "⚠️\\ufe0f");
 });
 

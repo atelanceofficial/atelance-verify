@@ -196,6 +196,13 @@ test("word highlighting preserves unmodified text and whole formatted amounts", 
   assert.deepEqual(compareLines([], []), []);
 });
 
+test("an emoji in a changed line is shown as an emoji, a stray mark beside it is written out", () => {
+  const text = (parts) => parts.map((part) => engine.visible(part.text)).join("");
+  const shown = highlighted("Şeker ❤️ 1️⃣ çay", "Şeker ❤️\ufe0f 1️⃣ kahve\u3164");
+  assert.equal(text(shown[0]), "Şeker ❤️ 1️⃣ çay");
+  assert.equal(text(shown[1]), "Şeker ❤️\\ufe0f 1️⃣ kahve\\u3164");
+});
+
 test("matched amounts and supported dates show a signed difference in the user's locale", () => {
   const diff = (before, after, path) =>
     delta({ kind: "changed", before: { text: before }, after: { text: after }, path }, "tr");

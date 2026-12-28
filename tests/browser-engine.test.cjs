@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { changedLines, compare, parse } = require("../site/review-engine.js");
+const { changedLines, compare, parse, visible } = require("../site/review-engine.js");
 const file = (value) => new Blob([value]);
 
 test("line changes retain line numbers, Unicode, BOM and terminators", async () => {
@@ -45,6 +45,17 @@ const { inspect, jsonSyntax, readText } = require("../site/review-engine.js");
 const { createHash } = require("node:crypto");
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const check = (name, content, readers) => inspect(new File([content], name), sha256, undefined, readers);
+
+test("text that can't be seen is written out, ordinary text and emoji are left alone", () => {
+  const payload = [...Buffer.from("alert(1)")].map((b) => String.fromCodePoint(b < 16 ? 0xfe00 + b : 0xe0100 + b - 16)).join("");
+  const shown = visible(`const label = "${payload}";`);
+  assert.equal(/[\ufe00-\ufe0f\u{e0100}-\u{e01ef}]/u.test(shown), false);
+  assert.equal(shown.startsWith('const label = "\\u{e0151}'), true);
+  assert.notEqual(visible("a\u{E0041}"), visible("a\u{E0042}"));
+  assert.equal(visible("a\u2028b\u3164\u2800\n\u202e"), "a\\u2028b\\u3164\\u2800\\u000a\\u202e");
+  for (const text of ["i\u0307ğüşİı", "中文かな", "عربي שלום", "⚠️ ❤️ ok", "👍🏽"]) assert.equal(visible(text), text);
+  assert.equal(visible("⚠️\ufe0f"), "⚠️\\ufe0f");
+});
 
 test("count text lines across platforms with no artificial final row", async () => {
   for (const [text, lines] of [

@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import subprocess
 import sys
 from . import __version__
@@ -49,15 +50,42 @@ CONFLICTS = {'DD','AU','UD','UA','DU','AA','UU'}
 class ReviewError(Exception):
     pass
 
+def git_program(repo):
+    """Git from PATH as an absolute path, never a file named git in the folder under review."""
+    # Windows looks in the current folder before PATH unless this is set.
+    os.environ.setdefault('NoDefaultCurrentDirectoryInExePath', '1')
+    found = shutil.which('git')
+    if not found or not os.path.isabs(found):
+        raise ReviewError('Git is unavailable or the review timed out.')
+    folder = Path(found).resolve().parent
+    if folder in (Path.cwd().resolve(), Path(repo).resolve()):
+        raise ReviewError('Git was found inside the folder under review and was not started.')
+    return found
+
+def without_filters(git, repo, env):
+    """Options that switch off every content filter the repository defines: each is a program."""
+    listed = subprocess.run([git,'-C',str(repo),'config','--includes','--null','--name-only','--get-regexp',r'^filter\.'], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=False)
+    names = {os.fsdecode(key)[len('filter.'):].rpartition('.')[0] for key in listed.stdout.split(b'\0') if key}
+    options = []
+    for name in sorted(names):
+        # Git reads an option's name up to the first "=": such a filter can't be switched off.
+        if '=' in name:
+            raise ReviewError('This repository defines a filter that cannot be switched off. It was not read.')
+        for setting in ('clean=', 'smudge=', 'process=', 'required=false'):
+            options += ['-c', f'filter.{name}.{setting}']
+    return options
+
 def git_status(repo):
     env = dict(os.environ)
     # Do not inherit repository redirects or injected Git configuration.
     for key in list(env):
         if key.startswith('GIT_'):
             env.pop(key)
-    env.update(GIT_OPTIONAL_LOCKS='0', GIT_TERMINAL_PROMPT='0', GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull, LC_ALL='C')
+    # Reading a status never needs the network: no missing object is fetched, by any protocol.
+    env.update(GIT_OPTIONAL_LOCKS='0', GIT_TERMINAL_PROMPT='0', GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull, GIT_NO_LAZY_FETCH='1', GIT_ALLOW_PROTOCOL='none', LC_ALL='C')
+    git = git_program(repo)
     try:
-        result = subprocess.run(['git','-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath='+os.devnull,'-C',str(repo),'status','--porcelain=v1','-z','--untracked-files=all','--no-renames','--ignore-submodules=none'], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=False)
+        result = subprocess.run([git,'-c','core.fsmonitor=false','-c','core.untrackedCache=false','-c','core.hooksPath='+os.devnull,*without_filters(git, repo, env),'-C',str(repo),'status','--porcelain=v1','-z','--untracked-files=all','--no-renames','--ignore-submodules=dirty'], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=False)
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise ReviewError('Git is unavailable or the review timed out.') from exc
     if result.returncode:
@@ -106,10 +134,20 @@ def analyze(changes):
     if locks and not groups['manifest']: groups['lock_only']=locks
     return [{'id':k,'paths':v} for k,v in groups.items() if v]
 
+# Characters without a shape of their own that Unicode doesn't class as controls: fillers, blank
+# letters, variation selectors and tags. Text can be hidden in runs of them.
+BLANK = re.compile('[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u2800\u3164\ufe00-\ufe0f\uffa0\U000e0000-\U000e0fff]')
+
 def visible_path(s):
-    # Escape terminal control characters, bidi formatting and invalid UTF-8 surrogates.
+    # Escape terminal control characters, bidi formatting, invalid UTF-8 surrogates and blanks.
     import unicodedata
-    return ''.join(c if unicodedata.category(c) not in {'Cc','Cf','Cs'} else ('\\u%04x'%ord(c)) for c in s)
+    shown = []
+    for i, c in enumerate(s):
+        # The mark that makes a symbol an emoji is left alone, once, where it belongs.
+        emoji = c in '\ufe0e\ufe0f' and i > 0 and unicodedata.category(s[i-1]) == 'So'
+        hidden = unicodedata.category(c) in {'Cc','Cf','Cs','Co','Zl','Zp'} or BLANK.match(c)
+        shown.append(c if emoji or not hidden else ('\\u%04x' if ord(c) < 0x10000 else '\\U%08x') % ord(c))
+    return ''.join(shown)
 
 def select_changes(changes, mode):
     if mode == 'all':

@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 from atelance_verify.cli import analyze, git_status, html_report, parse_status, report, ReviewError, text_report, visible_path
 
 class Rules(unittest.TestCase):
@@ -35,6 +36,10 @@ class Rules(unittest.TestCase):
         self.assertIn('Testler çalıştırılmadı',html_report(report([],'tr')))
     def test_terminal_escaping(self):
         self.assertEqual(visible_path('a\n\u202eb'),'a\\u000a\\u202eb')
+    def test_blanks_are_written_out(self):
+        self.assertEqual(visible_path('config\ufe01.js'),'config\\ufe01.js')
+        self.assertEqual(visible_path('a\U000e0141\u2028\u3164\u2800'),'a\\U000e0141\\u2028\\u3164\\u2800')
+        self.assertEqual(visible_path('\u26a0\ufe0f\ufe0f ı\u0307ğ 中文 عربي'),'\u26a0\ufe0f\\ufe0f ı\u0307ğ 中文 عربي')
 
 class GitIntegration(unittest.TestCase):
     def setUp(self):
@@ -54,6 +59,21 @@ class GitIntegration(unittest.TestCase):
     def test_cli_json_and_exit(self):
         (self.root/'new.txt').write_text('new');proc=subprocess.run([os.sys.executable,'-m','atelance_verify','--repo',str(self.root),'--format','json','--fail-on-findings'],capture_output=True)
         self.assertEqual(proc.returncode,1);self.assertEqual(json.loads(proc.stdout)['test_status'],'not_run')
+    def test_filters_of_the_repository_are_switched_off(self):
+        self.git('config','filter.run.me.clean','touch ran');self.git('config','filter.run.me.required','true')
+        self.assertEqual(git_status(self.root),[])
+        with mock.patch('atelance_verify.cli.subprocess.run',wraps=subprocess.run) as run: git_status(self.root)
+        args=run.call_args_list[-1].args[0]
+        self.assertTrue({'filter.run.me.clean=','filter.run.me.process=','filter.run.me.required=false'}<=set(args))
+        self.assertTrue(os.path.isabs(args[0]))
+        self.git('config','filter.a=b.clean','touch ran')
+        with self.assertRaises(ReviewError): git_status(self.root)
+    def test_git_inside_the_reviewed_folder_is_never_started(self):
+        fake=self.root/'git';fake.write_text('#!/bin/sh\ntouch ran\n');fake.chmod(0o755)
+        for path in [str(self.root), '.']:
+            with mock.patch.dict(os.environ,{'PATH':path}):
+                with self.assertRaises(ReviewError): git_status(self.root)
+        self.assertFalse((self.root/'ran').exists())
     def test_rename_is_delete_add(self):
         self.git('mv','test_app.py','test_new.py');c=git_status(self.root)
         self.assertEqual({x['path']:x['status'] for x in c},{'test_app.py':'D ','test_new.py':'A '})

@@ -18,7 +18,11 @@ function makeEngine(){
  if(sources.length&&!testPaths.length)groups.no_test_change=sources;if(lockPaths.length&&!groups.manifest.length)groups.lock_only=lockPaths;return Object.entries(groups).filter(([,paths])=>paths.length).map(([id,paths])=>({id,paths}));}
  function indexFiles(files,mode="folder"){if(files.length>MAX)limited();const map=new Map();let total=0,excluded=0;for(const file of files){const parts=mode==="files"?[file.name]: (file.webkitRelativePath||"").split("/");if(parts.length<(mode==="files"?1:2)||parts.some(p=>typeof p!=="string"||!p||p==="."||p===".."||p.includes("\0")||(mode==="files"&&p.includes("/"))))fail();if(mode==="folder")parts.shift();if(mode==="folder"&&parts.some(p=>p===".git"||p==="node_modules")){excluded++;continue;}const path=parts.join("/");if(map.has(path)||path.length>8192)fail();if(!Number.isSafeInteger(file.size)||file.size<0)limited();total+=file.size;if(total>MAXTOTAL)limited();map.set(path,file);}return {map,total,excluded};}
  async function compare(before,after,digest,mode="folder"){if(mode!=="folder"&&mode!=="files")fail();const a=indexFiles(before,mode),b=indexFiles(after,mode);if(!a.map.size||!b.map.size)fail();if(a.total+b.total>MAXTOTAL||new Set([...a.map.keys(),...b.map.keys()]).size>MAX)limited();const rows=[];for(const [path,f] of a.map){const g=b.map.get(path);if(!g)rows.push({path,status:" D"});else if(f.size!==g.size||await digest(f)!==await digest(g))rows.push({path,status:" M"});}for(const path of b.map.keys())if(!a.map.has(path))rows.push({path,status:"A "});return {changes:validate(rows),excluded:a.excluded+b.excluded};}
- function visible(s){return s.replace(/[\p{Cc}\p{Cf}\p{Cs}]/gu,c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"))}
+ // Every character a reader can't see is written out: control and bidi marks, half characters,
+ // and the fillers and variation selectors that can hide code in text that looks unchanged.
+ // The mark that makes a symbol an emoji is left alone, once, where it belongs.
+ const UNSEEN=/(?<!\p{Extended_Pictographic})[\uFE0E\uFE0F]|(?![\uFE0E\uFE0F])[\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}\u2800]/gu;
+ function visible(s){return s.replace(UNSEEN,c=>{const hex=c.codePointAt(0).toString(16);return hex.length>4?`\\u{${hex}}`:"\\u"+hex.padStart(4,"0")})}
  // Count logical lines without allocating an array per newline. CRLF is one
  // terminator. A final terminator doesn't create an extra empty line.
  function countLines(text) {

@@ -247,6 +247,8 @@ const REST = [-0.5, 0.62, 0.6];
 // a plate before it is cut: black enamel
 const PLAIN = [0.028, 0.035, 0.034];
 let gl, surface, uniforms, ready;
+// what the card was last asked for, whether something was asked since, and until when the page has its thread to itself
+let order = null, asked = false, rest = 0;
 function compile(type, source) {
   const shader = gl.createShader(type);
   gl.shaderSource(shader, source);
@@ -364,7 +366,7 @@ export function start(options) {
     surface.addEventListener("webglcontextlost", (event) => {
       event.preventDefault();
       // What was compiled is gone with the card. Until it is there again, nothing can be drawn.
-      uniforms = null;
+      uniforms = order = null;
     });
     surface.addEventListener("webglcontextrestored", async () => (await prepare()) && seals.forEach((seal) => seal.refresh()));
     try {
@@ -410,6 +412,7 @@ function lamps([x, y, z]) {
 export function draw(target, options) {
   const size = target.width, rows = paint(size, options);
   if (!rows) return false;
+  asked = true;
   const [y0, y1] = rows, g = target.getContext("2d"), top = size - y1, height = y1 - y0;
   g.clearRect(0, top, size, height);
   g.drawImage(surface, 0, surface.height - y1, size, height, 0, top, size, height);
@@ -451,6 +454,13 @@ const calm = () => still.matches || document.documentElement.classList.contains(
 const seals = new Set();
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2);
 let frame = 0, last = 0, pointer = null, moved = false, listening = false;
+/*
+ * Whether the card has finished the last picture. While it hasn't, a moving seal keeps the one it shows. So a slow device
+ * moves the light less often, and every picture is as sharp as the resting one.
+ */
+function free() {
+  return performance.now() >= rest && (!order || gl.getSyncParameter(order, gl.SYNC_STATUS) === gl.SIGNALED);
+}
 function wake() {
   frame ||= requestAnimationFrame(tick);
 }
@@ -458,9 +468,17 @@ function tick(now) {
   const dt = last ? Math.min(48, now - last) : 16, look = moved;
   last = now;
   frame = 0;
-  moved = false;
+  moved = asked = false;
   let busy = false;
-  for (const seal of seals) busy = seal.step(now, dt, look) || busy;
+  const begun = performance.now(), able = free();
+  for (const seal of seals) busy = seal.step(now, dt, look, able) || busy;
+  if (asked) {
+    if (order) gl.deleteSync(order);
+    order = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    // Some browsers wait for the card themselves. Then the page gets as much time as the drawing took.
+    rest = 2 * performance.now() - begun;
+  }
   if (busy) wake();
   else last = 0;
 }
@@ -503,7 +521,7 @@ export function mount(host, hash = null, { follow = false, engrave = false } = {
   canvas.width = canvas.height = 1;
   canvas.setAttribute("aria-hidden", "true");
   let from = hash, gone = false, visible = false, plain = true, overdue = false, drawn = false, width = 0;
-  let light = [...REST], goal = [...REST], motion = null, strip = STRIPS, dirty = true, cost = 0, quality = 1, share = 0, lit = 0;
+  let light = [...REST], goal = [...REST], motion = null, strip = STRIPS, dirty = true, share = 0, lit = 0;
   const wanted = () => Math.round(Math.min(1280, width * Math.min(devicePixelRatio || 1, 2)));
   const begin = (kind) => {
     motion = calm() ? null : { kind, time: kind === "cut" ? 1100 : 620 };
@@ -535,7 +553,7 @@ export function mount(host, hash = null, { follow = false, engrave = false } = {
       dirty = true;
       wake();
     },
-    step(now, dt, look) {
+    step(now, dt, look, able) {
       if (gone || !visible) return false;
       const size = wanted(), paused = calm();
       if (!size) return false;
@@ -561,14 +579,13 @@ export function mount(host, hash = null, { follow = false, engrave = false } = {
         lit = paused ? share : lit + (share - lit) * pull;
         moving = true;
       }
-      const target = Math.round(size * (moving ? quality : 1)), options = { hash, from, css: width, light, read: lit };
-      if (canvas.width !== target) {
-        canvas.width = canvas.height = target;
-        dirty = true;
-      }
-      if (moving || dirty) {
+      dirty ||= moving || canvas.width !== size;
+      if (!able && (dirty || strip < STRIPS)) return true;
+      const options = { hash, from, css: width, light, read: lit };
+      if (canvas.width !== size) canvas.width = canvas.height = size;
+      if (dirty) {
         dirty = false;
-        const begun = performance.now(), painted = draw(canvas, { ...options, cut: done, sweep, grid: 2 });
+        const painted = draw(canvas, { ...options, cut: done, sweep, grid: 2 });
         // The browser can take the graphics card away for a while. The line drawing stands in until it is back.
         if (!painted) sketch || trace();
         else if (sketch || !drawn) {
@@ -577,9 +594,6 @@ export function mount(host, hash = null, { follow = false, engrave = false } = {
           host.dataset.seal = "live";
         }
         drawn ||= painted;
-        cost += (performance.now() - begun + (moving ? dt : 16) - cost) * 0.1;
-        // a slow device draws moving seals at a lower resolution, never the resting one
-        if (moving && cost > 40 && quality > 0.5) quality -= 0.25, cost = 16;
         strip = 0;
         return true;
       }

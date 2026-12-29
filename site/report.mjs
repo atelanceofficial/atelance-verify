@@ -3,7 +3,7 @@ import { picture, svg } from "./seal.mjs?v=c6fca518";
 import { aside, both, button, calm, copies, digits, el, fill, fmt, icon, isolate, lang, latin, menu, pair, safeName, save, saveJson, saveText, t, tell, today, version, visible } from "./ui.mjs?v=6735d729";
 
 let renderer = null;
-const drawing = () => (renderer ||= import("./seal-gl.mjs?v=cea8027f"));
+const drawing = () => (renderer ||= import("./seal-gl.mjs?v=49fe431e"));
 
 /** Puts a living seal into a box. It is a picture for the eye; everything it says is also written out as text. */
 export function mountSeal(box, hash = null, options = {}) {

@@ -1,7 +1,7 @@
 /* Two versions side by side: their seals, then every difference that can be shown as text. */
 import { mapBytes } from "./byte-map.mjs?v=ced8b391";
-import { describe, lineSummary } from "./report-file.mjs?v=1ccff7f6";
-import { chips, digestBlock, facts, heading, keeper, letterhead, mountSeal, note, pager, printed, record, saveMenu, search, verdict } from "./report.mjs?v=213d48bc";
+import { describe, lineSummary } from "./report-file.mjs?v=10a17537";
+import { chips, digestBlock, facts, heading, keeper, letterhead, mountSeal, note, pager, printed, record, saveMenu, search, verdict } from "./report.mjs?v=a2973dd1";
 import { written } from "./saved-report.mjs?v=4e42492e";
 import { aside, both, bytes, button, copies, count, digits, dots, el, factItems, factsLine, fill, fmt, fold, icon, latin, locale, pair, path, rtl, sentence, signs, size, t, tell, visible, isolate } from "./ui.mjs?v=6735d729";
 

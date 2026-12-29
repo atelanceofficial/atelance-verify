@@ -2,7 +2,7 @@
 import { means, writeLink } from "./checksum.mjs?v=36480407";
 import { decidedBy, judge } from "./expect.mjs?v=273302d6";
 import { excerpt } from "./reader.mjs?v=b4d49a61";
-import { against, digestBlock, due, facts, heading, keeper, letterhead, note, record, saveMenu, tally } from "./report.mjs?v=213d48bc";
+import { against, digestBlock, due, facts, heading, keeper, letterhead, note, record, saveMenu, tally } from "./report.mjs?v=a2973dd1";
 import { written } from "./saved-report.mjs?v=4e42492e";
 import { arrange, aside, both, button, bytes, copies, count, dots, either, el, fill, fmt, icon, isolate, lookUp, onEntry, pair, percent, rtl, sentence, sentences, size, t, tell, vector, visible, whole } from "./ui.mjs?v=6735d729";
 

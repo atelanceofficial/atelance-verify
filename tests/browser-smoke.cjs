@@ -3258,6 +3258,79 @@ parts.sample = async (visit, { browser, base }) => {
   }
 };
 
+// ---- a seal in motion. A card on paper takes the orders, so nothing here depends on the computer. ----
+parts.glide = async (visit) => {
+  const tab = await visit("/", { reducedMotion: "no-preference", deviceScaleFactor: 3 }), { page } = tab;
+  await page.addInitScript(() => {
+    const { prototype } = HTMLCanvasElement, { getContext } = prototype, { drawImage } = CanvasRenderingContext2D.prototype;
+    const until = (ms) => { for (const end = performance.now() + ms; performance.now() < end; ); };
+    let grid = 0;
+    const due = {};
+    // each drawing: width in pixels, samples per side, and whether the card was still busy with the last one of this width
+    window.drawings = [];
+    window.pace = 0;
+    const orders = {
+      fenceSync: () => ({ due: performance.now() + window.pace }),
+      getSyncParameter(fence) { return performance.now() >= fence.due ? this.SIGNALED : this.UNSIGNALED; },
+      isContextLost: () => false,
+      getExtension: () => null,
+      getParameter: () => "A card",
+      getProgramParameter(_, name) { return name === this.ACTIVE_UNIFORMS ? 1 : true; },
+      getActiveUniform: () => ({ name: "uGrid" }),
+      getUniformLocation: (_, name) => name,
+      uniform1i(place, value) { if (place === "uGrid") grid = value; },
+      viewport(x, y, width) { this.width = width; },
+      drawArrays() {
+        window.drawings.push([this.width, grid, performance.now() < due[this.width]]);
+        due[this.width] = performance.now() + window.pace;
+      },
+    };
+    let card;
+    prototype.getContext = function (type, ...rest) {
+      if (type !== "webgl2") return getContext.call(this, type, ...rest);
+      return (card ||= new Proxy(Object.assign(Object.create(WebGL2RenderingContext), orders), { get: (all, name) => (name in all ? all[name] : () => ({})) }));
+    };
+    // A phone that saves power: a frame every 33 milliseconds, and a third of it goes into copying the picture.
+    CanvasRenderingContext2D.prototype.drawImage = function (picture, ...rest) {
+      if (picture.width > 600) until(12);
+      return drawImage.call(this, picture, ...rest);
+    };
+    window.requestAnimationFrame = (step) => setTimeout(() => step(performance.now()), 33 - (performance.now() % 33));
+  });
+  await tab.go("/");
+  await tab.until('#hero-seal[data-seal="live"] canvas');
+  // the widths of the canvas and the drawings while the page glides past the seal and once it is at rest again
+  const glide = (pace) => page.evaluate(async (ms) => {
+    const host = document.getElementById("hero-seal"), full = Math.round(host.clientWidth * 2), widths = new Set();
+    const pause = (time) => new Promise((done) => setTimeout(done, time)), drawn = () => window.drawings.splice(0).filter(([width]) => width === full);
+    host.scrollIntoView({ block: "center", behavior: "instant" });
+    await pause(1500);
+    const middle = scrollY;
+    window.pace = ms;
+    window.drawings.length = 0;
+    for (let i = 0; i < 150; i++) {
+      scrollTo({ top: middle + 250 * Math.sin(i / 8), behavior: "instant" });
+      await pause(16);
+      widths.add(host.querySelector("canvas").width);
+    }
+    const moving = drawn();
+    await pause(1500 + 12 * ms);
+    return { widths: [...widths], full, moving, still: drawn().slice(-6) };
+  }, pace);
+  const quick = await glide(0);
+  assert.deepEqual(quick.widths, [quick.full], "a seal in motion keeps every pixel");
+  assert(quick.moving.length > 25, `the light moved ${quick.moving.length} times`);
+  // A slow card moves the light less often.
+  const slow = await glide(150);
+  assert.deepEqual(slow.widths, [slow.full], "... on a slow card too");
+  assert(slow.moving.length > 4 && slow.moving.length * 3 < quick.moving.length, `the light moved ${slow.moving.length} times on a slow card and ${quick.moving.length} times on a quick one`);
+  for (const { moving, still } of [quick, slow]) {
+    assert.equal([...moving, ...still].filter(([, , early]) => early).length, 0, "no picture is asked for before the last one is finished");
+    assert.deepEqual(still.map(([, grid]) => grid), Array(6).fill(4), "the resting picture is the fine one");
+  }
+  await tab.tidy("a seal in motion");
+};
+
 // ---- the seal itself, drawn by the graphics card (here by the processor in its place) ----
 parts.seal = async (visit, { launch }) => {
   const browser = await launch(["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]);

@@ -1,0 +1,105 @@
+{
+  "about": "How the page writes out what nobody can see. The command-line tool has the same rule and writes \\u202e instead of \\u{202e}.",
+  "examples": [
+    [
+      "a direction mark turns a name around",
+      "invoice\u202efdp.exe",
+      "invoice\\u{202e}fdp.exe"
+    ],
+    [
+      "ends of lines and other control characters",
+      "a\n\u2028b\u2029\u001b[31m\t",
+      "a\\u{a}\\u{2028}b\\u{2029}\\u{1b}[31m\\u{9}"
+    ],
+    [
+      "a program in variants of nothing",
+      "const label = \"\udb40\udd51\udb40\udd5c\udb40\udd55\udb40\udd62\udb40\udd64\udb40\udd18\udb40\udd21\udb40\udd19\";",
+      "const label = \"\\u{e0151}\\u{e015c}\\u{e0155}\\u{e0162}\\u{e0164}\\u{e0118}\\u{e0121}\\u{e0119}\";"
+    ],
+    [
+      "letters in tags",
+      "a\udb40\udc41\udb40\udd42",
+      "a\\u{e0041}\\u{e0142}"
+    ],
+    [
+      "fillers that look like a space",
+      "a\u3164b\uffa0c\u115fd\u2800e\u034ff",
+      "a\\u{3164}b\\u{ffa0}c\\u{115f}d\\u{2800}e\\u{34f}f"
+    ],
+    [
+      "characters without any width",
+      "pay\u200bpal pay\u200dpal pay\u2060pal pay\u00adpal \ufeff",
+      "pay\\u{200b}pal pay\\u{200d}pal pay\\u{2060}pal pay\\u{ad}pal \\u{feff}"
+    ],
+    [
+      "a blank as thin as a hair, and signs that are empty",
+      "pay\u200apal a\ufffcb a\ud834\udd59b a\ud80d\udc41b",
+      "pay\\u{200a}pal a\\u{fffc}b a\\u{1d159}b a\\u{13441}b"
+    ],
+    [
+      "thin blanks in good typography",
+      "word\u200a—\u200aword 3\u200a–\u200a5 “\u200a‘a’\u200a” ‘\u200a\u200a’",
+      "word\u200a—\u200aword 3\u200a–\u200a5 “\u200a‘a’\u200a” ‘\u200a\u200a’"
+    ],
+    [
+      "a Persian ending behind letters, digits and brackets of another script",
+      "PDF\u200cها 80\u200cها (قرارداد)\u200cها «فارسی»\u200cها pay\u200cpal 80\u200c\u200cها",
+      "PDF\u200cها 80\u200cها (قرارداد)\u200cها «فارسی»\u200cها pay\\u{200c}pal 80\\u{200c}\\u{200c}ها"
+    ],
+    [
+      "half a character",
+      "a\ud83db",
+      "a\\u{d83d}b"
+    ],
+    [
+      "signs that only one font knows",
+      "\uf0b7 one \udb80\udc00",
+      "\\u{f0b7} one \\u{f0000}"
+    ],
+    [
+      "the mark of an emoji, once",
+      "⚠\ufe0f\ufe0f 1\ufe0f.txt a\ufe0f",
+      "⚠\ufe0f\\u{fe0f} 1\\u{fe0f}.txt a\\u{fe0f}"
+    ],
+    [
+      "joiners that join nothing",
+      "👩\u200d 👩\u200d\u200d💻 \u200cمی",
+      "👩\\u{200d} 👩\\u{200d}\\u{200d}💻 \\u{200c}می"
+    ],
+    [
+      "a second joiner between letters",
+      "می\u200c\u200cخواهم",
+      "می\u200c\\u{200c}خواهم"
+    ],
+    [
+      "tags behind a flag that nobody has",
+      "🏴\udb40\udc61\udb40\udc62\udb40\udc7f",
+      "🏴\\u{e0061}\\u{e0062}\\u{e007f}"
+    ],
+    [
+      "variants of a Chinese character",
+      "葛\udb40\udd01飾",
+      "葛\\u{e0101}飾"
+    ],
+    [
+      "emoji",
+      "⚠\ufe0f ❤\ufe0f ☎\ufe0e ok 1\ufe0f\u20e3 #\ufe0f\u20e3 👍🏽 🇹🇷",
+      "⚠\ufe0f ❤\ufe0f ☎\ufe0e ok 1\ufe0f\u20e3 #\ufe0f\u20e3 👍🏽 🇹🇷"
+    ],
+    [
+      "emoji of several parts",
+      "👩\u200d💻 👨\u200d👩\u200d👧 ❤\ufe0f\u200d🔥 🏃🏽\u200d➡\ufe0f 🏳\ufe0f\u200d🌈 🏴\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f",
+      "👩\u200d💻 👨\u200d👩\u200d👧 ❤\ufe0f\u200d🔥 🏃🏽\u200d➡\ufe0f 🏳\ufe0f\u200d🌈 🏴\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f"
+    ],
+    [
+      "Persian, Hindi, Sinhala, Khmer",
+      "می\u200cخواهم क्\u200dष ශ්\u200dරී ភាសា\u200bខ្មែរ",
+      "می\u200cخواهم क्\u200dष ශ්\u200dරී ភាសា\u200bខ្មែរ"
+    ],
+    [
+      "ordinary text",
+      "i\u0307ğüşİı é 中文かな 한글 عربي שלום a\u00a0b…",
+      "i\u0307ğüşİı é 中文かな 한글 عربي שלום a\u00a0b…"
+    ]
+  ]
+}

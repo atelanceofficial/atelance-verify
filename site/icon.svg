@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" role="img" aria-label="Atelance Verify">
-<rect width="104" height="104" rx="24" fill="#0a251c"/>
-<g transform="translate(6 18) scale(.38)"><path fill="#aaebc5" d="M47 95C12 105 11 75 52 41C94 7 67 100 66 132C65 158 70 174 89 174C126 174 175 43 248 4C207 -2 157 71 130 106C111 132 97 156 100 118C103 67 123 10 81 10C31 10 -34 128 47 95Z"/></g>
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6e8c6"/><stop offset=".45" stop-color="#b8965f"/><stop offset="1" stop-color="#e6d2a4"/></linearGradient>
+<radialGradient id="enamel" cx=".36" cy=".28" r=".85"><stop stop-color="#1f7a55"/><stop offset=".55" stop-color="#0d3f2c"/><stop offset="1" stop-color="#061f16"/></radialGradient>
+</defs>
+<circle cx="52" cy="52" r="52" fill="#0a0d0c"/>
+<circle cx="52" cy="52" r="46" fill="url(#enamel)" stroke="url(#gold)" stroke-width="6"/>
+<path fill="#f2e6c8" transform="translate(18.6 28.6) scale(.262)" d="M45 91C13 102 10 78 32 52C53 28 76 17 78 41C81 79 51 172 89 172C126 172 181 33 248 5C221 -1 165 64 130 114C102 151 95 160 97 131C100 89 119 12 78 12C39 12 -34 127 45 91Z"/>
 </svg>

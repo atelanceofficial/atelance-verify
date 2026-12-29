@@ -1,0 +1,853 @@
+{
+  "meta": {
+    "title": "Atelance Verify : vérifier un SHA-256, comparer des fichiers",
+    "description": "Vérifiez un téléchargement avec son SHA-256. Voyez ligne par ligne ce qui a changé entre deux fichiers PDF, Word, Excel ou texte. Vos fichiers restent sur votre appareil.",
+    "image": "Le sceau Verify en émail vert émeraude, cerclé d’or"
+  },
+  "nav": {
+    "skip": "Aller au contenu",
+    "menu": "Menu",
+    "language": "Langue",
+    "features": "Fonctions",
+    "privacy": "Confidentialité",
+    "start": "Développeurs"
+  },
+  "hero": {
+    "title": "Votre fichier *a-t-il changé ?*",
+    "lead": "Vérifiez qu’un fichier téléchargé est identique à l’original. Comparez deux versions ligne par ligne. Vos fichiers restent sur votre appareil.",
+    "choose": "Choisir des fichiers",
+    "examples": "Exemples",
+    "free": "Gratuit et sans compte.",
+    "word": "Tapez un mot, voyez son sceau",
+    "replay": "Tracer à nouveau la signature",
+    "pause": "Suspendre le tracé",
+    "resume": "Reprendre le tracé"
+  },
+  "link": {
+    "title": "Est-ce *le bon fichier ?*",
+    "unnamed": "Ce lien sert à vérifier un fichier précis, mais ne le contient pas. Choisissez ici votre fichier. Verify vous dira si c’est bien le bon.",
+    "trust": "L’empreinte contenue dans ce lien vient de la personne qui a créé le lien, pas d’Atelance. Si vous ne faites pas confiance à cette personne, copiez l’empreinte indiquée sur la page de l’éditeur et collez-la ci-dessous."
+  },
+  "bench": {
+    "title": "Vérifiez vos fichiers",
+    "script": "Verify n’a pas pu démarrer. Il lui faut JavaScript et un navigateur à jour. Rechargez la page ou essayez avec un autre navigateur.",
+    "tabs": {
+      "verify": "Vérifier",
+      "compare": "Comparer",
+      "git": "Git"
+    },
+    "pick": "Choisir ou déposer ici",
+    "tap": "Toucher pour choisir",
+    "remove": "Retirer",
+    "cancel": "Annuler",
+    "clear": "Effacer",
+    "copyCommand": "Copier la commande",
+    "verify": {
+      "title": "Choisissez un fichier, *voyez son sceau.*",
+      "text": "Verify calcule l’empreinte SHA-256 de votre fichier : une suite de 64 chiffres et lettres. Le sceau en est l’image. Si un seul octet du fichier change, l’empreinte et le sceau changent aussi. Votre fichier reste sur votre appareil.",
+      "folder": "Choisir un dossier",
+      "drop": "ou faites-les glisser sur cette page"
+    },
+    "compare": {
+      "title": "Placez deux versions *côte à côte.*",
+      "source": "Que voulez-vous comparer ?",
+      "files": "Fichiers",
+      "folders": "Dossiers",
+      "text": "Texte",
+      "before": "Ancienne version",
+      "after": "Nouvelle version",
+      "beforeFolder": "Ancienne version",
+      "afterFolder": "Nouvelle version",
+      "swap": "Inverser l’ordre",
+      "kinds": "Les fichiers PDF, Word, Excel, PowerPoint et texte sont comparés ligne par ligne, les fichiers JSON champ par champ, tous les autres octet par octet.",
+      "hint": "La comparaison commence dès que les deux versions sont choisies.",
+      "run": "Comparer",
+      "sample": "Voir deux exemples de devis"
+    },
+    "git": {
+      "title": "Un dernier coup d’œil *avant le commit.*",
+      "text": "Pour les développeurs : lancez la commande dans le dossier de votre projet et collez tout ce qu’elle affiche. Verify montre quels fichiers ont changé et lesquels méritent un second regard.",
+      "input": "Sortie de Git ou rapport Verify (JSON)",
+      "run": "Examiner",
+      "open": "Ouvrir un fichier",
+      "codes": "Que signifient les codes d’état ?",
+      "codesText": "Git affiche deux caractères devant chaque nom de fichier. Le premier indique les modifications indexées avec `git add`, le second celles qui ne le sont pas encore. Un espace signifie : aucune modification. Verify l’affiche sous la forme d’un point."
+    }
+  },
+  "change": {
+    "title": "Un chiffre change, *le sceau aussi.*",
+    "text": "Ces deux factures ne diffèrent que d’un chiffre. Pourtant, {n} des {total} caractères de leur empreinte SHA-256 sont différents, et leurs sceaux ne se ressemblent pas du tout.",
+    "open": "Comparer les deux",
+    "note": "Le sceau n’est qu’une image de l’empreinte SHA-256. Ce n’est ni une signature électronique ni un cachet électronique. Verify ne compare pas les images, mais les 64 caractères des empreintes."
+  },
+  "features": {
+    "title": "À quoi sert Verify ?",
+    "verify": {
+      "title": "Vérifier un téléchargement",
+      "text": "Collez l’empreinte (checksum) indiquée sur la page de téléchargement. Verify reconnaît son type (SHA-256, MD5 et autres) et la compare, caractère par caractère, à celle de votre fichier.",
+      "sample": "Les {n} caractères sont identiques.",
+      "open": "Voir un téléchargement vérifié"
+    },
+    "compare": {
+      "title": "Comparer deux versions",
+      "text": "Voyez quelles lignes ont changé entre deux fichiers PDF, Word, Excel ou texte. Si un montant ou une date a changé, Verify calcule aussi l’écart.",
+      "open": "Voir deux exemples de devis"
+    },
+    "inspect": {
+      "title": "Trouver l’erreur",
+      "text": "Si un fichier JSON est invalide, Verify indique la ligne et la colonne de l’erreur, et comment la corriger. Il compte aussi les pages d’un PDF et les lignes d’un fichier texte.",
+      "open": "Voir un exemple d’erreur"
+    },
+    "list": {
+      "title": "Garder une trace",
+      "text": "Enregistrez le résultat sous forme de rapport PDF, TXT ou JSON. Si vous choisissez plusieurs fichiers, Verify réunit leurs empreintes dans une liste nommée `SHA256SUMS`. Plus tard, choisissez les fichiers et la liste ensemble pour voir quel fichier a changé.",
+      "open": "Voir un exemple de liste"
+    }
+  },
+  "privacy": {
+    "title": "Votre fichier reste *sur votre appareil.*",
+    "text": "Aucun code de cette page n’envoie vos fichiers. Votre navigateur applique aussi la règle ci-dessous : les scripts de cette page ne peuvent contacter aucun autre site en arrière-plan, et aucun formulaire ne peut être envoyé.",
+    "kept": {
+      "title": "Un rapport enregistré contient",
+      "items": [
+        "Les noms des fichiers et des dossiers, leur taille et leur type",
+        "Les empreintes SHA-256 des fichiers, les empreintes que vous avez indiquées, le résultat et les erreurs trouvées",
+        "La date et le nombre de lignes, de pages et de différences"
+      ]
+    },
+    "left": {
+      "title": "Il ne contient jamais",
+      "items": [
+        "Le texte de vos fichiers, même par extraits",
+        "Les noms et les valeurs des champs JSON",
+        "Ce que vous avez tapé dans le champ de recherche"
+      ]
+    },
+    "closing": "Ni compte, ni cookies, ni traceurs. Tout le code du site est [sur GitHub](source).",
+    "offline": "Vérifiez par vous-même : coupez la connexion à Internet et choisissez un fichier. Verify fonctionne toujours."
+  },
+  "start": {
+    "title": "Vérifiez vos modifications Git *dans le terminal.*",
+    "text": "Pour les développeurs : lancez cet outil avant le commit. Son rapport montre ce qui a changé dans votre dépôt Git et quels fichiers méritent un second regard. C’est surtout utile quand un outil d’IA a modifié beaucoup de fichiers d’un coup.",
+    "install": {
+      "title": "Installez Python et Git",
+      "text": "Il vous faut Python 3.10 et Git 2.20, ou des versions plus récentes. Rien d’autre."
+    },
+    "download": {
+      "title": "Téléchargez Verify",
+      "text": "Décompressez le ZIP et ouvrez un terminal dans le dossier obtenu.",
+      "link": "Télécharger le ZIP"
+    },
+    "run": {
+      "title": "Lancez la commande",
+      "text": "Remplacez `/path/to/project` par le chemin de votre projet. Si votre terminal ne connaît pas `python`, tapez `python3` ou `py`. Le rapport est enregistré dans le même dossier sous le nom `review.html`. Ouvrez-le dans votre navigateur."
+    },
+    "note": "Donnez un autre nom au rapport suivant, car l’outil n’écrase jamais un fichier. Il ne lance pas vos tests et ne peut pas dire si le code est correct ou sûr. Toutes les options sont dans le [guide d’utilisation](readme) (en anglais).",
+    "sample": "Voir un exemple de rapport (en anglais)"
+  },
+  "footer": {
+    "text": "Site {version}. Libre et gratuit, sous licence Apache 2.0.",
+    "links": "Liens",
+    "feedback": "Votre avis",
+    "security": "Sécurité"
+  },
+  "missing": {
+    "meta": "Page introuvable | Atelance Verify",
+    "title": "Il n’y a rien *à cette adresse.*",
+    "text": "Le lien est peut-être périmé ou mal recopié.",
+    "home": "Ouvrir Verify"
+  },
+  "app": {
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Texte sélectionné, copiez-le",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "close": "Fermer",
+    "nothing": "Aucun résultat.",
+    "all": "Tout",
+    "show": "Filtrer la liste",
+    "pair": "{label} : {value}",
+    "quoted": "« {name} »",
+    "leftOut": "Écartés : {names}.",
+    "system": "fichiers système",
+    "bytes": {
+      "one": "{n} octet",
+      "many": "{n} d’octets",
+      "other": "{n} octets"
+    },
+    "files": {
+      "one": "{n} fichier",
+      "many": "{n} de fichiers",
+      "other": "{n} fichiers"
+    },
+    "link": "Ce lien sert à vérifier le fichier « {name} », mais ne le contient pas. Choisissez ici votre fichier. Verify vous dira si c’est bien le bon.",
+    "word": "SHA-256 de ce sceau : {hex}",
+    "expect": {
+      "ready": "Empreinte reconnue : {algorithm}. Choisissez maintenant le fichier.",
+      "several": {
+        "one": "{n} empreinte reconnue. Choisissez maintenant le fichier pour voir si elle correspond.",
+        "many": "{n} d’empreintes reconnues. Choisissez maintenant le fichier pour voir laquelle correspond.",
+        "other": "{n} empreintes reconnues. Choisissez maintenant le fichier pour voir laquelle correspond."
+      },
+      "list": {
+        "one": "La liste contient l’empreinte de {n} fichier. Choisissez maintenant les fichiers à vérifier.",
+        "many": "La liste contient les empreintes de {n} de fichiers. Choisissez maintenant les fichiers à vérifier.",
+        "other": "La liste contient les empreintes de {n} fichiers. Choisissez maintenant les fichiers à vérifier."
+      },
+      "asFile": "Ouvrir comme un fichier",
+      "signed": "Cette liste est signée avec PGP. Verify compare les empreintes, mais ne vérifie pas la signature.",
+      "damaged": "Certaines empreintes de cette liste sont incomplètes. Récupérez à nouveau la liste sur la page de l’éditeur.",
+      "broken": "Ce lien est incomplet ou altéré. Copiez-le à nouveau en entier ou redemandez-le à la personne qui vous l’a envoyé.",
+      "report": "Cette copie d’un rapport est incomplète ou a été modifiée. Choisissez le fichier d’origine du rapport ou utilisez l’empreinte de l’éditeur.",
+      "refused": "Ce texte ne dit pas quelle empreinte est la bonne. Copiez l’empreinte depuis la page de l’éditeur.",
+      "digits": {
+        "one": "Cette empreinte compte {n} caractère. Un SHA-256 en compte 64. Copiez à nouveau l’empreinte entière.",
+        "many": "Cette empreinte compte {n} de caractères. Un SHA-256 en compte 64. Copiez à nouveau l’empreinte entière.",
+        "other": "Cette empreinte compte {n} caractères. Un SHA-256 en compte 64. Copiez à nouveau l’empreinte entière."
+      },
+      "algorithm": "Verify ne sait pas calculer {algorithm}. Si l’éditeur donne aussi un SHA-256 ou un SHA-512, collez plutôt celui-ci.",
+      "unknown": "Ce texte ne contient aucune empreinte. Copiez toute la suite de chiffres et de lettres indiquée sur la page de l’éditeur. Un SHA-256 en compte 64.",
+      "help": "Une longue suite de chiffres et de lettres près du lien de téléchargement, souvent appelée SHA-256. S’il n’y en a pas, laissez ce champ vide.",
+      "slot": "Votre fichier"
+    },
+    "compare": {
+      "first": "Choisissez l’ancienne et la nouvelle version. La comparaison commence dès que les deux sont choisies.",
+      "before": "Choisissez maintenant l’ancienne version.",
+      "after": "Choisissez maintenant la nouvelle version.",
+      "lines": {
+        "one": "{n} ligne",
+        "many": "{n} de lignes",
+        "other": "{n} lignes"
+      }
+    },
+    "progress": {
+      "reading": "Lecture de « {name} »",
+      "opening": "Lecture des fichiers",
+      "left": "il reste environ {time}",
+      "page": "page {n} sur {total}",
+      "files": "Fichiers lus : {n} sur {total}"
+    },
+    "messages": {
+      "unreadable": "Impossible de lire « {name} ». Le fichier a peut-être été déplacé ou supprimé, ou n’est pas encore téléchargé depuis le cloud.",
+      "unreadableAny": "Impossible de lire les fichiers. Choisissez-les à nouveau.",
+      "versions": "La comparaison n’a pas pu aboutir. Rechargez la page et réessayez.",
+      "kept": "Votre résultat précédent est toujours là.",
+      "retry": "Réessayer",
+      "cancelled": "Opération annulée.",
+      "busy": "Une vérification est en cours. Attendez la fin ou arrêtez-la d’abord.",
+      "aside": "« {name} » n’a pas été utilisé, car vous aviez déjà indiqué une empreinte.",
+      "asideList": "« {name} » n’a pas été utilisé, car vous aviez déjà indiqué une autre liste.",
+      "useList": "Vérifier avec cette liste",
+      "emptyFolder": "Ce dossier ne contient aucun fichier à lire.",
+      "tooMany": "Il y a plus de 10 000 fichiers ici. Choisissez un dossier plus petit.",
+      "noFolders": "Ce navigateur ne permet pas de choisir un dossier. Ouvrez le dossier et sélectionnez tous ses fichiers.",
+      "folders": "Impossible de comparer les dossiers. Chacun doit contenir au moins un fichier en dehors de .git et de node_modules.",
+      "foldersLimit": "La comparaison de dossiers est limitée à 512 Mio et 10 000 fichiers au total. Pour des dossiers plus grands, créez une liste SHA-256 dans l’onglet Vérifier.",
+      "duplicate": "L’une des versions contient deux fichiers du même nom. Retirez l’un des deux et réessayez.",
+      "git": "Ce texte ne ressemble pas à ce qu’affiche la commande indiquée ici. Lancez la commande dans le dossier de votre projet et collez tout ce qu’elle affiche.",
+      "gitLimit": "La sortie de Git est trop longue. La limite est de 8 Mio et de 10 000 chemins.",
+      "gitEmpty": "Collez d’abord la sortie de Git. Si la commande n’a rien affiché, il n’y a aucune modification.",
+      "textLimit": "Le texte est trop long. Chaque côté accepte 1 Mio au maximum.",
+      "textEmpty": "Collez un texte de chaque côté.",
+      "example": "Impossible d’ouvrir l’exemple. Vérifiez votre connexion et réessayez.",
+      "ready": "Résultat prêt."
+    },
+    "drop": {
+      "open": "Relâchez pour voir le sceau",
+      "check": "Relâchez pour comparer les empreintes",
+      "list": "Relâchez pour comparer avec la liste",
+      "fresh": "L’ouvrir séparément",
+      "against": "Comparer avec {name}",
+      "both": "Relâchez pour les comparer"
+    },
+    "examples": {
+      "label": "Exemple",
+      "title": "Choisissez un exemple",
+      "copyLink": "Copier le lien vers cet exemple",
+      "kinds": {
+        "verify": [
+          "Un fichier téléchargé",
+          "Est-ce vraiment le fichier de l’éditeur ?"
+        ],
+        "compare": [
+          "Deux devis (PDF)",
+          "Comment le prix et la date ont-ils changé ?"
+        ],
+        "error": [
+          "Un fichier JSON invalide",
+          "À quelle ligne se trouve l’erreur ?"
+        ],
+        "list": [
+          "Une liste de fichiers",
+          "Lequel des trois a changé ?"
+        ],
+        "fields": [
+          "Deux commandes (JSON)",
+          "Quels champs JSON diffèrent ?"
+        ],
+        "git": [
+          "Des modifications Git",
+          "Quels fichiers relire avant le commit ?"
+        ]
+      },
+      "invoice": {
+        "file": "Facture",
+        "title": "Facture n° 036",
+        "fee": [
+          "Total TTC",
+          "48 000,00 €",
+          "58 000,00 €"
+        ],
+        "rows": [
+          [
+            "Date",
+            "12 mars 2027"
+          ],
+          [
+            "Échéance",
+            "11 avril 2027"
+          ],
+          [
+            "Objet",
+            "Création du catalogue"
+          ]
+        ]
+      },
+      "quote": {
+        "file": "Devis",
+        "title": "Devis n° 024",
+        "scope": "Prestations",
+        "work": "Conception du catalogue",
+        "fee": [
+          "Montant HT :",
+          "48 000,00 €",
+          "56 000,00 €"
+        ],
+        "currency": "Devise : EUR",
+        "date": [
+          "Livraison :",
+          "12 mars 2027",
+          "19 mars 2027"
+        ],
+        "delivery": "Livrables : PDF, SVG",
+        "lines": [
+          "Couleurs et typographie",
+          "Épreuve numérique incluse",
+          "Référence : 024"
+        ],
+        "removed": "Frais de port inclus",
+        "added": "Une révision supplémentaire incluse"
+      },
+      "list": {
+        "same": [
+          [
+            "contrat.txt",
+            "Contrat 024",
+            "Début : 12 mars 2027"
+          ],
+          [
+            "notes.txt",
+            "L’épreuve numérique est validée."
+          ]
+        ],
+        "changed": [
+          "tarifs.csv",
+          "article;montant",
+          "catalogue;48000",
+          "livraison;1200",
+          "livraison;1500"
+        ]
+      }
+    },
+    "report": {
+      "back": "Revenir au résultat précédent",
+      "open": "Voir le résultat",
+      "list": "Revenir à la liste",
+      "another": "Nouvelle vérification",
+      "save": "Enregistrer le rapport",
+      "txt": "Rapport (TXT)",
+      "json": "Rapport (JSON)",
+      "print": "Imprimer ou enregistrer en PDF",
+      "svg": "Sceau (SVG)",
+      "png": "Sceau (PNG)",
+      "sealOf": "Sceau de {name}",
+      "created": "Créé le {date}"
+    },
+    "file": {
+      "title": "Rapport sur un fichier",
+      "name": "Fichier",
+      "size": "Taille",
+      "format": "Type",
+      "text": "Texte {encoding}",
+      "assumed": "Ce texte n’est pas enregistré en UTF-8. Il a été lu en {encoding}, et certaines lettres peuvent être incorrectes.",
+      "unknown": "Fichier binaire",
+      "lines": "Lignes",
+      "noLines": "Pas du texte",
+      "pages": "Pages",
+      "page": "Page {n}",
+      "perPage": "Lignes par page",
+      "json": "JSON",
+      "jsonStates": {
+        "valid": "Valide",
+        "invalid": "Invalide",
+        "not_json": "Pas du JSON",
+        "depth_limit": "Trop imbriqué",
+        "size_limit": "Non vérifié"
+      },
+      "types": [
+        "Objet",
+        "Tableau",
+        "Chaîne",
+        "Nombre",
+        "Booléen",
+        "null"
+      ],
+      "position": "Ligne {line}, colonne {column}",
+      "fix": "{place}. {hint}",
+      "coverage": "Pages avec du texte : {n} sur {total}.",
+      "largeText": "Ce fichier dépasse 64 Mio. Ses lignes ont été comptées, mais la syntaxe JSON et les marqueurs de conflit n’ont pas été vérifiés.",
+      "largePdf": "Ce PDF dépasse 64 Mio. Son SHA-256 a été calculé, mais ses lignes n’ont pas été comptées.",
+      "pdf": {
+        "ok": "Le nombre de lignes est une estimation. Le texte des images n’est pas compté.",
+        "no_text": [
+          "Aucun texte",
+          "Ce PDF ne contient pas de texte lisible. Les pages numérisées doivent d’abord être converties en texte (OCR)."
+        ],
+        "locked": [
+          "Protégé",
+          "Choisissez une copie du PDF sans mot de passe pour compter ses lignes."
+        ],
+        "limit": [
+          "Trop volumineux",
+          "Ce PDF est trop volumineux pour être lu en entier. Le nombre de lignes serait incomplet, il n’est donc pas affiché."
+        ],
+        "unreadable": [
+          "Illisible",
+          "Impossible de lire le texte de ce PDF. Le fichier est peut-être endommagé. Essayez une autre copie."
+        ],
+        "unavailable": [
+          "Indisponible",
+          "Le lecteur PDF n’a pas pu démarrer. Rechargez la page et réessayez."
+        ]
+      },
+      "findings": {
+        "empty": [
+          "Le fichier est vide",
+          "Si ce n’est pas normal, le téléchargement ou l’enregistrement a peut-être été interrompu."
+        ],
+        "signature": [
+          "L’extension ne correspond pas au contenu",
+          "Si vous avez téléchargé ce fichier, téléchargez-le à nouveau. Si vous l’avez enregistré vous-même, enregistrez-le à nouveau dans le bon format."
+        ],
+        "json": [
+          "Le JSON est invalide",
+          "Vérifiez la syntaxe JSON du fichier."
+        ],
+        "conflict": [
+          "Ce fichier contient peut-être un conflit de fusion non résolu",
+          "Cherchez les lignes qui commencent par <<<<<<<, ======= ou >>>>>>>. Gardez le texte voulu et supprimez ces lignes."
+        ],
+        "sensitive": [
+          "Ce fichier contient peut-être des secrets",
+          "Ne partagez pas un fichier qui contient des clés privées ou des mots de passe."
+        ]
+      },
+      "hints": {
+        "trailing_comma": "Supprimez cette virgule. JSON n’en accepte pas avant une accolade ou un crochet fermant.",
+        "object_key": "Mettez le nom du champ entre guillemets doubles.",
+        "colon": "Placez un deux-points entre le nom du champ et sa valeur.",
+        "separator": "Il manque ici une virgule, une accolade ou un crochet fermant.",
+        "string": "Le guillemet fermant manque, ou un caractère spécial du texte est mal écrit.",
+        "trailing_content": "Il reste du texte après la fin des données. Un fichier JSON contient une seule valeur : s’il y a plusieurs enregistrements, regroupez-les dans un tableau.",
+        "value": "Une valeur JSON valide est attendue ici : du texte entre guillemets doubles, un nombre, true, false ou null.",
+        "comment": "JSON n’accepte pas les commentaires. Supprimez celui-ci.",
+        "quotes": "Utilisez ici des guillemets doubles droits (\").",
+        "invisible": "Il y a ici un caractère invisible que JSON n’accepte pas. Supprimez-le.",
+        "extra_comma": "Supprimez cette virgule.",
+        "cut": "Le fichier s’arrête ici, mais les données sont incomplètes. Il manque une accolade, un crochet ou un guillemet fermant, ou bien le fichier est tronqué."
+      },
+      "pasted": "Le navigateur réenregistre une image quand vous la collez. Cette empreinte peut donc différer de celle du fichier d’origine. Pour un résultat fiable, choisissez le fichier lui-même.",
+      "compare": "Comparer avec un autre fichier",
+      "link": "Copier un lien de vérification",
+      "linkNote": "Copiez le lien et envoyez-le avec le fichier. La personne qui ouvre le lien peut vérifier qu’elle a reçu exactement ce fichier. Le lien contient le nom, la taille et l’empreinte SHA-256 du fichier, pas le fichier lui-même.",
+      "alone": "Pour savoir si ce fichier a changé, collez ci-dessous l’empreinte indiquée sur la page de téléchargement ou comparez-le avec un autre fichier.",
+      "later": "Pour le vérifier à nouveau plus tard, enregistrez le rapport au format TXT. Il suffira ensuite de choisir le fichier et le rapport ensemble.",
+      "notice": "Une empreinte qui correspond montre que le fichier n’a pas changé. Elle ne montre pas qu’il est sans danger."
+    },
+    "check": {
+      "label": "Empreinte attendue",
+      "field": "Collez l’empreinte indiquée sur la page de téléchargement",
+      "actual": "Empreinte de ce fichier",
+      "forget": "Retirer l’empreinte attendue",
+      "fromLink": "Cette empreinte vient du lien.",
+      "fromList": "Cette empreinte vient de « {name} ».",
+      "computing": "Calcul en cours : {algorithm}",
+      "trying": "Pas de correspondance avec {algorithm}. Essai suivant : {others}",
+      "match": "L’empreinte correspond",
+      "matchText": "Votre fichier est identique à celui qui a servi à calculer cette empreinte.",
+      "unchanged": "Votre fichier n’a pas changé depuis l’enregistrement du rapport.",
+      "weakMatch": "Le {algorithm} de ce fichier est identique à celui que vous avez donné.",
+      "trust": "Ce résultat n’est fiable que si la source de l’empreinte l’est aussi.",
+      "renamed": "Le contenu est le même que celui de « {name} » dans la liste. Seul le nom est différent.",
+      "several": {
+        "one": "L’empreinte collée est celle de ce fichier.",
+        "many": "L’une des {n} d’empreintes collées est celle de ce fichier. Une seule suffit.",
+        "other": "L’une des {n} empreintes collées est celle de ce fichier. Une seule suffit."
+      },
+      "none": {
+        "one": "L’empreinte collée n’est pas celle de ce fichier.",
+        "many": "Aucune des {n} d’empreintes collées n’est celle de ce fichier.",
+        "other": "Aucune des {n} empreintes collées n’est celle de ce fichier."
+      },
+      "weak": "Avec {algorithm}, on détecte les altérations accidentelles, mais une modification volontaire peut passer inaperçue. Si l’éditeur donne aussi un SHA-256, utilisez plutôt celui-ci.",
+      "mismatch": "L’empreinte ne correspond pas",
+      "mismatchText": "Votre fichier n’est pas celui qui a servi à calculer cette empreinte. Ne l’ouvrez pas pour l’instant.",
+      "linkText": "Le fichier choisi n’est pas celui pour lequel ce lien a été créé. Ne l’ouvrez pas pour l’instant.",
+      "changed": "Votre fichier a été modifié ou endommagé depuis l’enregistrement du rapport. Si vous ne l’avez pas modifié vous-même, ne l’ouvrez pas. Téléchargez-le à nouveau ou restaurez-le à partir d’une sauvegarde.",
+      "listChanged": "Votre fichier a été modifié ou endommagé depuis la création de la liste. Si vous ne l’avez pas modifié vous-même, ne l’ouvrez pas. Téléchargez-le à nouveau ou restaurez-le à partir d’une sauvegarde.",
+      "otherFile": "Le rapport a été enregistré pour « {name} ». Le fichier que vous avez choisi a un autre contenu.",
+      "listFor": "Dans la liste, cette empreinte est celle de « {name} ». Vérifiez que vous avez choisi le bon fichier.",
+      "notCompared": "Votre fichier n’a pas encore été comparé.",
+      "steps": [
+        "Vérifiez que vous avez copié la bonne empreinte. Chaque version et chaque système (Windows, Mac, Linux) a la sienne.",
+        "Téléchargez à nouveau le fichier et choisissez-le ici. Vous n’avez pas besoin de recoller l’empreinte.",
+        "Si l’empreinte ne correspond toujours pas, n’ouvrez pas le fichier. Contactez l’éditeur."
+      ],
+      "linkSteps": [
+        "Le lien a été créé pour « {name} ». Vérifiez que vous avez choisi le bon fichier.",
+        "Téléchargez à nouveau le fichier et choisissez-le ici.",
+        "S’il ne correspond toujours pas, contactez la personne qui vous a envoyé le lien."
+      ],
+      "near": {
+        "one": "Un seul caractère diffère. L’empreinte attendue contient sans doute une faute de frappe. Avec un autre fichier, presque tous les caractères seraient différents.",
+        "many": "Seuls {n} de caractères diffèrent. L’empreinte attendue contient sans doute une faute de frappe. Avec un autre fichier, presque tous les caractères seraient différents.",
+        "other": "Seuls {n} caractères diffèrent. L’empreinte attendue contient sans doute une faute de frappe. Avec un autre fichier, presque tous les caractères seraient différents."
+      },
+      "size": "Le fichier fait {actual}, mais il devrait faire {expected}.",
+      "short": "Le téléchargement a peut-être été interrompu.",
+      "unlisted": "Absent de la liste",
+      "unlistedText": "« {name} » ne figure pas dans la liste, et aucun fichier de la liste n’a le même contenu.",
+      "damaged": "L’empreinte indiquée dans la liste est incomplète",
+      "again": "Choisir la nouvelle copie",
+      "other": "Choisir un autre fichier",
+      "repaste": "Coller à nouveau l’empreinte",
+      "otherList": "Choisir une autre liste"
+    },
+    "versions": {
+      "before": "Ancienne version",
+      "after": "Nouvelle version",
+      "identical": "Les deux fichiers sont identiques",
+      "identicalText": "Leur nom ou leur date peuvent différer, mais leur contenu est le même.",
+      "different": "Les fichiers sont différents",
+      "found": {
+        "one": "{n} différence",
+        "many": "{n} de différences",
+        "other": "{n} différences"
+      },
+      "sameData": "Mêmes données, fichiers différents",
+      "sameText": "Même texte, fichiers différents",
+      "samePdf": "Même texte lisible, fichiers différents",
+      "invisible": "Toutes les lignes sont identiques. La différence est invisible : elle se trouve par exemple dans les fins de ligne ou dans l’encodage du texte.",
+      "onlyEndings": "Toutes les lignes sont identiques. Seules les fins de ligne, invisibles, sont différentes : {before} avant, {after} maintenant. C’est fréquent quand un fichier passe de Windows à Mac ou inversement.",
+      "onlyMoved": "Seul l’ordre a changé. Le contenu est le même.",
+      "endings": "Les fins de ligne sont différentes : {before} avant, {after} maintenant.",
+      "pages": "Le nombre de pages est différent : {before} avant, {after} maintenant.",
+      "blank": "ligne vide",
+      "hidden": "␣ représente un espace. \\u{…} est le code d’un caractère invisible ou qui ressemble à un autre.",
+      "rest": "À partir du n° {n}, seuls les textes ont été copiés. Les écarts entre montants ou dates et les codes de caractères sont visibles sur la page.",
+      "cut": "Ce texte est trop long. Certaines modifications ne sont pas affichées ici. « Copier les différences » copie l’ancien texte et le nouveau en entier.",
+      "swap": "Inverser l’ordre",
+      "instead": "Créer une liste SHA-256 des deux",
+      "another": "Nouvelle comparaison",
+      "copy": "Copier les différences",
+      "reasons": {
+        "empty": "« {name} » est vide (0 octet). Téléchargez-le à nouveau ou redemandez-le à la personne qui vous l’a envoyé.",
+        "limit": "Les fichiers sont trop volumineux pour être comparés ligne par ligne. La limite est de 8 Mio de texte et de 100 000 lignes par version.",
+        "mixed": "Les fichiers sont de formats différents. Ils ne peuvent donc pas être comparés ligne par ligne. Enregistrez les deux au même format, par exemple en PDF, puis réessayez.",
+        "binary": "Ces fichiers ne sont pas du texte. Leurs octets ont donc été comparés.",
+        "oneBinary": "L’un des fichiers n’est pas du texte. Leurs octets ont donc été comparés.",
+        "partial": "Certaines parties n’ont pas de texte lisible. Le résultat ne porte que sur les autres.",
+        "repeated": "Le JSON contient plusieurs champs du même nom. Ses lignes ont donc été comparées, pas ses champs.",
+        "raw": "Ce JSON est trop volumineux pour être comparé champ par champ. Ses lignes ont donc été comparées."
+      },
+      "unread": {
+        "locked": [
+          "« {name} » est protégé par un mot de passe. Enregistrez une copie sans mot de passe, puis comparez à nouveau.",
+          "Les deux fichiers sont protégés par un mot de passe. Enregistrez des copies sans mot de passe, puis comparez à nouveau."
+        ],
+        "old": [
+          "« {name} » n’est pas au format {format} actuel. Enregistrez-le en {ending}, puis comparez à nouveau.",
+          "Aucun des deux fichiers n’est au format {format} actuel. Enregistrez-les en {ending}, puis comparez à nouveau."
+        ],
+        "no_text": [
+          "« {name} » ne contient pas de texte lisible. Les pages numérisées doivent d’abord être converties en texte (OCR).",
+          "Aucun des deux fichiers ne contient de texte lisible. Les pages numérisées doivent d’abord être converties en texte (OCR)."
+        ],
+        "unreadable": [
+          "Impossible de lire le texte de « {name} ». Le fichier est peut-être endommagé. Essayez une autre copie.",
+          "Impossible de lire le texte des deux fichiers. Ils sont peut-être endommagés. Essayez d’autres copies."
+        ],
+        "limit": [
+          "« {name} » est trop volumineux. La limite est de 64 Mio, 1 000 pages et 25 secondes de lecture.",
+          "Les deux PDF sont trop volumineux. La limite est de 64 Mio, 1 000 pages et 25 secondes de lecture par PDF."
+        ],
+        "large": [
+          "« {name} » est trop volumineux. La limite est de 64 Mio, pour le fichier comme pour son contenu décompressé.",
+          "Les deux fichiers sont trop volumineux. Pour chacun, la limite est de 64 Mio, pour le fichier comme pour son contenu décompressé."
+        ]
+      },
+      "covers": {
+        "pdf": "Le texte, les champs de formulaire, les commentaires, les liens et les pièces jointes sont comparés. Les images, les pages numérisées, la mise en page et les signatures ne le sont pas. La position des lignes est approximative.",
+        "word": "Le texte, les tableaux, les commentaires, les liens, les notes, les en-têtes et les pieds de page sont comparés. Les images, la mise en forme et la numérotation automatique ne le sont pas. Les modifications suivies comptent comme acceptées.",
+        "excel": "Les valeurs des cellules, les zones de texte, les commentaires, les liens, les en-têtes et les pieds de page sont comparés. Les formules, la mise en forme, les images et les graphiques ne le sont pas.",
+        "powerpoint": "Le texte des diapositives, les liens et les notes du présentateur sont comparés. Les images, les graphiques, les commentaires et la mise en page ne le sont pas.",
+        "json": "L’ordre des champs, les espaces et les séquences d’échappement (\\u0061 = a) ne comptent pas comme des différences. En revanche, l’ordre des éléments d’un tableau compte."
+      },
+      "approximate": "Les numéros de page sont approximatifs.",
+      "line": "Ligne {n}",
+      "paragraph": "Paragraphe {n}",
+      "row": "Ligne {n}",
+      "slide": "Diapositive {n}",
+      "notes": {
+        "comment": "Commentaire",
+        "link": "Lien",
+        "attachment": "Pièce jointe",
+        "struck": "Barré",
+        "header": "En-tête",
+        "footer": "Pied de page",
+        "footnote": "Note de bas de page",
+        "speaker": "Notes du présentateur",
+        "sheet": "Nom de la feuille",
+        "box": "Zone de texte"
+      },
+      "kinds": {
+        "changed": "Modifié",
+        "added": "Ajouté",
+        "removed": "Supprimé",
+        "moved": "Déplacé"
+      },
+      "filters": {
+        "changed": "Modifications",
+        "added": "Ajouts",
+        "removed": "Suppressions",
+        "moved": "Déplacements"
+      },
+      "absent": {
+        "before": "Absent de l’ancienne version",
+        "after": "Absent de la nouvelle version"
+      },
+      "elsewhere": {
+        "before": "Le même texte se trouve ailleurs dans l’ancienne version : {place}",
+        "after": "Le même texte se trouve ailleurs dans la nouvelle version : {place}"
+      },
+      "movedTo": "Déplacé vers",
+      "search": "Chercher dans les différences",
+      "digests": "Empreintes SHA-256",
+      "bytes": {
+        "title": "Où se trouvent les différences ?",
+        "busy": "Comparaison des octets",
+        "cut": "Le nouveau fichier n’est que le début de l’ancien : {start} sont identiques, mais les {removed} de la fin manquent. La copie a peut-être été interrompue.",
+        "appended": "Le nouveau fichier contient tout l’ancien, avec {added} de plus à la fin.",
+        "aligned": {
+          "one": "Même taille, un seul octet diffère : l’octet {at} (position {offset}).",
+          "many": "Même taille, {n} d’octets diffèrent. Le premier est l’octet {at} (position {offset}).",
+          "other": "Même taille, {n} octets diffèrent. Le premier est l’octet {at} (position {offset})."
+        },
+        "middle": "Le début ({start}) et la fin ({end}) n’ont pas changé. Entre les deux, le contenu est différent : {removed} avant, {added} maintenant.",
+        "apart": "Les fichiers diffèrent au début et à la fin.",
+        "start": "Seul le début est identique ({start}). Le reste a changé : {removed} avant, {added} maintenant.",
+        "end": "Seule la fin est identique ({end}). Le reste a changé : {removed} avant, {added} maintenant."
+      },
+      "notice": "Un rapport enregistré indique combien il y a de différences, pas lesquelles. Il contient les noms, les tailles et les empreintes SHA-256 des fichiers, mais aucun texte des fichiers.",
+      "noticePlain": "Un rapport enregistré contient les noms, les tailles et les empreintes SHA-256 des fichiers, mais aucun texte des fichiers."
+    },
+    "list": {
+      "made": {
+        "one": "Liste SHA-256 de {n} fichier",
+        "many": "Liste SHA-256 de {n} de fichiers",
+        "other": "Liste SHA-256 de {n} fichiers"
+      },
+      "own": "SHA-256 de la liste",
+      "ownText": "Conservez cette empreinte ailleurs. Elle montrera plus tard si la liste elle-même a été modifiée.",
+      "madeText": "Enregistrez la liste et gardez-la à côté de vos fichiers. C’est un petit fichier nommé SHA256SUMS. Plus tard, choisissez les fichiers et la liste ensemble pour voir quels fichiers ont changé.",
+      "wrong": "Un fichier qui ne correspond pas a été modifié ou endommagé depuis la création de la liste. Si vous ne l’avez pas modifié vous-même, ne l’ouvrez pas. Téléchargez-le à nouveau ou restaurez-le à partir d’une sauvegarde.",
+      "stop": "Arrêter",
+      "resume": "Reprendre",
+      "stopped": {
+        "one": "Vérification arrêtée. {n} fichier traité.",
+        "many": "Vérification arrêtée. {n} de fichiers traités.",
+        "other": "Vérification arrêtée. {n} fichiers traités."
+      },
+      "allMatch": {
+        "one": "Le fichier correspond à la liste",
+        "many": "Tous les fichiers correspondent",
+        "other": "Tous les fichiers correspondent"
+      },
+      "matching": {
+        "one": "{n} fichier correspond",
+        "many": "{n} de fichiers correspondent",
+        "other": "{n} fichiers correspondent"
+      },
+      "rest": {
+        "one": "{n} autre fichier de la liste n’a pas été choisi. Il n’a donc pas été vérifié.",
+        "many": "{n} d’autres fichiers de la liste n’ont pas été choisis. Ils n’ont donc pas été vérifiés.",
+        "other": "Les {n} autres fichiers de la liste n’ont pas été choisis. Ils n’ont donc pas été vérifiés."
+      },
+      "restNamed": {
+        "one": "{names} figure dans la liste, mais n’a pas été choisi. Il n’a donc pas été vérifié.",
+        "many": "{names} figurent dans la liste, mais n’ont pas été choisis. Ils n’ont donc pas été vérifiés.",
+        "other": "{names} figurent dans la liste, mais n’ont pas été choisis. Ils n’ont donc pas été vérifiés."
+      },
+      "problems": {
+        "mismatch": {
+          "one": "{n} fichier ne correspond pas",
+          "many": "{n} de fichiers ne correspondent pas",
+          "other": "{n} fichiers ne correspondent pas"
+        },
+        "missing": {
+          "one": "{n} fichier manque",
+          "many": "{n} de fichiers manquent",
+          "other": "{n} fichiers manquent"
+        },
+        "unreadable": {
+          "one": "{n} fichier est illisible",
+          "many": "{n} de fichiers sont illisibles",
+          "other": "{n} fichiers sont illisibles"
+        },
+        "damaged": {
+          "one": "{n} empreinte est incomplète",
+          "many": "{n} d’empreintes sont incomplètes",
+          "other": "{n} empreintes sont incomplètes"
+        },
+        "not_listed": {
+          "one": "{n} fichier n’est pas dans la liste",
+          "many": "{n} de fichiers ne sont pas dans la liste",
+          "other": "{n} fichiers ne sont pas dans la liste"
+        }
+      },
+      "found": "« {name} » correspond",
+      "notFound": {
+        "one": "Ce fichier ne correspond pas",
+        "many": "Aucun de ces {n} de fichiers ne correspond",
+        "other": "Aucun de ces {n} fichiers ne correspond"
+      },
+      "against": "Comparaison avec « {name} ».",
+      "pasted": "Comparaison avec la liste collée.",
+      "total": "{files}, {size} au total.",
+      "states": {
+        "match": "Identique",
+        "mismatch": "Différent",
+        "damaged": "Empreinte incomplète",
+        "missing": "Manquant",
+        "not_listed": "Hors liste",
+        "unreadable": "Illisible",
+        "waiting": "En attente"
+      },
+      "renamed": "« {name} » dans la liste",
+      "save": "Enregistrer la liste",
+      "again": "Choisir à nouveau les fichiers",
+      "compare": "Comparer ces deux fichiers",
+      "earlier": "Comparer avec une liste précédente",
+      "notice": "La liste enregistre le SHA-256 de chaque fichier tel qu’il est maintenant. Elle ne montre pas que les fichiers sont sans danger.",
+      "noticeChecked": "« Identique » signifie que le fichier est le même que celui de la liste. Assurez-vous que la liste vient d’une source fiable."
+    },
+    "changes": {
+      "titles": {
+        "files": "Différences entre fichiers",
+        "folder": "Différences entre dossiers",
+        "git": "État du dépôt Git"
+      },
+      "found": {
+        "one": "{n} fichier est différent",
+        "many": "{n} de fichiers sont différents",
+        "other": "{n} fichiers sont différents"
+      },
+      "uncommitted": {
+        "one": "{n} fichier n’est pas encore commité",
+        "many": "{n} de fichiers ne sont pas encore commités",
+        "other": "{n} fichiers ne sont pas encore commités"
+      },
+      "none": {
+        "git": "Git ne signale aucune modification",
+        "files": "Aucune différence",
+        "contents": "Le contenu est le même"
+      },
+      "places": {
+        "one": "Seul le nom ou l’emplacement de {n} fichier a changé.",
+        "many": "Seul le nom ou l’emplacement de {n} de fichiers a changé.",
+        "other": "Seul le nom ou l’emplacement de {n} fichiers a changé."
+      },
+      "kinds": {
+        "untracked": [
+          "Non suivi",
+          "Non suivis"
+        ],
+        "conflict": [
+          "En conflit",
+          "Conflits"
+        ],
+        "renamed": [
+          "Renommé",
+          "Renommages"
+        ]
+      },
+      "staged": [
+        "indexé",
+        "indexé en partie"
+      ],
+      "uncertain": "à confirmer",
+      "filtered": "Les fichiers marqués « à confirmer » n’ont peut-être pas changé. Ils passent par un filtre Git comme Git LFS, et Verify ne lance aucun filtre. Si vous faites confiance au projet, lancez « git status ». Cette commande ne montre que les fichiers réellement modifiés.",
+      "renames": "Un fichier renommé apparaît deux fois : « {removed} » sous son ancien nom et « {added} » sous le nouveau.",
+      "was": "Avant : {name}",
+      "noFindings": "Rien ici ne demande d’attention particulière.",
+      "only": {
+        "staged": "Seuls les fichiers indexés et les conflits sont affichés.",
+        "working": "Seuls les fichiers non indexés et les conflits sont affichés."
+      },
+      "suggestions": "À regarder de près",
+      "search": "Chercher dans les chemins",
+      "lines": "Afficher les lignes modifiées",
+      "notice": "Les suggestions se fondent uniquement sur les chemins des fichiers. Elles ne disent pas si le contenu est correct ou sûr.",
+      "noticeGit": "Aucun test n’a été lancé. Verify n’a pas contrôlé si le code est correct ou sûr. Relisez les chemins des fichiers avant de partager le rapport.",
+      "findings": {
+        "conflict": [
+          "Il y a un conflit de fusion",
+          "Résolvez-le avant le commit."
+        ],
+        "test_removed": [
+          "Un fichier de test a été supprimé ou renommé",
+          "Si vous l’avez seulement renommé, il n’y a rien à faire. Sinon, vérifiez si ce test est encore nécessaire."
+        ],
+        "sensitive": [
+          "Des fichiers contiennent peut-être des secrets",
+          "Avant de les partager, vérifiez s’ils contiennent des mots de passe, des clés ou des droits d’accès."
+        ],
+        "manifest": [
+          "Un fichier de dépendances a changé",
+          "Si des paquets ont été ajoutés, vérifiez-les, ainsi que leur licence."
+        ],
+        "lock_only": [
+          "Un fichier de verrouillage a changé",
+          "Le fichier qui liste vos paquets, lui, n’a pas changé. Cherchez pourquoi le fichier de verrouillage a changé."
+        ],
+        "no_test_change": [
+          "Le code a changé, pas les tests",
+          "Lancez les tests concernés et voyez s’il en faut un nouveau."
+        ],
+        "partial": [
+          "Des fichiers ne sont indexés qu’en partie",
+          "Seule la partie indexée entre dans le commit. Vérifiez que c’est bien ce que vous voulez."
+        ],
+        "test_changed": [
+          "Un fichier de test a changé",
+          "Relisez le test modifié et lancez-le."
+        ],
+        "untracked": [
+          "Git ne suit pas encore ces fichiers",
+          "Décidez lesquels ajouter et lesquels ignorer."
+        ]
+      }
+    }
+  }
+}

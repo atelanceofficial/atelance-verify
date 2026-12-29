@@ -1,32 +1,46 @@
-// Read the embedded text layer only. Never render a document, execute actions,
-// load linked resources, or count bytes/newlines from compressed PDF streams.
-import { getDocument, PDFWorker } from "./vendor/pdfjs/pdf.min.mjs";
+/*
+ * Reads the words of a PDF: its text layer and, for a comparison, also what its form fields, comments,
+ * links and attachments say. It never renders a page, runs an action, loads a linked resource, or
+ * counts the bytes and line breaks of compressed streams.
+ */
+import "./with-resolvers.mjs?v=0c9d2d2f";
+import { annotate, place, readRows, rowsOf } from "./pdf-layout.mjs?v=1cb03f60";
+import { drawn } from "./symbols.mjs?v=3446a288";
+import { startWorker } from "./trusted.mjs?v=e1aad62b";
+import { getDocument, PDFWorker } from "./vendor/pdfjs/pdf.min.mjs?v=522ad2c8";
 
 const MAX_PAGES = 1000;
 const MAX_RUNS_PER_PAGE = 100000;
+// as much as a comparison reads: MAX_TEXT in compare-versions.mjs
+const MAX_TEXT = 8 * 1024 * 1024;
 const TIMEOUT_MS = 25000;
 
-// A comparison opts in to short-lived text rows. Normal file inspections
-// keep only the original numeric measurements, even for large documents.
-function lineText(parts) {
-  const rtl = parts[0].dir === "rtl";
-  parts.sort((a, b) => (rtl ? b.start - a.start : a.start - b.start));
-  const text = [];
-  let last;
-  for (const part of parts) {
-    if (last) {
-      const gap = rtl ? last.start - part.end : part.start - last.end;
-      if (gap > Math.min(last.size, part.size) * 0.16) text.push(" ");
-    }
-    text.push(part.str);
-    last = part;
-  }
-  return text.join("").replace(/\s+/gu, " ").trim();
+// Text in the standard Chinese, Japanese and Korean fonts can only be read with a table of characters.
+// The tables are large, so one is loaded when a document needs it.
+const TABLES = [
+  [/^(?:GB|UniGB|Adobe-GB1)/, () => import("./vendor/pdfjs/maps/gb1.mjs?v=852cc4a8")],
+  [/^(?:B5|HKscs|ETen|CNS|UniCNS|Adobe-CNS1)/, () => import("./vendor/pdfjs/maps/cns1.mjs?v=71acad64")],
+  [/^(?:KSC|UniKS|Adobe-Korea1)/, () => import("./vendor/pdfjs/maps/korea1.mjs?v=6770d73f")],
+  [/RKSJ|^EUC|^[HV]$|^UniJIS|^Adobe-Japan1/, () => import("./vendor/pdfjs/maps/japan1.mjs?v=4c5ad08d")],
+];
+async function characters(name) {
+  const [, load] = TABLES.find(([names]) => names.test(name)) || [];
+  const table = (await load?.())?.default[name];
+  if (!table) throw new Error(name);
+  return Uint8Array.from(atob(table), (letter) => letter.charCodeAt(0));
 }
 
-async function pageLines(page, extraction) {
-  const reader = page.streamTextContent().getReader();
-  const rows = [];
+const count = (text, pattern) => (text.match(pattern) || []).length;
+
+/** The number of lines on one page. While a comparison collects, also what they say. */
+async function pageLines(page, extraction, seen) {
+  const pieces = [], reader = page.streamTextContent().getReader();
+  const keep = (text) => {
+    extraction.remaining -= text.length + 1;
+    if (extraction.remaining >= 0) return;
+    extraction.active = false;
+    extraction.collect(null);
+  };
   let runs = 0;
   try {
     while (true) {
@@ -36,64 +50,78 @@ async function pageLines(page, extraction) {
       if (runs > MAX_RUNS_PER_PAGE) throw new RangeError("limit");
       for (const item of value.items) {
         if (!item.str?.trim() || !item.transform) continue;
-        // A line may be split into multiple runs by fonts, colors or columns.
-        // Project each baseline onto its normal. Group nearby positions on
-        // the same axis, even when the PDF draws its text out of order.
-        const [a, b, , , x, y] = item.transform;
-        let angle = Math.atan2(b, a);
-        if (item.dir === "ttb") angle += Math.PI / 2;
-        const axis = (Math.round((angle * 180) / Math.PI) + 180) % 180;
-        const radians = (axis * Math.PI) / 180;
-        const offset = y * Math.cos(radians) - x * Math.sin(radians);
-        if (!Number.isFinite(offset)) continue;
-        const row = { axis, offset, size: item.height || 1 };
+        const piece = place(item);
+        if (!Number.isFinite(piece.across)) continue;
         if (extraction?.active) {
-          extraction.remaining -= item.str.length + 1;
-          if (extraction.remaining < 0) {
-            extraction.active = false;
-            extraction.collect(null);
-          } else {
-            row.str = item.str;
-            row.dir = item.dir;
-            row.start = x * Math.cos(radians) + y * Math.sin(radians);
-            row.end = row.start + (item.width || 0);
-          }
-        }
-        rows.push(row);
+          // Codes in place of letters: the font doesn't say what its characters mean. A single one from
+          // the private range is a sign of a symbol font, which has a space of its own as well.
+          piece.str = drawn(piece.str.replace(/[\uf020\uf0a0]/g, " "));
+          seen.letters += count(piece.str, /\S/gu);
+          seen.lost += count(piece.str, /[\0-\x08\x0e-\x1f\x7f-\x84\x86-\x9f\ufffd]/g);
+          seen.own += count(piece.str, /\p{Co}/gu);
+          seen.words ||= /\p{Co}{2}/u.test(piece.str);
+          keep(piece.str);
+        } else piece.str = "";
+        pieces.push(piece);
       }
     }
+    let rows = rowsOf(pieces);
+    const lines = rows.length;
+    if (extraction?.active) {
+      const annotations = await page.getAnnotations();
+      if (runs + annotations.length > MAX_RUNS_PER_PAGE) throw new RangeError("limit");
+      rows = annotate(rows, annotations);
+      for (const { notes } of rows) for (const { str } of notes) keep(str);
+      if (extraction.active) {
+        const read = readRows(rows);
+        if (read.rows.length) seen.any = true;
+        else seen.gaps = true;
+        extraction.collect(read);
+      }
+    }
+    return lines;
   } finally {
     reader.releaseLock();
     page.cleanup();
   }
-
-  rows.sort((a, b) => a.axis - b.axis || a.offset - b.offset);
-  let count = 0;
-  let last;
-  const groups = extraction?.active ? [] : null;
-  for (const row of rows) {
-    const tolerance = Math.max(0.3, Math.min(3, row.size * 0.2));
-    if (!last || last.axis !== row.axis || row.offset - last.offset > tolerance) {
-      count++;
-      last = row;
-      groups?.push([]);
-    }
-    if (groups) groups[count - 1].push(row);
-  }
-  if (groups) extraction.collect(groups.reverse().map(lineText));
-  return count;
 }
 
+/** The files inside the PDF, by name and SHA-256. An e-invoice carries its machine-readable copy this way. */
+async function attachments(doc) {
+  const rows = [];
+  for (const [id, { filename }] of (await doc.getAttachments()) || []) {
+    const data = await doc.getAttachmentContent(id).catch(() => null);
+    const digest = data && Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", data)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    rows.push({ text: digest ? `${filename}, SHA-256 ${digest}` : filename, note: "attachment" });
+  }
+  return rows.sort((a, b) => (a.text < b.text ? -1 : 1));
+}
+
+/** With collect(lines) every page hands over its lines, for a comparison on the screen. */
 export async function inspectPdf(bytes, progress, signal, collect) {
   signal?.throwIfAborted();
-  const extraction = collect && { collect, active: true, remaining: 1024 * 1024 };
-  const port = new Worker(new URL("./vendor/pdfjs/pdf.worker.min.mjs", import.meta.url), { type: "module" });
+  const extraction = collect && { collect, active: true, remaining: MAX_TEXT };
+  const seen = { letters: 0, lost: 0, own: 0, words: false, any: false, gaps: false, table: true };
+  const port = startWorker("./pdf-worker.mjs?v=5904aafc", import.meta.url, { type: "module" });
   const worker = PDFWorker.create({ port, verbosity: 0 });
+  // PDF.js asks for tables of characters and for standard fonts. The fonts are only needed to draw.
+  class Tables {
+    async fetch({ kind, filename }) {
+      if (kind !== "cMapUrl") throw new Error(kind);
+      try {
+        return await characters(filename.replace(/\.bcmap$/, ""));
+      } catch (error) {
+        seen.table = false;
+        throw error;
+      }
+    }
+  }
   let task, timer, pages, onAbort;
   async function inspect() {
     task = getDocument({
       data: bytes,
       worker,
+      BinaryDataFactory: Tables,
       disableWorkerRendering: true,
       disableFontFace: true,
       useSystemFonts: false,
@@ -113,9 +141,23 @@ export async function inspectPdf(bytes, progress, signal, collect) {
     for (let i = 1; i <= pages; i++) {
       signal?.throwIfAborted();
       if (i === 1 || i % interval === 0 || i === pages) progress?.(i, pages);
-      const count = await pageLines(await doc.getPage(i), extraction);
-      page_lines.push(count);
-      lines += count;
+      const own = await pageLines(await doc.getPage(i), extraction, seen);
+      page_lines.push(own);
+      lines += own;
+    }
+    // Without its table a font leaves no trace in the text, so the rest can't stand for the whole.
+    let unreadable = !seen.table, partial = false;
+    if (extraction) {
+      const { info } = await doc.getMetadata();
+      // A form that only Adobe Reader can draw shows the same "Please wait" page in every version.
+      unreadable ||= info.IsXFAPresent && !info.IsAcroFormPresent;
+      unreadable ||= seen.lost > seen.letters * 0.2 || seen.own > seen.letters * 0.3;
+      partial = seen.gaps || seen.lost > 0 || seen.words;
+      const files = extraction.active && !unreadable ? await attachments(doc) : [];
+      if (files.length) {
+        extraction.collect({ rows: files, columns: null });
+        seen.any = true;
+      }
     }
     return {
       pages,
@@ -123,7 +165,8 @@ export async function inspectPdf(bytes, progress, signal, collect) {
       pages_with_text: page_lines.filter((n) => n > 0).length,
       lines: lines || null,
       lines_approximate: lines > 0,
-      pdf_status: lines ? "ok" : "no_text",
+      pdf_status: unreadable ? "unreadable" : lines || seen.any ? "ok" : "no_text",
+      ...(partial && { pdf_partial: true }),
     };
   }
 
@@ -131,14 +174,14 @@ export async function inspectPdf(bytes, progress, signal, collect) {
     const guard = new Promise((resolve, reject) => {
       onAbort = () => reject(signal.reason);
       signal?.addEventListener("abort", onAbort, { once: true });
-      timer = setTimeout(() => resolve({ pdf_status: "limit", pages }), TIMEOUT_MS);
+      // The time counts from the first message on. Before that, the reader itself is still being downloaded.
+      port.addEventListener("message", () => (timer = setTimeout(() => resolve({ pdf_status: "limit", pages }), TIMEOUT_MS)), { once: true });
       port.onerror = () => resolve({ pdf_status: "unavailable", pages });
     });
     return await Promise.race([inspect(), guard]);
   } catch (error) {
     signal?.throwIfAborted();
-    const status =
-      error.name === "PasswordException" ? "locked" : error.message === "limit" ? "limit" : "unreadable";
+    const status = error.name === "PasswordException" ? "locked" : error.message === "limit" ? "limit" : "unreadable";
     return { pdf_status: status, pages };
   } finally {
     clearTimeout(timer);

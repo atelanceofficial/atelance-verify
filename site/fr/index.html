@@ -1,566 +1,422 @@
 <!doctype html>
-<html lang="fr" dir="ltr">
+<html lang="fr" dir="ltr" data-version="2.0.0">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#071310" />
-    <title>Atelance Verify — Vérifiez vos fichiers. Voyez la différence.</title>
-    <meta
-      name="description"
-      content="Repérez les différences entre deux PDF, comparez des champs JSON et comptez les lignes. Vos fichiers restent sur votre appareil."
-    />
-    <link rel="canonical" href="https://verify.atelance.com/fr/" />
-    <link rel="alternate" hreflang="en" href="https://verify.atelance.com/" />
-    <link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/" />
-    <link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/" />
-    <link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/" />
-    <link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/" />
-    <link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/" />
-    <link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/" />
-    <link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Atelance Verify" />
-    <meta property="og:title" content="Atelance Verify — Vérifiez vos fichiers. Voyez la différence." />
-    <meta
-      property="og:description"
-      content="Repérez les différences entre deux PDF, comparez des champs JSON et comptez les lignes. Vos fichiers restent sur votre appareil."
-    />
-    <meta property="og:url" content="https://verify.atelance.com/fr/" />
-    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.5.0" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Atelance Verify" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.5.0" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.5.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.5.0" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/inter-latin-wght-normal.woff2" />
-    <link rel="stylesheet" href="/style.css?v=1.5.0" />
-    <script defer="" src="/motion.js?v=1.5.0"></script>
-    <script defer="" src="/review-engine.js?v=1.5.0"></script>
-    <script defer="" src="/file-report.js?v=1.5.0"></script>
-    <script defer="" src="/version-report.js?v=1.5.0"></script>
-    <script defer="" src="/review.js?v=1.5.0"></script>
-    <noscript
-      ><style>
-        #open-file,
-        #try-example,
-        .menu {
-          display: none;
-        }
-      </style></noscript
-    >
+    <meta charset="utf-8">
+    <script src="/arrive.js?v=326b104b"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Atelance Verify : vérifier un SHA-256, comparer des fichiers</title>
+    <meta name="description" content="Vérifiez un téléchargement avec son SHA-256. Voyez ligne par ligne ce qui a changé entre deux fichiers PDF, Word, Excel ou texte. Vos fichiers restent sur votre appareil.">
+    <meta name="theme-color" content="#090b0a">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://verify.atelance.com/fr/">
+    <link rel="alternate" hreflang="en" href="https://verify.atelance.com/">
+    <link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/">
+    <link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/">
+    <link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/">
+    <link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/">
+    <link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/">
+    <link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Atelance Verify">
+    <meta property="og:title" content="Atelance Verify : vérifier un SHA-256, comparer des fichiers">
+    <meta property="og:description" content="Vérifiez un téléchargement avec son SHA-256. Voyez ligne par ligne ce qui a changé entre deux fichiers PDF, Word, Excel ou texte. Vos fichiers restent sur votre appareil.">
+    <meta property="og:url" content="https://verify.atelance.com/fr/">
+    <meta property="og:image" content="https://verify.atelance.com/og-verify-fr.jpg?v=55b3117b">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Le sceau Verify en émail vert émeraude, cerclé d’or">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=b858069a">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=266ee492">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=d0b2bdf1">
+    <link rel="manifest" href="/fr/manifest.webmanifest">
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond.woff2?v=afe8623e" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-italic.woff2?v=9e05eb58" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jost.woff2?v=41d4c5d5" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=2a6b52c6">
+    <link rel="modulepreload" href="/checksum.mjs?v=36480407">
+    <link rel="modulepreload" href="/demo-file.mjs?v=ef000ff8">
+    <link rel="modulepreload" href="/expect.mjs?v=273302d6">
+    <link rel="modulepreload" href="/saved-report.mjs?v=4e42492e">
+    <link rel="modulepreload" href="/refusal.mjs?v=21515d80">
+    <link rel="modulepreload" href="/hero.mjs?v=c6bbe866">
+    <link rel="modulepreload" href="/reader.mjs?v=b4d49a61">
+    <link rel="modulepreload" href="/trusted.mjs?v=e1aad62b">
+    <link rel="modulepreload" href="/report.mjs?v=213d48bc">
+    <link rel="modulepreload" href="/seal.mjs?v=c6fca518">
+    <link rel="modulepreload" href="/ui.mjs?v=6735d729">
+    <link rel="modulepreload" href="/icons.mjs?v=15604eb3">
+    <link rel="modulepreload" href="/intake.mjs?v=214f6005">
+    <link rel="modulepreload" href="/report-changes.mjs?v=5bebe4a0">
+    <link rel="modulepreload" href="/report-file.mjs?v=1ccff7f6">
+    <link rel="modulepreload" href="/report-list.mjs?v=4d2b17cc">
+    <link rel="modulepreload" href="/report-versions.mjs?v=6b955d6a">
+    <link rel="modulepreload" href="/byte-map.mjs?v=ced8b391">
+    <script defer src="/review-engine.js?v=cd01d4e2"></script>
+    <script type="module" src="/app.mjs?v=73e63661"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Atelance Verify","url":"https://verify.atelance.com/fr/","description":"Vérifiez un téléchargement avec son SHA-256. Voyez ligne par ligne ce qui a changé entre deux fichiers PDF, Word, Excel ou texte. Vos fichiers restent sur votre appareil.","inLanguage":"fr","softwareVersion":"2.0.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"image":"https://verify.atelance.com/og-verify-fr.jpg","sameAs":"https://github.com/atelanceofficial/atelance-verify","publisher":{"@type":"Organization","name":"Atelance","url":"https://atelance.com"}}</script>
   </head>
   <body>
     <a class="skip" href="#main">Aller au contenu</a>
-    <div class="shell">
-      <header class="nav">
-        <a class="brand" href="/fr/" dir="ltr" aria-label="Atelance Verify"
-          ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
-        /></a>
-        <nav class="nav-links" id="links">
-          <a href="#features">Fonctionnalités</a><a href="#start">Guide CLI</a
-          ><a href="https://github.com/atelanceofficial/atelance-verify"
-            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-github">
-              <path
-                d="M9 21v-3.5q0-1 .7-1.7C5 15.2 3 13 3 9q0-2 1.6-3.5Q4 4 4.8 2q2 0 4 1.5 3-.9 6.4 0Q17 2 19.2 2q.8 2 .2 3.5Q21 7 21 9q0 6-6.7 6.8.7.7.7 2V21M9 19q-4 1-5-1.5L2 16"
-              ></path></svg
-            >GitHub<svg aria-hidden="true" viewBox="0 0 24 24" class="i-external">
-              <path d="M6 18 18 6M7 6h11v11"></path></svg
-          ></a>
-        </nav>
-        <details class="language">
-          <summary>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <circle cx="12" cy="12" r="9"></circle>
-              <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
-              <path d="M3 12h18"></path></svg
-            ><span class="sr">Langue: </span><bdi>Français</bdi
-            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-down"><path d="M6 9l6 6 6-6"></path></svg>
-          </summary>
-          <div class="language-menu">
-            <a href="/" lang="en" hreflang="en" dir="ltr">English<span aria-hidden="true"></span></a
-            ><a href="/tr/" lang="tr" hreflang="tr" dir="ltr">Türkçe<span aria-hidden="true"></span></a
-            ><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch<span aria-hidden="true"></span></a
-            ><a href="/fr/" lang="fr" hreflang="fr" dir="ltr" aria-current="page"
-              >Français<span aria-hidden="true">✓</span></a
-            ><a href="/es/" lang="es" hreflang="es" dir="ltr">Español<span aria-hidden="true"></span></a
-            ><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr"
-              >简体中文<span aria-hidden="true"></span></a
-            ><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية<span aria-hidden="true"></span></a>
-          </div>
-        </details>
-        <button class="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="i-menu">
-            <path d="M3 6h18M3 12h18M3 18h18"></path>
-          </svg>
-        </button>
-      </header>
-      <main id="main">
-        <section class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM9 12l2 2 4-5" /></svg
-              >Traitement local
-            </div>
-            <h1>Vérifiez vos fichiers. <span>Voyez la différence.</span></h1>
-            <p>Repérez les différences entre deux PDF, comparez des champs JSON et comptez les lignes. Vos fichiers restent sur votre appareil.</p>
-            <div class="actions">
-              <button type="button" class="button primary" id="open-file">
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
-                  <path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-                </svg>
-                Choisir un fichier
-              </button>
-              <button class="button secondary" id="try-example">
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play">
-                  <path d="M7 4 20 12 7 20Z"></path></svg
-                >Essayer un exemple
-              </button>
-            </div>
-          </div>
-          <div class="art" aria-hidden="true">
-            <img src="/signature.svg?v=1.5.0" width="568" height="264" fetchpriority="high" alt="" />
-          </div>
-          <button
-            type="button"
-            id="motion"
-            hidden
-            data-replay="Retracer la signature"
-            data-pause="Suspendre le tracé"
-            data-resume="Reprendre le tracé"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-pause"><path d="M9 5v14m6-14v14" /></svg>
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play"><path d="M7 4 20 12 7 20Z" /></svg>
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-replay">
-              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
-            </svg>
-          </button>
-        </section>
+    <header class="top w">
+      <a class="brand" href="/fr/" dir="ltr"><svg class="mark" viewBox="0 0 252 179" aria-hidden="true"><path d="M45 91C13 102 10 78 32 52C53 28 76 17 78 41C81 79 51 172 89 172C126 172 181 33 248 5C221 -1 165 64 130 114C102 151 95 160 97 131C100 89 119 12 78 12C39 12 -34 127 45 91Z"/></svg><span>Atelance Verify</span></a>
+      <button type="button" class="menu" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav class="nav-links" id="links" aria-label="Menu">
+        <a href="#features">Fonctions</a>
+        <a href="#privacy">Confidentialité</a>
+        <a href="#start">Développeurs</a>
+        <a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="Langue : Français (FR)"><bdi data-code="FR">Français</bdi><svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="language-menu">
+          <a href="/" lang="en" hreflang="en" dir="ltr">English</a>
+          <a href="/tr/" lang="tr" hreflang="tr" dir="ltr">Türkçe</a>
+          <a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a>
+          <a href="/fr/" lang="fr" hreflang="fr" dir="ltr" aria-current="page">Français<svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a>
+          <a href="/es/" lang="es" hreflang="es" dir="ltr">Español</a>
+          <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr">简体中文</a>
+          <a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+        </div>
+      </details>
+    </header>
 
-        <section class="section review-workspace" id="review" tabindex="-1" aria-labelledby="review-title">
-          <h2 class="sr" id="review-title">Vérifier</h2>
-          <noscript
-            ><p class="notice">
-              JavaScript est nécessaire à la revue web. L’outil en ligne de commande ci-dessous fonctionne
-              sans JavaScript.
-            </p></noscript
-          >
-          <div
-            id="review-controls"
-            hidden=""
-            data-drop-error="Utilisez le sélecteur pour les dossiers. Déposez un seul fichier ici."
-            data-copied="Copié"
-            data-failed="Copier manuellement"
-          >
-            <div class="review-modes" role="group" aria-label="Vérifier">
-              <button
-                type="button"
-                class="button secondary"
-                id="mode-single"
-                aria-pressed="true"
-                aria-controls="single-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-single">
-                  <path
-                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h5"
-                  ></path></svg
-                ><span>Fichier unique</span></button
-              ><button
-                type="button"
-                class="button secondary"
-                id="mode-files"
-                aria-pressed="false"
-                aria-controls="files-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-files">
-                  <path d="M5 8h13l-4-4M19 16H6l4 4"></path></svg
-                ><span>Comparer des fichiers</span></button
-              ><button
-                type="button"
-                class="button secondary"
-                id="mode-folder"
-                aria-pressed="false"
-                aria-controls="folder-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-folder">
-                  <path
-                    d="M3 5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10h18"
-                  ></path></svg
-                ><span>Comparer des dossiers</span></button
-              ><button
-                type="button"
-                class="button secondary"
-                id="mode-git"
-                aria-pressed="false"
-                aria-controls="git-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-git">
-                  <path
-                    d="M6 3v12m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12-12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 9q0 9-9 9"
-                  ></path></svg
-                ><span>Changements Git</span>
-              </button>
+    <main id="main" tabindex="-1">
+      <section class="hero w g">
+        <div class="hero-copy">
+          <div class="usual">
+            <h1>Votre fichier <em>a-t-il changé ?</em></h1>
+            <p class="lead"><span>Vérifiez qu’un fichier téléchargé est identique à l’original. </span><span>Comparez deux versions ligne par ligne. </span><span>Vos fichiers restent sur votre appareil.</span></p>
+          </div>
+          <div class="arrival">
+            <h1>Est-ce <em>le bon fichier ?</em></h1>
+            <p class="lead" id="link-text">Ce lien sert à vérifier un fichier précis, mais ne le contient pas. Choisissez ici votre fichier. Verify vous dira si c’est bien le bon.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="button" id="open-file">Choisir des fichiers</button>
+            <button type="button" class="quiet usual" id="try-example">Exemples</button>
+          </div>
+          <p class="fine usual">Gratuit et sans compte.</p>
+          <p class="fine arrival">L’empreinte contenue dans ce lien vient de la personne qui a créé le lien, pas d’Atelance. Si vous ne faites pas confiance à cette personne, copiez l’empreinte indiquée sur la page de l’éditeur et collez-la ci-dessous.</p>
+        </div>
+        <div class="stage" dir="ltr">
+          <div class="seal" id="hero-seal">
+            <picture aria-hidden="true">
+              <source type="image/avif" srcset="/seal-720.avif?v=07d0ac15 720w, /seal.avif?v=ff83f62e 1200w" sizes="(min-width: 900px) 40vw, 360px">
+              <img src="/seal.webp?v=38f5ee11" width="960" height="960" alt="" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="sign">
+            <div class="art" aria-hidden="true"><img src="/signature.svg?v=a3ac8463" width="568" height="264" alt=""></div>
+            <p class="mono" id="hero-digest" aria-hidden="true"><span>eea2745e</span> <span>2867a677</span> <span>2adc3e81</span> <span>3211e6ce</span><br><span>7b6ebd31</span> <span>2d7e84a7</span> <span>c1b1aa2f</span> <span>8c75fd4b</span> </p>
+            <div class="caption" dir="ltr">
+              <button type="button" id="motion" hidden data-replay="Tracer à nouveau la signature" data-pause="Suspendre le tracé" data-resume="Reprendre le tracé"><svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18.5 12 8 18.5z"/></svg><svg class="icon i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7.5 7.5 0 1 1 1.6 5.6M5 5.5V11h5.5"/></svg></button>
+              <label class="word"><span class="sr">Tapez un mot, voyez son sceau</span><input type="text" id="seal-word" placeholder="Tapez un mot, voyez son sceau" maxlength="256" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
             </div>
-            <div id="single-panel" class="review-panel">
-              <label class="file-box drop"
-                ><span class="upload" aria-hidden="true">
-                  <span class="sheet back-sheet"></span>
-                  <span class="sheet front-sheet"
-                    ><svg viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6" /></svg
-                  ></span>
+            <p class="sr" id="word-digest" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bench" id="review" tabindex="-1" aria-labelledby="review-title">
+        <div class="w">
+          <h2 class="sr" id="review-title">Vérifiez vos fichiers</h2>
+          <div class="tabs" role="group" aria-label="Vérifiez vos fichiers">
+            <button type="button" id="mode-single" aria-pressed="true" aria-controls="single-panel">Vérifier</button>
+            <button type="button" id="mode-files" aria-pressed="false" aria-controls="files-panel">Comparer</button>
+            <button type="button" id="mode-git" aria-pressed="false" aria-controls="git-panel">Git</button>
+          </div>
+          <div class="status">
+            <div id="review-message" role="status" tabindex="-1"></div>
+            <div id="progress" hidden>
+              <p id="progress-text"></p>
+              <button type="button" class="quiet" id="cancel">Annuler</button>
+              <progress max="100" aria-labelledby="progress-text"></progress>
+            </div>
+          </div>
+          <p class="note no-start">Verify n’a pas pu démarrer. Il lui faut JavaScript et un navigateur à jour. Rechargez la page ou essayez avec un autre navigateur.</p>
+          <div id="review-controls">
+            <div class="tray g" id="single-panel">
+              <label class="plate" id="plate" for="single-file" aria-hidden="true">
+                <span class="seal" id="blank" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/blank.avif?v=5dc3e6e9">
+                    <img src="/blank.webp?v=086c47a2" width="800" height="800" alt="" loading="lazy">
+                  </picture>
                 </span>
-                <span class="prompt">Déposez un fichier ici <strong>ou choisissez un fichier</strong></span>
-                <small>Tous formats <span>·</span> Même sans extension</small>
-                <input type="file" id="single-file" aria-label="Choisir un fichier"
-              /></label>
-            </div>
-            <div id="files-panel" hidden="" class="review-panel">
-              <p class="panel-description">
-                Choisissez un fichier de chaque côté, même si les noms diffèrent. Si vous en
-                sélectionnez plusieurs, ils sont associés par nom.
-              </p>
-              <div class="folder-grid">
-                <label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >Anciens fichiers<input id="files-old" type="file" multiple="" /></label
-                ><label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >Nouveaux fichiers<input id="files-new" type="file" multiple=""
-                /></label>
-              </div>
-            </div>
-            <div id="folder-panel" hidden="" class="review-panel">
-              <p>
-                Choisissez une ancienne et une nouvelle copie du projet. Les fichiers sont comparés
-                localement, sans envoi.
-              </p>
-              <div class="folder-grid">
-                <label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >Ancien dossier<input id="folder-old" type="file" webkitdirectory="" multiple="" /></label
-                ><label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >Nouveau dossier<input id="folder-new" type="file" webkitdirectory="" multiple=""
-                /></label>
-              </div>
-            </div>
-            <div id="git-panel" hidden="" class="review-panel">
-              <p>
-                Collez la sortie Git status ou choisissez un fichier JSON Verify ou un fichier de statut brut.
-                Lancez cette commande dans le dossier du projet :
-              </p>
-              <div class="command" dir="ltr">
-                <pre><code id="git-status-command">git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all</code></pre>
-                <button type="button" class="button secondary" id="copy-git-command">Copier</button>
-              </div>
-              <p class="fine">
-                Statut Git : le premier caractère indique les changements préparés pour le commit, le second
-                ceux du dossier de travail. M = modifié, A = ajouté, D = supprimé, T = type modifié, U =
-                conflit, ?? = non suivi. Un point représente un espace.
-              </p>
-              <div class="git-source-switch" role="group">
-                <button
-                  class="button secondary"
-                  id="git-source-text"
-                  aria-pressed="true"
-                  aria-controls="git-text-panel"
-                >
-                  Coller du texte</button
-                ><button
-                  class="button secondary"
-                  id="git-source-file"
-                  aria-pressed="false"
-                  aria-controls="git-file-panel"
-                >
-                  Ouvrir un fichier
-                </button>
-              </div>
-              <div id="git-text-panel">
-                <label for="git-input">Statut Git ou JSON</label
-                ><textarea
-                  id="git-input"
-                  dir="ltr"
-                  rows="6"
-                  spellcheck="false"
-                  autocomplete="off"
-                  autocapitalize="off"
-                ></textarea>
-              </div>
-              <div id="git-file-panel" hidden="">
-                <label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  ><span>Statut Git ou JSON Verify</span
-                  ><span class="fine" style="display: block"
-                    >Choisissez un fichier de statut Git ou JSON Verify (toute extension). Les autres contenus
-                    ne sont pas des statuts Git.</span
-                  ><input type="file" id="git-file"
-                /></label>
-              </div>
-            </div>
-            <div class="actions">
-              <button type="button" class="button primary" id="run-review">Examiner</button
-              ><button type="button" class="button secondary" id="clear-review">Effacer</button>
-            </div>
-            <p id="review-message" role="status" aria-live="polite"></p>
-            <div class="privacy">
-              <svg aria-hidden="true" viewBox="0 0 24 24" class="i-lock">
-                <path
-                  d="M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 5v2"
-                ></path></svg
-              >Vos fichiers restent sur cet appareil
-            </div>
-            <details class="limits-help">
-              <summary>
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-info">
-                  <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v5m0-9v.3"></path></svg
-                >Contrôles et limites<svg aria-hidden="true" viewBox="0 0 24 24" class="i-down">
-                  <path d="M6 9l6 6 6-6"></path>
-                </svg>
-              </summary>
-              <p>
-                Verify calcule l’empreinte SHA-256 de tout fichier et compte les lignes des textes UTF-8 et
-                UTF-16 avec BOM. Pour les PDF, seul le texte intégré est pris en compte. La lecture des PDF,
-                la validation JSON et la détection des conflits sont limitées à 64 Mio. La lecture d’un PDF
-                est aussi limitée à 1 000 pages et 25 secondes.
-              </p>
-              <p class="fine">
-                La comparaison détaillée prend en charge 1 Mio de texte et 5 000 lignes par version. En cas
-                de changements importants, seules les empreintes peuvent être affichées. Pour les groupes et
-                dossiers, l’aperçu est limité à 256 Kio et 1 000 lignes UTF-8 par fichier.
-              </p>
-              <p class="fine">
-                La comparaison détecte les différences de contenu, pas la qualité du code ni l’historique Git.
-                Les dossiers vides sont ignorés. Le navigateur doit permettre de choisir des dossiers. Le mode
-                Git utilise uniquement la liste fournie.
-              </p>
-              <p class="fine">
-                Groupes de fichiers et dossiers · 10 000 chemins et 512 Mio au total. Statut Git · 8 Mio.
-              </p>
-            </details>
-            <div id="review-result" hidden="">
-              <div class="review-result-top">
-                <h3 id="result-title"></h3>
-                <button id="new-file" type="button" hidden=""></button>
-                <div class="review-result-downloads">
-                  <button class="button secondary" id="save-readable-report">Télécharger TXT</button
-                  ><button type="button" class="button secondary" id="save-report">Télécharger JSON</button>
+              </label>
+              <div class="act">
+                <h3 class="h2">Choisissez un fichier, <em>voyez son sceau.</em></h3>
+                <p>Verify calcule l’empreinte SHA-&NoBreak;256 de votre fichier : une suite de 64 chiffres et lettres. Le sceau en est l’image. Si un seul octet du fichier change, l’empreinte et le sceau changent aussi. Votre fichier reste sur votre appareil.</p>
+                <div class="actions">
+                  <button type="button" class="button" id="choose-file">Choisir des fichiers</button>
+                  <button type="button" class="quiet" id="choose-folder">Choisir un dossier</button>
+                  <span class="fine can-drop">ou faites-les glisser sur cette page</span>
                 </div>
-              </div>
-              <p id="example-notice" class="notice" hidden="">Données d’exemple, pas votre projet.</p>
-              <div id="single-details" hidden="" aria-labelledby="result-title"></div>
-              <div id="checksum" hidden="">
-                <div class="digest-head">
-                  <h4 id="hash-title"></h4>
-                  <button id="copy-hash" type="button" aria-label="Copier SHA-256">Copier SHA-256</button>
-                </div>
-                <code id="fingerprint" dir="ltr" translate="no"></code>
-                <label for="expected">SHA-256 attendu</label
-                ><input
-                  id="expected"
-                  type="text"
-                  autocomplete="off"
-                  spellcheck="false"
-                  maxlength="256"
-                  placeholder="SHA-256"
-                  aria-describedby="match"
-                  autocapitalize="off"
-                /><output
-                  id="match"
-                  for="expected"
-                  data-invalid="Saisissez 64 caractères hexadécimaux"
-                  data-match="Empreintes identiques"
-                  data-mismatch="Empreintes différentes"
-                ></output>
-              </div>
-              <p class="notice">
-                Tests non exécutés. La validité et la sécurité du code ne sont pas vérifiées.
-              </p>
-              <div id="comparison-details">
-                <div class="metrics">
-                  <div>
-                    <span id="changed-count">0</span>
-                    <p>Chemins modifiés</p>
+                <input type="file" id="single-file" multiple hidden>
+                <input type="file" id="single-folder" webkitdirectory multiple hidden>
+                <div class="field">
+                  <label for="expectation">Collez l’empreinte indiquée sur la page de téléchargement</label>
+                  <div class="entry">
+                    <textarea id="expectation" rows="1" wrap="off" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="expectation-note"></textarea>
+                    <button type="button" class="clear" id="clear-expectation" aria-label="Retirer l’empreinte attendue" hidden><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                   </div>
-                  <div>
-                    <span id="finding-count">0</span>
-                    <p>Points à vérifier</p>
-                  </div>
-                </div>
-                <p id="excluded-count" class="fine"></p>
-                <div id="finding-list"></div>
-                <div id="filters" hidden="">
-                  <input
-                    type="search"
-                    id="search"
-                    placeholder="Chercher un chemin"
-                    aria-label="Chercher un chemin"
-                    autocomplete="off"
-                    spellcheck="false"
-                  /><select id="status-filter" aria-label="Tous les statuts">
-                    <option value="">Tous les statuts</option></select
-                  ><output id="matches"></output>
-                </div>
-                <div class="review-table-wrap">
-                  <table class="review-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Statut</th>
-                        <th scope="col">Chemin du fichier</th>
-                      </tr>
-                    </thead>
-                    <tbody id="changed-list"></tbody>
-                  </table>
+                  <output id="expectation-note" for="expectation">Une longue suite de chiffres et de lettres près du lien de téléchargement, souvent appelée SHA-&NoBreak;256. S’il n’y en a pas, laissez ce champ vide.</output>
                 </div>
               </div>
             </div>
+
+            <div class="tray" id="files-panel" hidden>
+              <div class="tray-head">
+                <h3 class="h2">Placez deux versions <em>côte à côte.</em></h3>
+                <div class="switch" role="group" aria-label="Que voulez-vous comparer ?">
+                  <button type="button" id="version-files" aria-pressed="true" aria-controls="version-slots">Fichiers</button>
+                  <button type="button" id="mode-folder" aria-pressed="false" aria-controls="folder-slots">Dossiers</button>
+                  <button type="button" id="version-paste" aria-pressed="false" aria-controls="version-editor">Texte</button>
+                </div>
+              </div>
+              <div class="pair" id="version-slots">
+                <div class="slot" data-slot="files-old">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="files-old-name">Ancienne version</span>
+                    <span class="slot-hint"><span class="can-drop">Choisir ou déposer ici</span><span class="no-drop">Toucher pour choisir</span></span>
+                  </button>
+                  <input type="file" id="files-old" multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="files-old-name" hidden>Retirer</button>
+                </div>
+                <button type="button" class="swap" id="version-swap" aria-label="Inverser l’ordre" title="Inverser l’ordre"><svg class="icon i-versions" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg></button>
+                <div class="slot" data-slot="files-new">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="files-new-name">Nouvelle version</span>
+                    <span class="slot-hint"><span class="can-drop">Choisir ou déposer ici</span><span class="no-drop">Toucher pour choisir</span></span>
+                  </button>
+                  <input type="file" id="files-new" multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="files-new-name" hidden>Retirer</button>
+                </div>
+              </div>
+              <div class="pair" id="folder-slots" hidden>
+                <div class="slot" data-slot="folder-old">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="folder-old-name">Ancienne version</span>
+                    <span class="slot-hint"><span class="can-drop">Choisir ou déposer ici</span><span class="no-drop">Toucher pour choisir</span></span>
+                  </button>
+                  <input type="file" id="folder-old" webkitdirectory multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="folder-old-name" hidden>Retirer</button>
+                </div>
+                <button type="button" class="swap" id="folder-swap" aria-label="Inverser l’ordre" title="Inverser l’ordre"><svg class="icon i-versions" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg></button>
+                <div class="slot" data-slot="folder-new">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="folder-new-name">Nouvelle version</span>
+                    <span class="slot-hint"><span class="can-drop">Choisir ou déposer ici</span><span class="no-drop">Toucher pour choisir</span></span>
+                  </button>
+                  <input type="file" id="folder-new" webkitdirectory multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="folder-new-name" hidden>Retirer</button>
+                </div>
+              </div>
+              <div class="pair texts" id="version-editor" hidden>
+                <div class="field">
+                  <label for="text-old">Ancienne version</label>
+                  <textarea id="text-old" rows="10" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="text-old-metrics"></textarea>
+                  <output id="text-old-metrics" for="text-old" aria-live="off"></output>
+                </div>
+                <div class="field">
+                  <label for="text-new">Nouvelle version</label>
+                  <textarea id="text-new" rows="10" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="text-new-metrics"></textarea>
+                  <output id="text-new-metrics" for="text-new" aria-live="off"></output>
+                </div>
+              </div>
+              <div class="tray-foot">
+                <p class="can-wait"><span id="kinds">Les fichiers PDF, Word, Excel, PowerPoint et texte sont comparés ligne par ligne, les fichiers JSON champ par champ, tous les autres octet par octet. </span>La comparaison commence dès que les deux versions sont choisies.</p>
+                <div class="actions" id="text-actions" hidden>
+                  <button type="button" class="button" id="run-text">Comparer</button>
+                  <button type="button" class="quiet" id="clear-text">Effacer</button>
+                  <button type="button" class="quiet" id="text-swap">Inverser l’ordre</button>
+                </div>
+                <button type="button" class="quiet" id="version-sample">Voir deux exemples de devis</button>
+              </div>
+            </div>
+
+            <div class="tray g" id="git-panel" hidden>
+              <div class="git-copy">
+                <h3 class="h2">Un dernier coup d’œil <em>avant le commit.</em></h3>
+                <p>Pour les développeurs : lancez la commande dans le dossier de votre projet et collez tout ce qu’elle affiche. Verify montre quels fichiers ont changé et lesquels méritent un second regard.</p>
+                <div class="command" dir="ltr">
+                  <pre tabindex="0"><code id="git-status-command" translate="no"><span>git</span> <span>-c core.quotePath=false</span> <span>status</span> <span>--porcelain=v1</span> <span>--no-renames</span> <span>--untracked-files=all</span></code></pre>
+                  <button type="button" class="quiet" id="copy-git-command" dir="auto">Copier la commande</button>
+                </div>
+              </div>
+              <div class="git-input">
+                <div class="field">
+                  <label for="git-input">Sortie de Git ou rapport Verify (JSON)</label>
+                  <textarea id="git-input" dir="ltr" rows="9" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="git-note"></textarea>
+                  <output id="git-note" for="git-input" aria-live="off"></output>
+                </div>
+                <div class="actions">
+                  <button type="button" class="button" id="run-git">Examiner</button>
+                  <button type="button" class="quiet" id="git-source-file">Ouvrir un fichier</button>
+                  <button type="button" class="quiet" id="clear-git">Effacer</button>
+                  <input type="file" id="git-file" hidden>
+                </div>
+                <details class="help">
+                  <summary>Que signifient les codes d’état ?<svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+                  <dl class="codes"><div><dt><code dir="ltr" translate="no">M</code></dt><dd>Modifié</dd></div><div><dt><code dir="ltr" translate="no">A</code></dt><dd>Ajouté</dd></div><div><dt><code dir="ltr" translate="no">D</code></dt><dd>Supprimé</dd></div><div><dt><code dir="ltr" translate="no">U</code></dt><dd>En conflit</dd></div><div><dt><code dir="ltr" translate="no">??</code></dt><dd>Non suivi</dd></div></dl>
+                  <p>Git affiche deux caractères devant chaque nom de fichier. Le premier indique les modifications indexées avec <code dir="ltr" translate="no">git add</code>, le second celles qui ne le sont pas encore. Un espace signifie : aucune modification. Verify l’affiche sous la forme d’un point.</p>
+                </details>
+              </div>
+            </div>
           </div>
-        </section>
-        <section class="section" id="features">
-          <h2>Ce que fait Verify</h2>
-          <div class="cards">
-            <article class="feature">
-              <div class="number">
-                <svg viewBox="0 0 86 60" aria-hidden="true">
-                  <path class="etched" d="M9 20V9h11m21 0h11v11M9 42v11h11m21 0h11V42" />
-                  <path
-                    d="M14 29a16 16 0 0 1 32 0l-.5 5M16 41q1-4 1.2-11a12.8 12.8 0 0 1 25.6-1l-.1 5M19 45q2-6 2.2-16a8.9 8.9 0 0 1 17.8 0l-.2 5M23 47q2-6 2-18a5.1 5.1 0 0 1 10.2 0q0 9-2.3 15M27 48q2.8-8 3-19M31 47l.6-1.5"
-                  />
-                  <circle cx="53" cy="43" r="12" class="disc" />
-                  <path class="mark" d="m48 43 3 3 7-7" />
-                </svg>
-              </div>
-              <h3>Comparer une empreinte</h3>
-              <p>
-                Comparez le SHA-256 du fichier à une valeur fiable. Une correspondance confirme un contenu
-                identique sans garantir sa sécurité.
-              </p>
-            </article>
-            <article class="feature">
-              <div class="number">
-                <svg viewBox="0 0 86 60" aria-hidden="true">
-                  <path class="etched" d="M10 7h29l8 8v39H10zM37 8v10h10M18 16h12M18 46h20" />
-                  <rect x="19" y="21" rx="2" width="49" height="10" class="minus" />
-                  <path class="removed" d="M23 26h5m6 0h17" />
-                  <rect x="19" y="33" rx="2" width="58" height="10" class="plus" />
-                  <path d="M23 38h5m-2.5-2.5v5m8.5-2.5h32" />
-                </svg>
-              </div>
-              <h3>Comparez deux versions</h3>
-              <p>
-                Repérez les changements de prix ou de date dans deux PDF, comparez des champs JSON ou collez
-                deux textes pour voir les lignes modifiées.
-              </p>
-            </article>
-            <article class="feature">
-              <div class="number">
-                <svg viewBox="0 0 86 60" aria-hidden="true">
-                  <path class="etched" d="M8 15v39h32m-27-43v38h30" />
-                  <path d="M18 6h27l9 9v29H18zM44 6v10h10M25 17h11M25 24h21M25 30h15M25 36h12" />
-                  <circle class="disc" cx="56" cy="43" r="12" />
-                  <path class="mark" d="M56 37v11m-4-4 4 4 4-4" />
-                </svg>
-              </div>
-              <h3>Enregistrer le rapport</h3>
-              <p>
-                Recherchez un chemin, filtrez par statut ou téléchargez le rapport complet au format TXT ou
-                JSON. Les aperçus de lignes restent exclus.
-              </p>
-              <a class="button secondary" href="/demo-en.html"
-                >Voir un exemple de rapport
-                <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M6 18 18 6M7 6h11v11"></path></svg
-              ></a>
-            </article>
+          <section class="report" id="review-result" hidden aria-labelledby="result-title"></section>
+        </div>
+      </section>
+
+      <section class="exhibit w g sec" id="change" aria-labelledby="change-title">
+        <div class="exhibit-copy">
+          <h2 id="change-title">Un chiffre change, <em>le sceau aussi.</em></h2>
+          <p>Ces deux factures ne diffèrent que d’un chiffre. Pourtant, 63 des 64 caractères de leur empreinte SHA-&NoBreak;256 sont différents, et leurs sceaux ne se ressemblent pas du tout.</p>
+          <button type="button" class="quiet" data-example="digit">Comparer les deux</button>
+          <p class="fine">Le sceau n’est qu’une image de l’empreinte SHA-&NoBreak;256. Ce n’est ni une signature électronique ni un cachet électronique. Verify ne compare pas les images, mais les 64 caractères des empreintes.</p>
+        </div>
+          <article class="sheet before" lang="fr">
+            <h3>Facture n° 036</h3>
+            <dl>
+              <div class="fee"><dt>Total TTC</dt><dd><b>4</b>8 000,00 €</dd></div>
+              <div><dt>Date</dt><dd>12 mars 2027</dd></div>
+              <div><dt>Échéance</dt><dd>11 avril 2027</dd></div>
+              <div><dt>Objet</dt><dd>Création du catalogue</dd></div>
+            </dl>
+            <p class="mono"><bdi>Facture-v1.txt</bdi><br><span dir="ltr">bb893a60 … dd3c8b8e</span></p>
+            <div class="seal" data-digest="bb893a60958cc36ece80a566c3a600dada0b3ea2ffe5e59c7caee848dd3c8b8e" aria-hidden="true"></div>
+          </article>
+          <article class="sheet after" lang="fr">
+            <h3>Facture n° 036</h3>
+            <dl>
+              <div class="fee"><dt>Total TTC</dt><dd><b>5</b>8 000,00 €</dd></div>
+              <div><dt>Date</dt><dd>12 mars 2027</dd></div>
+              <div><dt>Échéance</dt><dd>11 avril 2027</dd></div>
+              <div><dt>Objet</dt><dd>Création du catalogue</dd></div>
+            </dl>
+            <p class="mono"><bdi>Facture-v2.txt</bdi><br><span dir="ltr">75fb9d41 … ffa409f1</span></p>
+            <div class="seal" data-digest="75fb9d413ea0d1cade654bcc4022af61eee16c2765ba9aa34f82bb6dffa409f1" aria-hidden="true"></div>
+          </article>
+      </section>
+
+      <section class="rows w" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">À quoi sert Verify ?</h2>
+        <article class="row g">
+          <h3>Vérifier un téléchargement</h3>
+          <div class="says"><p>Collez l’empreinte (checksum) indiquée sur la page de téléchargement. Verify reconnaît son type (SHA-&NoBreak;256, MD5 et autres) et la compare, caractère par caractère, à celle de votre fichier.</p><button type="button" class="quiet" data-example="verify">Voir un téléchargement vérifié</button></div>
+          <div class="specimen">
+            <code class="digits" dir="ltr" translate="no"><span><span>f437768e</span> <span>a365bbc3</span> <span>3e59bcbd</span> <span>5a4708a2</span> <span>8aeaad1b</span> <span>2942c64d</span> <span>2bf99dde</span> <span>19d57a45</span> </span></code>
+            <p>Les 64 caractères sont identiques.</p>
           </div>
-        </section>
-        <section class="section" id="start">
-          <h2>Comment utiliser Verify</h2>
-          <div class="steps">
-            <article class="step">
-              <span class="step-num">01</span>
-              <h3>Installez Python et Git</h3>
-              <p>Installez Python 3.10 ou une version plus récente, ainsi que Git, sur votre ordinateur.</p>
-              <div class="step-links">
-                <a href="https://www.python.org/downloads/">Python</a
-                ><a href="https://git-scm.com/downloads">Git</a>
-              </div>
-            </article>
-            <article class="step">
-              <span class="step-num">02</span>
-              <h3>Téléchargez Verify</h3>
-              <p>
-                Téléchargez le fichier ZIP et extrayez-le. Ouvrez un terminal (fenêtre de commandes) dans le
-                dossier extrait.
-              </p>
-              <div class="step-links">
-                <a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip"
-                  >Télécharger le code source</a
-                >
-              </div>
-            </article>
-            <article class="step">
-              <span class="step-num">03</span>
-              <h3>Créez un rapport</h3>
-              <p>
-                Dans la commande ci-dessous, remplacez /path/to/project par le chemin de votre projet Git
-                local de confiance. Collez la commande dans le terminal et appuyez sur Entrée.
-              </p>
-            </article>
+        </article>
+        <article class="row g">
+          <h3>Comparer deux versions</h3>
+          <div class="says"><p>Voyez quelles lignes ont changé entre deux fichiers PDF, Word, Excel ou texte. Si un montant ou une date a changé, Verify calcule aussi l’écart.</p><button type="button" class="quiet" data-example="compare">Voir deux exemples de devis</button></div>
+          <div class="specimen change-lines">
+            <p class="was">Montant HT : <del>48 000,00</del> €</p>
+            <p class="is">Montant HT : <ins>56 000,00</ins> €</p>
+            <p class="delta"><bdi dir="ltr">+8 000 €</bdi></p>
           </div>
+        </article>
+        <article class="row g">
+          <h3>Trouver l’erreur</h3>
+          <div class="says"><p>Si un fichier JSON est invalide, Verify indique la ligne et la colonne de l’erreur, et comment la corriger. Il compte aussi les pages d’un PDF et les lignes d’un fichier texte.</p><button type="button" class="quiet" data-example="error">Voir un exemple d’erreur</button></div>
+          <div class="specimen">
+            <pre class="source" dir="ltr" translate="no"><span><i>2</i>  &quot;language&quot;: &quot;fr&quot;,</span><span class="wrong"><i>3</i>  &quot;pages&quot;: 12<mark>,</mark></span><span><i>4</i>}</span></pre>
+            <p>Ligne 3, colonne 14. Supprimez cette virgule. JSON n’en accepte pas avant une accolade ou un crochet fermant.</p>
+          </div>
+        </article>
+        <article class="row g">
+          <h3>Garder une trace</h3>
+          <div class="says"><p>Enregistrez le résultat sous forme de rapport PDF, TXT ou JSON. Si vous choisissez plusieurs fichiers, Verify réunit leurs empreintes dans une liste nommée <code dir="ltr" translate="no">SHA256SUMS</code>. Plus tard, choisissez les fichiers et la liste ensemble pour voir quel fichier a changé.</p><button type="button" class="quiet" data-example="list">Voir un exemple de liste</button></div>
+          <div class="specimen">
+            <div class="slip">
+              <ul>
+                <li data-state="match"><bdi class="mono">contrat.txt</bdi><span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Identique</span></li>
+                <li data-state="mismatch"><bdi class="mono">tarifs.csv</bdi><span><svg class="icon i-differs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M15.5 5l-7 14"/></svg>Différent</span></li>
+                <li data-state="match"><bdi class="mono">notes.txt</bdi><span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Identique</span></li>
+              </ul>
+              <p class="mono">SHA256SUMS<br><span dir="ltr">ccd571ce … df856bc1</span></p>
+              <div class="seal" data-digest="ccd571ce66a55c3f81420c4ce00a7f0fbc87766b0650ad02ab30a39fdf856bc1" aria-hidden="true"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+        <div class="w g">
+          <h2 id="privacy-title">Votre fichier reste <em>sur votre appareil.</em></h2>
+          <p class="why">Aucun code de cette page n’envoie vos fichiers. Votre navigateur applique aussi la règle ci-dessous : les scripts de cette page ne peuvent contacter aucun autre site en arrière-plan, et aucun formulaire ne peut être envoyé. <span id="offline" hidden>Vérifiez par vous-même : coupez la connexion à Internet et choisissez un fichier. Verify fonctionne toujours.</span></p>
+          <p class="rule" dir="ltr" translate="no"><i>Content-Security-Policy:</i><br><span>connect-src 'none';</span> <span>form-action 'none'</span></p>
+          <div class="ledger">
+            <h3>Un rapport enregistré contient</h3>
+            <ul>
+              <li>Les noms des fichiers et des dossiers, leur taille et leur type</li>
+              <li>Les empreintes SHA-&NoBreak;256 des fichiers, les empreintes que vous avez indiquées, le résultat et les erreurs trouvées</li>
+              <li>La date et le nombre de lignes, de pages et de différences</li>
+            </ul>
+          </div>
+          <div class="ledger">
+            <h3>Il ne contient jamais</h3>
+            <ul>
+              <li>Le texte de vos fichiers, même par extraits</li>
+              <li>Les noms et les valeurs des champs JSON</li>
+              <li>Ce que vous avez tapé dans le champ de recherche</li>
+            </ul>
+          </div>
+          <p class="closing">Ni compte, ni cookies, ni traceurs. Tout le code du site est <a href="https://github.com/atelanceofficial/atelance-verify/tree/main/site">sur GitHub</a>.</p>
+        </div>
+      </section>
+
+      <section class="cli w g sec" id="start" aria-labelledby="start-title">
+        <div class="cli-copy">
+          <h2 id="start-title">Vérifiez vos modifications Git <em>dans le terminal.</em></h2>
+          <p>Pour les développeurs : lancez cet outil avant le commit. Son rapport montre ce qui a changé dans votre dépôt Git et quels fichiers méritent un second regard. C’est surtout utile quand un outil d’IA a modifié beaucoup de fichiers d’un coup.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Installez Python et Git</h3>
+            <p>Il vous faut Python 3.10 et Git 2.20, ou des versions plus récentes. Rien d’autre.</p>
+            <p class="step-links"><a href="https://www.python.org/downloads/">Python</a> <a href="https://git-scm.com/downloads">Git</a></p>
+          </li>
+          <li>
+            <h3>Téléchargez Verify</h3>
+            <p>Décompressez le ZIP et ouvrez un terminal dans le dossier obtenu.</p>
+            <p class="step-links"><a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip">Télécharger le ZIP</a></p>
+          </li>
+          <li>
+            <h3>Lancez la commande</h3>
+            <p>Remplacez <code dir="ltr" translate="no">/path/to/project</code> par le chemin de votre projet. Si votre terminal ne connaît pas <code dir="ltr" translate="no">python</code>, tapez <code dir="ltr" translate="no">python3</code> ou <code dir="ltr" translate="no">py</code>. Le rapport est enregistré dans le même dossier sous le nom <code dir="ltr" translate="no">review.html</code>. Ouvrez-le dans votre navigateur.</p>
+            <p class="step-links"><a href="/demo-en.html" hreflang="en">Voir un exemple de rapport (en anglais)</a></p>
+          </li>
+        </ol>
+        <div class="terminal">
           <div class="command" dir="ltr">
-            <span aria-hidden="true">›</span>
-            <pre><code>python -m atelance_verify <span class="flag">--repo</span> <span class="path">"/path/to/project"</span> <span class="flag">--format</span> html <span class="flag">--output</span> review.html</code></pre>
-            <button class="button secondary" id="copy-cli" dir="auto">Copier la commande</button>
+            <pre tabindex="0"><code translate="no"><span>python</span> <span>-m atelance_verify</span> <span>--repo &quot;/path/to/project&quot;</span> <span>--format html</span> <span>--output review.html</span> <span>--lang en</span></code></pre>
+            <button type="button" class="quiet" id="copy-cli" dir="auto">Copier la commande</button>
           </div>
-          <p class="guide">
-            Ouvrez review.html dans votre navigateur. Enregistrez les rapports hors du projet examiné. Si
-            python ne fonctionne pas, essayez python3 ou py.
-            <a href="https://github.com/atelanceofficial/atelance-verify#try-it">Guide complet</a>
-          </p>
-        </section>
-        <section class="section limits">
-          <div>
-            <h2>Ce que Verify ne vérifie pas</h2>
-            <p>
-              Verify traite les fichiers dans le navigateur. La revue Git utilise le statut ou le JSON fourni.
-              Il n’exécute aucun test et ne garantit pas le bon fonctionnement ni la sécurité de votre code.
-              Utilisez uniquement des dépôts locaux de confiance. Les rapports peuvent contenir des chemins
-              privés. Verify n’a pas fait l’objet d’un audit de sécurité indépendant.
-            </p>
-            <a
-              class="button secondary"
-              href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md"
-              >Politique de sécurité
-              <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M6 18 18 6M7 6h11v11"></path></svg
-            ></a>
-          </div>
-          <div class="monogram" aria-hidden="true">
-            <img src="/mark.svg?v=1.5.0" width="158" height="112" alt="" />
-          </div>
-        </section>
-      </main>
-      <footer>
-        <div>
-          <a class="brand footer-brand" href="https://atelance.com" dir="ltr"
-            ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
-          /></a>
-          <p>Gratuit et open source.</p>
-          <p class="fine">Développé par Atelance · Apache 2.0 · <bdi>v1.5.0</bdi></p>
+          <p class="fine">Donnez un autre nom au rapport suivant, car l’outil n’écrase jamais un fichier. Il ne lance pas vos tests et ne peut pas dire si le code est correct ou sûr. Toutes les options sont dans le <a href="https://github.com/atelanceofficial/atelance-verify#command-line">guide d’utilisation</a> (en anglais).</p>
         </div>
-        <div class="footer-links">
-          <a href="https://atelance.com">Atelance</a
-          ><a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a
-          ><a href="https://github.com/atelanceofficial/atelance-verify/issues">Commentaires</a>
-        </div>
-      </footer>
-    </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="w">
+        <p>Site 2.0.0. Libre et gratuit, sous licence Apache 2.0.</p>
+        <nav aria-label="Liens">
+          <a href="https://atelance.com">Atelance</a>
+          <a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a>
+          <a href="https://github.com/atelanceofficial/atelance-verify/issues">Votre avis</a>
+          <a href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md">Sécurité</a>
+        </nav>
+      </div>
+    </footer>
+    <script type="application/json" id="copy">{"copy":"Copier","copied":"Copié","copyFailed":"Texte sélectionné, copiez-le","previous":"Précédent","next":"Suivant","close":"Fermer","nothing":"Aucun résultat.","all":"Tout","show":"Filtrer la liste","pair":"{label} : {value}","quoted":"« {name} »","leftOut":"Écartés : {names}.","system":"fichiers système","bytes":{"one":"{n} octet","many":"{n} d’octets","other":"{n} octets"},"files":{"one":"{n} fichier","many":"{n} de fichiers","other":"{n} fichiers"},"link":"Ce lien sert à vérifier le fichier « {name} », mais ne le contient pas. Choisissez ici votre fichier. Verify vous dira si c’est bien le bon.","word":"SHA-256 de ce sceau : {hex}","expect":{"ready":"Empreinte reconnue : {algorithm}. Choisissez maintenant le fichier.","several":{"one":"{n} empreinte reconnue. Choisissez maintenant le fichier pour voir si elle correspond.","many":"{n} d’empreintes reconnues. Choisissez maintenant le fichier pour voir laquelle correspond.","other":"{n} empreintes reconnues. Choisissez maintenant le fichier pour voir laquelle correspond."},"list":{"one":"La liste contient l’empreinte de {n} fichier. Choisissez maintenant les fichiers à vérifier.","many":"La liste contient les empreintes de {n} de fichiers. Choisissez maintenant les fichiers à vérifier.","other":"La liste contient les empreintes de {n} fichiers. Choisissez maintenant les fichiers à vérifier."},"asFile":"Ouvrir comme un fichier","signed":"Cette liste est signée avec PGP. Verify compare les empreintes, mais ne vérifie pas la signature.","damaged":"Certaines empreintes de cette liste sont incomplètes. Récupérez à nouveau la liste sur la page de l’éditeur.","broken":"Ce lien est incomplet ou altéré. Copiez-le à nouveau en entier ou redemandez-le à la personne qui vous l’a envoyé.","report":"Cette copie d’un rapport est incomplète ou a été modifiée. Choisissez le fichier d’origine du rapport ou utilisez l’empreinte de l’éditeur.","refused":"Ce texte ne dit pas quelle empreinte est la bonne. Copiez l’empreinte depuis la page de l’éditeur.","digits":{"one":"Cette empreinte compte {n} caractère. Un SHA-256 en compte 64. Copiez à nouveau l’empreinte entière.","many":"Cette empreinte compte {n} de caractères. Un SHA-256 en compte 64. Copiez à nouveau l’empreinte entière.","other":"Cette empreinte compte {n} caractères. Un SHA-256 en compte 64. Copiez à nouveau l’empreinte entière."},"algorithm":"Verify ne sait pas calculer {algorithm}. Si l’éditeur donne aussi un SHA-256 ou un SHA-512, collez plutôt celui-ci.","unknown":"Ce texte ne contient aucune empreinte. Copiez toute la suite de chiffres et de lettres indiquée sur la page de l’éditeur. Un SHA-256 en compte 64.","help":"Une longue suite de chiffres et de lettres près du lien de téléchargement, souvent appelée SHA-256. S’il n’y en a pas, laissez ce champ vide.","slot":"Votre fichier"},"compare":{"first":"Choisissez l’ancienne et la nouvelle version. La comparaison commence dès que les deux sont choisies.","before":"Choisissez maintenant l’ancienne version.","after":"Choisissez maintenant la nouvelle version.","lines":{"one":"{n} ligne","many":"{n} de lignes","other":"{n} lignes"}},"progress":{"reading":"Lecture de « {name} »","opening":"Lecture des fichiers","left":"il reste environ {time}","page":"page {n} sur {total}","files":"Fichiers lus : {n} sur {total}"},"messages":{"unreadable":"Impossible de lire « {name} ». Le fichier a peut-être été déplacé ou supprimé, ou n’est pas encore téléchargé depuis le cloud.","unreadableAny":"Impossible de lire les fichiers. Choisissez-les à nouveau.","versions":"La comparaison n’a pas pu aboutir. Rechargez la page et réessayez.","kept":"Votre résultat précédent est toujours là.","retry":"Réessayer","cancelled":"Opération annulée.","busy":"Une vérification est en cours. Attendez la fin ou arrêtez-la d’abord.","aside":"« {name} » n’a pas été utilisé, car vous aviez déjà indiqué une empreinte.","asideList":"« {name} » n’a pas été utilisé, car vous aviez déjà indiqué une autre liste.","useList":"Vérifier avec cette liste","emptyFolder":"Ce dossier ne contient aucun fichier à lire.","tooMany":"Il y a plus de 10 000 fichiers ici. Choisissez un dossier plus petit.","noFolders":"Ce navigateur ne permet pas de choisir un dossier. Ouvrez le dossier et sélectionnez tous ses fichiers.","folders":"Impossible de comparer les dossiers. Chacun doit contenir au moins un fichier en dehors de .git et de node_modules.","foldersLimit":"La comparaison de dossiers est limitée à 512 Mio et 10 000 fichiers au total. Pour des dossiers plus grands, créez une liste SHA-256 dans l’onglet Vérifier.","duplicate":"L’une des versions contient deux fichiers du même nom. Retirez l’un des deux et réessayez.","git":"Ce texte ne ressemble pas à ce qu’affiche la commande indiquée ici. Lancez la commande dans le dossier de votre projet et collez tout ce qu’elle affiche.","gitLimit":"La sortie de Git est trop longue. La limite est de 8 Mio et de 10 000 chemins.","gitEmpty":"Collez d’abord la sortie de Git. Si la commande n’a rien affiché, il n’y a aucune modification.","textLimit":"Le texte est trop long. Chaque côté accepte 1 Mio au maximum.","textEmpty":"Collez un texte de chaque côté.","example":"Impossible d’ouvrir l’exemple. Vérifiez votre connexion et réessayez.","ready":"Résultat prêt."},"drop":{"open":"Relâchez pour voir le sceau","check":"Relâchez pour comparer les empreintes","list":"Relâchez pour comparer avec la liste","fresh":"L’ouvrir séparément","against":"Comparer avec {name}","both":"Relâchez pour les comparer"},"examples":{"label":"Exemple","title":"Choisissez un exemple","copyLink":"Copier le lien vers cet exemple","kinds":{"verify":["Un fichier téléchargé","Est-ce vraiment le fichier de l’éditeur ?"],"compare":["Deux devis (PDF)","Comment le prix et la date ont-ils changé ?"],"error":["Un fichier JSON invalide","À quelle ligne se trouve l’erreur ?"],"list":["Une liste de fichiers","Lequel des trois a changé ?"],"fields":["Deux commandes (JSON)","Quels champs JSON diffèrent ?"],"git":["Des modifications Git","Quels fichiers relire avant le commit ?"]},"invoice":{"file":"Facture","title":"Facture n° 036","fee":["Total TTC","48 000,00 €","58 000,00 €"],"rows":[["Date","12 mars 2027"],["Échéance","11 avril 2027"],["Objet","Création du catalogue"]]},"quote":{"file":"Devis","title":"Devis n° 024","scope":"Prestations","work":"Conception du catalogue","fee":["Montant HT :","48 000,00 €","56 000,00 €"],"currency":"Devise : EUR","date":["Livraison :","12 mars 2027","19 mars 2027"],"delivery":"Livrables : PDF, SVG","lines":["Couleurs et typographie","Épreuve numérique incluse","Référence : 024"],"removed":"Frais de port inclus","added":"Une révision supplémentaire incluse"},"list":{"same":[["contrat.txt","Contrat 024","Début : 12 mars 2027"],["notes.txt","L’épreuve numérique est validée."]],"changed":["tarifs.csv","article;montant","catalogue;48000","livraison;1200","livraison;1500"]}},"report":{"back":"Revenir au résultat précédent","open":"Voir le résultat","list":"Revenir à la liste","another":"Nouvelle vérification","save":"Enregistrer le rapport","txt":"Rapport (TXT)","json":"Rapport (JSON)","print":"Imprimer ou enregistrer en PDF","svg":"Sceau (SVG)","png":"Sceau (PNG)","sealOf":"Sceau de {name}","created":"Créé le {date}"},"file":{"title":"Rapport sur un fichier","name":"Fichier","size":"Taille","format":"Type","text":"Texte {encoding}","assumed":"Ce texte n’est pas enregistré en UTF-8. Il a été lu en {encoding}, et certaines lettres peuvent être incorrectes.","unknown":"Fichier binaire","lines":"Lignes","noLines":"Pas du texte","pages":"Pages","page":"Page {n}","perPage":"Lignes par page","json":"JSON","jsonStates":{"valid":"Valide","invalid":"Invalide","not_json":"Pas du JSON","depth_limit":"Trop imbriqué","size_limit":"Non vérifié"},"types":["Objet","Tableau","Chaîne","Nombre","Booléen","null"],"position":"Ligne {line}, colonne {column}","fix":"{place}. {hint}","coverage":"Pages avec du texte : {n} sur {total}.","largeText":"Ce fichier dépasse 64 Mio. Ses lignes ont été comptées, mais la syntaxe JSON et les marqueurs de conflit n’ont pas été vérifiés.","largePdf":"Ce PDF dépasse 64 Mio. Son SHA-256 a été calculé, mais ses lignes n’ont pas été comptées.","pdf":{"ok":"Le nombre de lignes est une estimation. Le texte des images n’est pas compté.","no_text":["Aucun texte","Ce PDF ne contient pas de texte lisible. Les pages numérisées doivent d’abord être converties en texte (OCR)."],"locked":["Protégé","Choisissez une copie du PDF sans mot de passe pour compter ses lignes."],"limit":["Trop volumineux","Ce PDF est trop volumineux pour être lu en entier. Le nombre de lignes serait incomplet, il n’est donc pas affiché."],"unreadable":["Illisible","Impossible de lire le texte de ce PDF. Le fichier est peut-être endommagé. Essayez une autre copie."],"unavailable":["Indisponible","Le lecteur PDF n’a pas pu démarrer. Rechargez la page et réessayez."]},"findings":{"empty":["Le fichier est vide","Si ce n’est pas normal, le téléchargement ou l’enregistrement a peut-être été interrompu."],"signature":["L’extension ne correspond pas au contenu","Si vous avez téléchargé ce fichier, téléchargez-le à nouveau. Si vous l’avez enregistré vous-même, enregistrez-le à nouveau dans le bon format."],"json":["Le JSON est invalide","Vérifiez la syntaxe JSON du fichier."],"conflict":["Ce fichier contient peut-être un conflit de fusion non résolu","Cherchez les lignes qui commencent par \u003c\u003c\u003c\u003c\u003c\u003c\u003c, ======= ou >>>>>>>. Gardez le texte voulu et supprimez ces lignes."],"sensitive":["Ce fichier contient peut-être des secrets","Ne partagez pas un fichier qui contient des clés privées ou des mots de passe."]},"hints":{"trailing_comma":"Supprimez cette virgule. JSON n’en accepte pas avant une accolade ou un crochet fermant.","object_key":"Mettez le nom du champ entre guillemets doubles.","colon":"Placez un deux-points entre le nom du champ et sa valeur.","separator":"Il manque ici une virgule, une accolade ou un crochet fermant.","string":"Le guillemet fermant manque, ou un caractère spécial du texte est mal écrit.","trailing_content":"Il reste du texte après la fin des données. Un fichier JSON contient une seule valeur : s’il y a plusieurs enregistrements, regroupez-les dans un tableau.","value":"Une valeur JSON valide est attendue ici : du texte entre guillemets doubles, un nombre, true, false ou null.","comment":"JSON n’accepte pas les commentaires. Supprimez celui-ci.","quotes":"Utilisez ici des guillemets doubles droits (\").","invisible":"Il y a ici un caractère invisible que JSON n’accepte pas. Supprimez-le.","extra_comma":"Supprimez cette virgule.","cut":"Le fichier s’arrête ici, mais les données sont incomplètes. Il manque une accolade, un crochet ou un guillemet fermant, ou bien le fichier est tronqué."},"pasted":"Le navigateur réenregistre une image quand vous la collez. Cette empreinte peut donc différer de celle du fichier d’origine. Pour un résultat fiable, choisissez le fichier lui-même.","compare":"Comparer avec un autre fichier","link":"Copier un lien de vérification","linkNote":"Copiez le lien et envoyez-le avec le fichier. La personne qui ouvre le lien peut vérifier qu’elle a reçu exactement ce fichier. Le lien contient le nom, la taille et l’empreinte SHA-256 du fichier, pas le fichier lui-même.","alone":"Pour savoir si ce fichier a changé, collez ci-dessous l’empreinte indiquée sur la page de téléchargement ou comparez-le avec un autre fichier.","later":"Pour le vérifier à nouveau plus tard, enregistrez le rapport au format TXT. Il suffira ensuite de choisir le fichier et le rapport ensemble.","notice":"Une empreinte qui correspond montre que le fichier n’a pas changé. Elle ne montre pas qu’il est sans danger."},"check":{"label":"Empreinte attendue","field":"Collez l’empreinte indiquée sur la page de téléchargement","actual":"Empreinte de ce fichier","forget":"Retirer l’empreinte attendue","fromLink":"Cette empreinte vient du lien.","fromList":"Cette empreinte vient de « {name} ».","computing":"Calcul en cours : {algorithm}","trying":"Pas de correspondance avec {algorithm}. Essai suivant : {others}","match":"L’empreinte correspond","matchText":"Votre fichier est identique à celui qui a servi à calculer cette empreinte.","unchanged":"Votre fichier n’a pas changé depuis l’enregistrement du rapport.","weakMatch":"Le {algorithm} de ce fichier est identique à celui que vous avez donné.","trust":"Ce résultat n’est fiable que si la source de l’empreinte l’est aussi.","renamed":"Le contenu est le même que celui de « {name} » dans la liste. Seul le nom est différent.","several":{"one":"L’empreinte collée est celle de ce fichier.","many":"L’une des {n} d’empreintes collées est celle de ce fichier. Une seule suffit.","other":"L’une des {n} empreintes collées est celle de ce fichier. Une seule suffit."},"none":{"one":"L’empreinte collée n’est pas celle de ce fichier.","many":"Aucune des {n} d’empreintes collées n’est celle de ce fichier.","other":"Aucune des {n} empreintes collées n’est celle de ce fichier."},"weak":"Avec {algorithm}, on détecte les altérations accidentelles, mais une modification volontaire peut passer inaperçue. Si l’éditeur donne aussi un SHA-256, utilisez plutôt celui-ci.","mismatch":"L’empreinte ne correspond pas","mismatchText":"Votre fichier n’est pas celui qui a servi à calculer cette empreinte. Ne l’ouvrez pas pour l’instant.","linkText":"Le fichier choisi n’est pas celui pour lequel ce lien a été créé. Ne l’ouvrez pas pour l’instant.","changed":"Votre fichier a été modifié ou endommagé depuis l’enregistrement du rapport. Si vous ne l’avez pas modifié vous-même, ne l’ouvrez pas. Téléchargez-le à nouveau ou restaurez-le à partir d’une sauvegarde.","listChanged":"Votre fichier a été modifié ou endommagé depuis la création de la liste. Si vous ne l’avez pas modifié vous-même, ne l’ouvrez pas. Téléchargez-le à nouveau ou restaurez-le à partir d’une sauvegarde.","otherFile":"Le rapport a été enregistré pour « {name} ». Le fichier que vous avez choisi a un autre contenu.","listFor":"Dans la liste, cette empreinte est celle de « {name} ». Vérifiez que vous avez choisi le bon fichier.","notCompared":"Votre fichier n’a pas encore été comparé.","steps":["Vérifiez que vous avez copié la bonne empreinte. Chaque version et chaque système (Windows, Mac, Linux) a la sienne.","Téléchargez à nouveau le fichier et choisissez-le ici. Vous n’avez pas besoin de recoller l’empreinte.","Si l’empreinte ne correspond toujours pas, n’ouvrez pas le fichier. Contactez l’éditeur."],"linkSteps":["Le lien a été créé pour « {name} ». Vérifiez que vous avez choisi le bon fichier.","Téléchargez à nouveau le fichier et choisissez-le ici.","S’il ne correspond toujours pas, contactez la personne qui vous a envoyé le lien."],"near":{"one":"Un seul caractère diffère. L’empreinte attendue contient sans doute une faute de frappe. Avec un autre fichier, presque tous les caractères seraient différents.","many":"Seuls {n} de caractères diffèrent. L’empreinte attendue contient sans doute une faute de frappe. Avec un autre fichier, presque tous les caractères seraient différents.","other":"Seuls {n} caractères diffèrent. L’empreinte attendue contient sans doute une faute de frappe. Avec un autre fichier, presque tous les caractères seraient différents."},"size":"Le fichier fait {actual}, mais il devrait faire {expected}.","short":"Le téléchargement a peut-être été interrompu.","unlisted":"Absent de la liste","unlistedText":"« {name} » ne figure pas dans la liste, et aucun fichier de la liste n’a le même contenu.","damaged":"L’empreinte indiquée dans la liste est incomplète","again":"Choisir la nouvelle copie","other":"Choisir un autre fichier","repaste":"Coller à nouveau l’empreinte","otherList":"Choisir une autre liste"},"versions":{"before":"Ancienne version","after":"Nouvelle version","identical":"Les deux fichiers sont identiques","identicalText":"Leur nom ou leur date peuvent différer, mais leur contenu est le même.","different":"Les fichiers sont différents","found":{"one":"{n} différence","many":"{n} de différences","other":"{n} différences"},"sameData":"Mêmes données, fichiers différents","sameText":"Même texte, fichiers différents","samePdf":"Même texte lisible, fichiers différents","invisible":"Toutes les lignes sont identiques. La différence est invisible : elle se trouve par exemple dans les fins de ligne ou dans l’encodage du texte.","onlyEndings":"Toutes les lignes sont identiques. Seules les fins de ligne, invisibles, sont différentes : {before} avant, {after} maintenant. C’est fréquent quand un fichier passe de Windows à Mac ou inversement.","onlyMoved":"Seul l’ordre a changé. Le contenu est le même.","endings":"Les fins de ligne sont différentes : {before} avant, {after} maintenant.","pages":"Le nombre de pages est différent : {before} avant, {after} maintenant.","blank":"ligne vide","hidden":"␣ représente un espace. \\u{…} est le code d’un caractère invisible ou qui ressemble à un autre.","rest":"À partir du n° {n}, seuls les textes ont été copiés. Les écarts entre montants ou dates et les codes de caractères sont visibles sur la page.","cut":"Ce texte est trop long. Certaines modifications ne sont pas affichées ici. « Copier les différences » copie l’ancien texte et le nouveau en entier.","swap":"Inverser l’ordre","instead":"Créer une liste SHA-256 des deux","another":"Nouvelle comparaison","copy":"Copier les différences","reasons":{"empty":"« {name} » est vide (0 octet). Téléchargez-le à nouveau ou redemandez-le à la personne qui vous l’a envoyé.","limit":"Les fichiers sont trop volumineux pour être comparés ligne par ligne. La limite est de 8 Mio de texte et de 100 000 lignes par version.","mixed":"Les fichiers sont de formats différents. Ils ne peuvent donc pas être comparés ligne par ligne. Enregistrez les deux au même format, par exemple en PDF, puis réessayez.","binary":"Ces fichiers ne sont pas du texte. Leurs octets ont donc été comparés.","oneBinary":"L’un des fichiers n’est pas du texte. Leurs octets ont donc été comparés.","partial":"Certaines parties n’ont pas de texte lisible. Le résultat ne porte que sur les autres.","repeated":"Le JSON contient plusieurs champs du même nom. Ses lignes ont donc été comparées, pas ses champs.","raw":"Ce JSON est trop volumineux pour être comparé champ par champ. Ses lignes ont donc été comparées."},"unread":{"locked":["« {name} » est protégé par un mot de passe. Enregistrez une copie sans mot de passe, puis comparez à nouveau.","Les deux fichiers sont protégés par un mot de passe. Enregistrez des copies sans mot de passe, puis comparez à nouveau."],"old":["« {name} » n’est pas au format {format} actuel. Enregistrez-le en {ending}, puis comparez à nouveau.","Aucun des deux fichiers n’est au format {format} actuel. Enregistrez-les en {ending}, puis comparez à nouveau."],"no_text":["« {name} » ne contient pas de texte lisible. Les pages numérisées doivent d’abord être converties en texte (OCR).","Aucun des deux fichiers ne contient de texte lisible. Les pages numérisées doivent d’abord être converties en texte (OCR)."],"unreadable":["Impossible de lire le texte de « {name} ». Le fichier est peut-être endommagé. Essayez une autre copie.","Impossible de lire le texte des deux fichiers. Ils sont peut-être endommagés. Essayez d’autres copies."],"limit":["« {name} » est trop volumineux. La limite est de 64 Mio, 1 000 pages et 25 secondes de lecture.","Les deux PDF sont trop volumineux. La limite est de 64 Mio, 1 000 pages et 25 secondes de lecture par PDF."],"large":["« {name} » est trop volumineux. La limite est de 64 Mio, pour le fichier comme pour son contenu décompressé.","Les deux fichiers sont trop volumineux. Pour chacun, la limite est de 64 Mio, pour le fichier comme pour son contenu décompressé."]},"covers":{"pdf":"Le texte, les champs de formulaire, les commentaires, les liens et les pièces jointes sont comparés. Les images, les pages numérisées, la mise en page et les signatures ne le sont pas. La position des lignes est approximative.","word":"Le texte, les tableaux, les commentaires, les liens, les notes, les en-têtes et les pieds de page sont comparés. Les images, la mise en forme et la numérotation automatique ne le sont pas. Les modifications suivies comptent comme acceptées.","excel":"Les valeurs des cellules, les zones de texte, les commentaires, les liens, les en-têtes et les pieds de page sont comparés. Les formules, la mise en forme, les images et les graphiques ne le sont pas.","powerpoint":"Le texte des diapositives, les liens et les notes du présentateur sont comparés. Les images, les graphiques, les commentaires et la mise en page ne le sont pas.","json":"L’ordre des champs, les espaces et les séquences d’échappement (\\u0061 = a) ne comptent pas comme des différences. En revanche, l’ordre des éléments d’un tableau compte."},"approximate":"Les numéros de page sont approximatifs.","line":"Ligne {n}","paragraph":"Paragraphe {n}","row":"Ligne {n}","slide":"Diapositive {n}","notes":{"comment":"Commentaire","link":"Lien","attachment":"Pièce jointe","struck":"Barré","header":"En-tête","footer":"Pied de page","footnote":"Note de bas de page","speaker":"Notes du présentateur","sheet":"Nom de la feuille","box":"Zone de texte"},"kinds":{"changed":"Modifié","added":"Ajouté","removed":"Supprimé","moved":"Déplacé"},"filters":{"changed":"Modifications","added":"Ajouts","removed":"Suppressions","moved":"Déplacements"},"absent":{"before":"Absent de l’ancienne version","after":"Absent de la nouvelle version"},"elsewhere":{"before":"Le même texte se trouve ailleurs dans l’ancienne version : {place}","after":"Le même texte se trouve ailleurs dans la nouvelle version : {place}"},"movedTo":"Déplacé vers","search":"Chercher dans les différences","digests":"Empreintes SHA-256","bytes":{"title":"Où se trouvent les différences ?","busy":"Comparaison des octets","cut":"Le nouveau fichier n’est que le début de l’ancien : {start} sont identiques, mais les {removed} de la fin manquent. La copie a peut-être été interrompue.","appended":"Le nouveau fichier contient tout l’ancien, avec {added} de plus à la fin.","aligned":{"one":"Même taille, un seul octet diffère : l’octet {at} (position {offset}).","many":"Même taille, {n} d’octets diffèrent. Le premier est l’octet {at} (position {offset}).","other":"Même taille, {n} octets diffèrent. Le premier est l’octet {at} (position {offset})."},"middle":"Le début ({start}) et la fin ({end}) n’ont pas changé. Entre les deux, le contenu est différent : {removed} avant, {added} maintenant.","apart":"Les fichiers diffèrent au début et à la fin.","start":"Seul le début est identique ({start}). Le reste a changé : {removed} avant, {added} maintenant.","end":"Seule la fin est identique ({end}). Le reste a changé : {removed} avant, {added} maintenant."},"notice":"Un rapport enregistré indique combien il y a de différences, pas lesquelles. Il contient les noms, les tailles et les empreintes SHA-256 des fichiers, mais aucun texte des fichiers.","noticePlain":"Un rapport enregistré contient les noms, les tailles et les empreintes SHA-256 des fichiers, mais aucun texte des fichiers."},"list":{"made":{"one":"Liste SHA-256 de {n} fichier","many":"Liste SHA-256 de {n} de fichiers","other":"Liste SHA-256 de {n} fichiers"},"own":"SHA-256 de la liste","ownText":"Conservez cette empreinte ailleurs. Elle montrera plus tard si la liste elle-même a été modifiée.","madeText":"Enregistrez la liste et gardez-la à côté de vos fichiers. C’est un petit fichier nommé SHA256SUMS. Plus tard, choisissez les fichiers et la liste ensemble pour voir quels fichiers ont changé.","wrong":"Un fichier qui ne correspond pas a été modifié ou endommagé depuis la création de la liste. Si vous ne l’avez pas modifié vous-même, ne l’ouvrez pas. Téléchargez-le à nouveau ou restaurez-le à partir d’une sauvegarde.","stop":"Arrêter","resume":"Reprendre","stopped":{"one":"Vérification arrêtée. {n} fichier traité.","many":"Vérification arrêtée. {n} de fichiers traités.","other":"Vérification arrêtée. {n} fichiers traités."},"allMatch":{"one":"Le fichier correspond à la liste","many":"Tous les fichiers correspondent","other":"Tous les fichiers correspondent"},"matching":{"one":"{n} fichier correspond","many":"{n} de fichiers correspondent","other":"{n} fichiers correspondent"},"rest":{"one":"{n} autre fichier de la liste n’a pas été choisi. Il n’a donc pas été vérifié.","many":"{n} d’autres fichiers de la liste n’ont pas été choisis. Ils n’ont donc pas été vérifiés.","other":"Les {n} autres fichiers de la liste n’ont pas été choisis. Ils n’ont donc pas été vérifiés."},"restNamed":{"one":"{names} figure dans la liste, mais n’a pas été choisi. Il n’a donc pas été vérifié.","many":"{names} figurent dans la liste, mais n’ont pas été choisis. Ils n’ont donc pas été vérifiés.","other":"{names} figurent dans la liste, mais n’ont pas été choisis. Ils n’ont donc pas été vérifiés."},"problems":{"mismatch":{"one":"{n} fichier ne correspond pas","many":"{n} de fichiers ne correspondent pas","other":"{n} fichiers ne correspondent pas"},"missing":{"one":"{n} fichier manque","many":"{n} de fichiers manquent","other":"{n} fichiers manquent"},"unreadable":{"one":"{n} fichier est illisible","many":"{n} de fichiers sont illisibles","other":"{n} fichiers sont illisibles"},"damaged":{"one":"{n} empreinte est incomplète","many":"{n} d’empreintes sont incomplètes","other":"{n} empreintes sont incomplètes"},"not_listed":{"one":"{n} fichier n’est pas dans la liste","many":"{n} de fichiers ne sont pas dans la liste","other":"{n} fichiers ne sont pas dans la liste"}},"found":"« {name} » correspond","notFound":{"one":"Ce fichier ne correspond pas","many":"Aucun de ces {n} de fichiers ne correspond","other":"Aucun de ces {n} fichiers ne correspond"},"against":"Comparaison avec « {name} ».","pasted":"Comparaison avec la liste collée.","total":"{files}, {size} au total.","states":{"match":"Identique","mismatch":"Différent","damaged":"Empreinte incomplète","missing":"Manquant","not_listed":"Hors liste","unreadable":"Illisible","waiting":"En attente"},"renamed":"« {name} » dans la liste","save":"Enregistrer la liste","again":"Choisir à nouveau les fichiers","compare":"Comparer ces deux fichiers","earlier":"Comparer avec une liste précédente","notice":"La liste enregistre le SHA-256 de chaque fichier tel qu’il est maintenant. Elle ne montre pas que les fichiers sont sans danger.","noticeChecked":"« Identique » signifie que le fichier est le même que celui de la liste. Assurez-vous que la liste vient d’une source fiable."},"changes":{"titles":{"files":"Différences entre fichiers","folder":"Différences entre dossiers","git":"État du dépôt Git"},"found":{"one":"{n} fichier est différent","many":"{n} de fichiers sont différents","other":"{n} fichiers sont différents"},"uncommitted":{"one":"{n} fichier n’est pas encore commité","many":"{n} de fichiers ne sont pas encore commités","other":"{n} fichiers ne sont pas encore commités"},"none":{"git":"Git ne signale aucune modification","files":"Aucune différence","contents":"Le contenu est le même"},"places":{"one":"Seul le nom ou l’emplacement de {n} fichier a changé.","many":"Seul le nom ou l’emplacement de {n} de fichiers a changé.","other":"Seul le nom ou l’emplacement de {n} fichiers a changé."},"kinds":{"untracked":["Non suivi","Non suivis"],"conflict":["En conflit","Conflits"],"renamed":["Renommé","Renommages"]},"staged":["indexé","indexé en partie"],"uncertain":"à confirmer","filtered":"Les fichiers marqués « à confirmer » n’ont peut-être pas changé. Ils passent par un filtre Git comme Git LFS, et Verify ne lance aucun filtre. Si vous faites confiance au projet, lancez « git status ». Cette commande ne montre que les fichiers réellement modifiés.","renames":"Un fichier renommé apparaît deux fois : « {removed} » sous son ancien nom et « {added} » sous le nouveau.","was":"Avant : {name}","noFindings":"Rien ici ne demande d’attention particulière.","only":{"staged":"Seuls les fichiers indexés et les conflits sont affichés.","working":"Seuls les fichiers non indexés et les conflits sont affichés."},"suggestions":"À regarder de près","search":"Chercher dans les chemins","lines":"Afficher les lignes modifiées","notice":"Les suggestions se fondent uniquement sur les chemins des fichiers. Elles ne disent pas si le contenu est correct ou sûr.","noticeGit":"Aucun test n’a été lancé. Verify n’a pas contrôlé si le code est correct ou sûr. Relisez les chemins des fichiers avant de partager le rapport.","findings":{"conflict":["Il y a un conflit de fusion","Résolvez-le avant le commit."],"test_removed":["Un fichier de test a été supprimé ou renommé","Si vous l’avez seulement renommé, il n’y a rien à faire. Sinon, vérifiez si ce test est encore nécessaire."],"sensitive":["Des fichiers contiennent peut-être des secrets","Avant de les partager, vérifiez s’ils contiennent des mots de passe, des clés ou des droits d’accès."],"manifest":["Un fichier de dépendances a changé","Si des paquets ont été ajoutés, vérifiez-les, ainsi que leur licence."],"lock_only":["Un fichier de verrouillage a changé","Le fichier qui liste vos paquets, lui, n’a pas changé. Cherchez pourquoi le fichier de verrouillage a changé."],"no_test_change":["Le code a changé, pas les tests","Lancez les tests concernés et voyez s’il en faut un nouveau."],"partial":["Des fichiers ne sont indexés qu’en partie","Seule la partie indexée entre dans le commit. Vérifiez que c’est bien ce que vous voulez."],"test_changed":["Un fichier de test a changé","Relisez le test modifié et lancez-le."],"untracked":["Git ne suit pas encore ces fichiers","Décidez lesquels ajouter et lesquels ignorer."]}}}</script>
   </body>
 </html>

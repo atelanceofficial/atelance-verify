@@ -1,551 +1,421 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-version="2.0.0">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#071310" />
-    <title>Atelance Verify — تحقّق من ملفاتك. شاهد الفرق.</title>
-    <meta
-      name="description"
-      content="اكتشف الفروق بين ملفي PDF وقارن حقول JSON واحسب عدد الأسطر. تبقى ملفاتك على جهازك."
-    />
-    <link rel="canonical" href="https://verify.atelance.com/ar/" />
-    <link rel="alternate" hreflang="en" href="https://verify.atelance.com/" />
-    <link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/" />
-    <link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/" />
-    <link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/" />
-    <link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/" />
-    <link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/" />
-    <link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/" />
-    <link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Atelance Verify" />
-    <meta property="og:title" content="Atelance Verify — تحقّق من ملفاتك. شاهد الفرق." />
-    <meta
-      property="og:description"
-      content="اكتشف الفروق بين ملفي PDF وقارن حقول JSON واحسب عدد الأسطر. تبقى ملفاتك على جهازك."
-    />
-    <meta property="og:url" content="https://verify.atelance.com/ar/" />
-    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.5.0" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Atelance Verify" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.5.0" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.5.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.5.0" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/inter-latin-wght-normal.woff2" />
-    <link rel="stylesheet" href="/style.css?v=1.5.0" />
-    <script defer="" src="/motion.js?v=1.5.0"></script>
-    <script defer="" src="/review-engine.js?v=1.5.0"></script>
-    <script defer="" src="/file-report.js?v=1.5.0"></script>
-    <script defer="" src="/version-report.js?v=1.5.0"></script>
-    <script defer="" src="/review.js?v=1.5.0"></script>
-    <noscript
-      ><style>
-        #open-file,
-        #try-example,
-        .menu {
-          display: none;
-        }
-      </style></noscript
-    >
+    <meta charset="utf-8">
+    <script src="/arrive.js?v=326b104b"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>التحقق من SHA-256 ومقارنة ملفين | Atelance Verify</title>
+    <meta name="description" content="تحقّق من ملف نزّلته بمقارنة قيمة SHA-256. واعرف سطرًا بسطر ما تغيّر بين ملفين من نوع PDF أو Word أو Excel أو نص. تبقى ملفاتك على جهازك.">
+    <meta name="theme-color" content="#090b0a">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://verify.atelance.com/ar/">
+    <link rel="alternate" hreflang="en" href="https://verify.atelance.com/">
+    <link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/">
+    <link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/">
+    <link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/">
+    <link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/">
+    <link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/">
+    <link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Atelance Verify">
+    <meta property="og:title" content="التحقق من SHA-256 ومقارنة ملفين | Atelance Verify">
+    <meta property="og:description" content="تحقّق من ملف نزّلته بمقارنة قيمة SHA-256. واعرف سطرًا بسطر ما تغيّر بين ملفين من نوع PDF أو Word أو Excel أو نص. تبقى ملفاتك على جهازك.">
+    <meta property="og:url" content="https://verify.atelance.com/ar/">
+    <meta property="og:image" content="https://verify.atelance.com/og-verify-ar.jpg?v=efb27f9f">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ختم Verify بمينا زمردية وإطار ذهبي">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=b858069a">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=266ee492">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=d0b2bdf1">
+    <link rel="manifest" href="/ar/manifest.webmanifest">
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/amiri.woff2?v=fc0abae0" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/vazirmatn.woff2?v=d666f486" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=2a6b52c6">
+    <link rel="modulepreload" href="/checksum.mjs?v=36480407">
+    <link rel="modulepreload" href="/demo-file.mjs?v=ef000ff8">
+    <link rel="modulepreload" href="/expect.mjs?v=273302d6">
+    <link rel="modulepreload" href="/saved-report.mjs?v=4e42492e">
+    <link rel="modulepreload" href="/refusal.mjs?v=21515d80">
+    <link rel="modulepreload" href="/hero.mjs?v=c6bbe866">
+    <link rel="modulepreload" href="/reader.mjs?v=b4d49a61">
+    <link rel="modulepreload" href="/trusted.mjs?v=e1aad62b">
+    <link rel="modulepreload" href="/report.mjs?v=213d48bc">
+    <link rel="modulepreload" href="/seal.mjs?v=c6fca518">
+    <link rel="modulepreload" href="/ui.mjs?v=6735d729">
+    <link rel="modulepreload" href="/icons.mjs?v=15604eb3">
+    <link rel="modulepreload" href="/intake.mjs?v=214f6005">
+    <link rel="modulepreload" href="/report-changes.mjs?v=5bebe4a0">
+    <link rel="modulepreload" href="/report-file.mjs?v=1ccff7f6">
+    <link rel="modulepreload" href="/report-list.mjs?v=4d2b17cc">
+    <link rel="modulepreload" href="/report-versions.mjs?v=6b955d6a">
+    <link rel="modulepreload" href="/byte-map.mjs?v=ced8b391">
+    <script defer src="/review-engine.js?v=cd01d4e2"></script>
+    <script type="module" src="/app.mjs?v=73e63661"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Atelance Verify","url":"https://verify.atelance.com/ar/","description":"تحقّق من ملف نزّلته بمقارنة قيمة SHA-256. واعرف سطرًا بسطر ما تغيّر بين ملفين من نوع PDF أو Word أو Excel أو نص. تبقى ملفاتك على جهازك.","inLanguage":"ar","softwareVersion":"2.0.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"image":"https://verify.atelance.com/og-verify-ar.jpg","sameAs":"https://github.com/atelanceofficial/atelance-verify","publisher":{"@type":"Organization","name":"Atelance","url":"https://atelance.com"}}</script>
   </head>
   <body>
-    <a class="skip" href="#main">انتقل إلى المحتوى</a>
-    <div class="shell">
-      <header class="nav">
-        <a class="brand" href="/ar/" dir="ltr" aria-label="Atelance Verify"
-          ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
-        /></a>
-        <nav class="nav-links" id="links">
-          <a href="#features">المزايا</a><a href="#start">دليل الأوامر</a
-          ><a href="https://github.com/atelanceofficial/atelance-verify"
-            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-github">
-              <path
-                d="M9 21v-3.5q0-1 .7-1.7C5 15.2 3 13 3 9q0-2 1.6-3.5Q4 4 4.8 2q2 0 4 1.5 3-.9 6.4 0Q17 2 19.2 2q.8 2 .2 3.5Q21 7 21 9q0 6-6.7 6.8.7.7.7 2V21M9 19q-4 1-5-1.5L2 16"
-              ></path></svg
-            >GitHub<svg aria-hidden="true" viewBox="0 0 24 24" class="i-external">
-              <path d="M6 18 18 6M7 6h11v11"></path></svg
-          ></a>
-        </nav>
-        <details class="language">
-          <summary>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <circle cx="12" cy="12" r="9"></circle>
-              <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
-              <path d="M3 12h18"></path></svg
-            ><span class="sr">اللغة: </span><bdi>العربية</bdi
-            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-down"><path d="M6 9l6 6 6-6"></path></svg>
-          </summary>
-          <div class="language-menu">
-            <a href="/" lang="en" hreflang="en" dir="ltr">English<span aria-hidden="true"></span></a
-            ><a href="/tr/" lang="tr" hreflang="tr" dir="ltr">Türkçe<span aria-hidden="true"></span></a
-            ><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch<span aria-hidden="true"></span></a
-            ><a href="/fr/" lang="fr" hreflang="fr" dir="ltr">Français<span aria-hidden="true"></span></a
-            ><a href="/es/" lang="es" hreflang="es" dir="ltr">Español<span aria-hidden="true"></span></a
-            ><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr"
-              >简体中文<span aria-hidden="true"></span></a
-            ><a href="/ar/" lang="ar" hreflang="ar" dir="rtl" aria-current="page"
-              >العربية<span aria-hidden="true">✓</span></a
-            >
-          </div>
-        </details>
-        <button class="menu" aria-label="القائمة" aria-controls="links" aria-expanded="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="i-menu">
-            <path d="M3 6h18M3 12h18M3 18h18"></path>
-          </svg>
-        </button>
-      </header>
-      <main id="main">
-        <section class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM9 12l2 2 4-5" /></svg
-              >يعمل محليًا
-            </div>
-            <h1>تحقّق من ملفاتك. <span>شاهد الفرق.</span></h1>
-            <p>اكتشف الفروق بين ملفي PDF وقارن حقول JSON واحسب عدد الأسطر. تبقى ملفاتك على جهازك.</p>
-            <div class="actions">
-              <button type="button" class="button primary" id="open-file">
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
-                  <path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-                </svg>
-                اختر ملفًا
-              </button>
-              <button class="button secondary" id="try-example">
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play">
-                  <path d="M7 4 20 12 7 20Z"></path></svg
-                >جرّب مثالًا
-              </button>
-            </div>
-          </div>
-          <div class="art" aria-hidden="true">
-            <img src="/signature.svg?v=1.5.0" width="568" height="264" fetchpriority="high" alt="" />
-          </div>
-          <button
-            type="button"
-            id="motion"
-            hidden
-            data-replay="إعادة رسم التوقيع"
-            data-pause="إيقاف الرسم مؤقتًا"
-            data-resume="متابعة الرسم"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-pause"><path d="M9 5v14m6-14v14" /></svg>
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play"><path d="M7 4 20 12 7 20Z" /></svg>
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-replay">
-              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
-            </svg>
-          </button>
-        </section>
+    <a class="skip" href="#main">الانتقال إلى المحتوى</a>
+    <header class="top w">
+      <a class="brand" href="/ar/" dir="ltr"><svg class="mark" viewBox="0 0 252 179" aria-hidden="true"><path d="M45 91C13 102 10 78 32 52C53 28 76 17 78 41C81 79 51 172 89 172C126 172 181 33 248 5C221 -1 165 64 130 114C102 151 95 160 97 131C100 89 119 12 78 12C39 12 -34 127 45 91Z"/></svg><span>Atelance Verify</span></a>
+      <button type="button" class="menu" aria-label="القائمة" aria-controls="links" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav class="nav-links" id="links" aria-label="القائمة">
+        <a href="#features">ماذا يفعل؟</a>
+        <a href="#privacy">الخصوصية</a>
+        <a href="#start">للمطوّرين</a>
+        <a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="اللغة: العربية (AR)"><bdi data-code="AR">العربية</bdi><svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="language-menu">
+          <a href="/" lang="en" hreflang="en" dir="ltr">English</a>
+          <a href="/tr/" lang="tr" hreflang="tr" dir="ltr">Türkçe</a>
+          <a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a>
+          <a href="/fr/" lang="fr" hreflang="fr" dir="ltr">Français</a>
+          <a href="/es/" lang="es" hreflang="es" dir="ltr">Español</a>
+          <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr">简体中文</a>
+          <a href="/ar/" lang="ar" hreflang="ar" dir="rtl" aria-current="page">العربية<svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a>
+        </div>
+      </details>
+    </header>
 
-        <section class="section review-workspace" id="review" tabindex="-1" aria-labelledby="review-title">
-          <h2 class="sr" id="review-title">ابدأ المراجعة</h2>
-          <noscript
-            ><p class="notice">
-              تتطلب المراجعة في المتصفح JavaScript. تعمل أداة سطر الأوامر أدناه من دونها.
-            </p></noscript
-          >
-          <div
-            id="review-controls"
-            hidden=""
-            data-drop-error="اختر المجلدات بمحدد الملفات. أفلت ملفًا واحدًا هنا."
-            data-copied="تم النسخ"
-            data-failed="انسخ يدويًا"
-          >
-            <div class="review-modes" role="group" aria-label="ابدأ المراجعة">
-              <button
-                type="button"
-                class="button secondary"
-                id="mode-single"
-                aria-pressed="true"
-                aria-controls="single-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-single">
-                  <path
-                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h5"
-                  ></path></svg
-                ><span>ملف واحد</span></button
-              ><button
-                type="button"
-                class="button secondary"
-                id="mode-files"
-                aria-pressed="false"
-                aria-controls="files-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-files">
-                  <path d="M5 8h13l-4-4M19 16H6l4 4"></path></svg
-                ><span>مقارنة الملفات</span></button
-              ><button
-                type="button"
-                class="button secondary"
-                id="mode-folder"
-                aria-pressed="false"
-                aria-controls="folder-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-folder">
-                  <path
-                    d="M3 5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10h18"
-                  ></path></svg
-                ><span>مقارنة المجلدات</span></button
-              ><button
-                type="button"
-                class="button secondary"
-                id="mode-git"
-                aria-pressed="false"
-                aria-controls="git-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-git">
-                  <path
-                    d="M6 3v12m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12-12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 9q0 9-9 9"
-                  ></path></svg
-                ><span>تغييرات Git</span>
-              </button>
+    <main id="main" tabindex="-1">
+      <section class="hero w g">
+        <div class="hero-copy">
+          <div class="usual">
+            <h1>هل تغيّر <em>ملفك؟</em></h1>
+            <p class="lead"><span>تحقّق من أن الملف الذي نزّلته مطابق للأصل. </span><span>وقارن بين نسختين سطرًا بسطر. </span><span>تبقى ملفاتك على جهازك.</span></p>
+          </div>
+          <div class="arrival">
+            <h1>هل هو <em>الملف الصحيح؟</em></h1>
+            <p class="lead" id="link-text">يتيح لك هذا الرابط التحقّق من ملف محدَّد، لكنه لا يحتوي على الملف نفسه. اختر ملفك هنا، وسيخبرك Verify هل هو الملف الصحيح بالضبط.</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="button" id="open-file">اختيار ملفات</button>
+            <button type="button" class="quiet usual" id="try-example">أمثلة</button>
+          </div>
+          <p class="fine usual">مجاني وبلا حساب.</p>
+          <p class="fine arrival">القيمة في هذا الرابط أدخلها الشخص الذي أنشأه، وليست من Atelance. إذا كنت لا تثق به، فانسخ القيمة من صفحة الناشر نفسه وألصقها أدناه.</p>
+        </div>
+        <div class="stage" dir="ltr">
+          <div class="seal" id="hero-seal">
+            <picture aria-hidden="true">
+              <source type="image/avif" srcset="/seal-720.avif?v=07d0ac15 720w, /seal.avif?v=ff83f62e 1200w" sizes="(min-width: 900px) 40vw, 360px">
+              <img src="/seal.webp?v=38f5ee11" width="960" height="960" alt="" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="sign">
+            <div class="art" aria-hidden="true"><img src="/signature.svg?v=a3ac8463" width="568" height="264" alt=""></div>
+            <p class="mono" id="hero-digest" aria-hidden="true"><span>eea2745e</span> <span>2867a677</span> <span>2adc3e81</span> <span>3211e6ce</span><br><span>7b6ebd31</span> <span>2d7e84a7</span> <span>c1b1aa2f</span> <span>8c75fd4b</span> </p>
+            <div class="caption" dir="rtl">
+              <button type="button" id="motion" hidden data-replay="إعادة رسم التوقيع" data-pause="إيقاف الرسم مؤقتًا" data-resume="متابعة الرسم"><svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18.5 12 8 18.5z"/></svg><svg class="icon i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7.5 7.5 0 1 1 1.6 5.6M5 5.5V11h5.5"/></svg></button>
+              <label class="word"><span class="sr">اكتب كلمة لترى ختمها</span><input type="text" id="seal-word" placeholder="اكتب كلمة لترى ختمها" maxlength="256" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
             </div>
-            <div id="single-panel" class="review-panel">
-              <label class="file-box drop"
-                ><span class="upload" aria-hidden="true">
-                  <span class="sheet back-sheet"></span>
-                  <span class="sheet front-sheet"
-                    ><svg viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6" /></svg
-                  ></span>
+            <p class="sr" id="word-digest" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bench" id="review" tabindex="-1" aria-labelledby="review-title">
+        <div class="w">
+          <h2 class="sr" id="review-title">فحص ملفاتك</h2>
+          <div class="tabs" role="group" aria-label="فحص ملفاتك">
+            <button type="button" id="mode-single" aria-pressed="true" aria-controls="single-panel">التحقّق</button>
+            <button type="button" id="mode-files" aria-pressed="false" aria-controls="files-panel">المقارنة</button>
+            <button type="button" id="mode-git" aria-pressed="false" aria-controls="git-panel">Git</button>
+          </div>
+          <div class="status">
+            <div id="review-message" role="status" tabindex="-1"></div>
+            <div id="progress" hidden>
+              <p id="progress-text"></p>
+              <button type="button" class="quiet" id="cancel">إلغاء</button>
+              <progress max="100" aria-labelledby="progress-text"></progress>
+            </div>
+          </div>
+          <p class="note no-start">تعذّر تشغيل Verify. يحتاج إلى JavaScript ومتصفح حديث. أعد تحميل الصفحة أو جرّب متصفحًا آخر.</p>
+          <div id="review-controls">
+            <div class="tray g" id="single-panel">
+              <label class="plate" id="plate" for="single-file" aria-hidden="true">
+                <span class="seal" id="blank" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/blank.avif?v=5dc3e6e9">
+                    <img src="/blank.webp?v=086c47a2" width="800" height="800" alt="" loading="lazy">
+                  </picture>
                 </span>
-                <span class="prompt">أفلت ملفك هنا <strong>أو اختر ملفًا من جهازك</strong></span>
-                <small>جميع أنواع الملفات <span>·</span> حتى بدون امتداد</small>
-                <input type="file" id="single-file" aria-label="اختر ملفًا"
-              /></label>
-            </div>
-            <div id="files-panel" hidden="" class="review-panel">
-              <p class="panel-description">
-                اختر ملفًا من كل جانب حتى لو اختلف الاسمان. عند اختيار عدة ملفات، تتم مطابقتها
-                حسب الاسم.
-              </p>
-              <div class="folder-grid">
-                <label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >الملفات القديمة<input id="files-old" type="file" multiple="" /></label
-                ><label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >الملفات الجديدة<input id="files-new" type="file" multiple=""
-                /></label>
-              </div>
-            </div>
-            <div id="folder-panel" hidden="" class="review-panel">
-              <p>اختر نسخة قديمة ونسخة جديدة من مشروعك. تُقارن الملفات محلياً ولا تُرفع إلى الخادم.</p>
-              <div class="folder-grid">
-                <label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >المجلد القديم<input id="folder-old" type="file" webkitdirectory="" multiple="" /></label
-                ><label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >المجلد الجديد<input id="folder-new" type="file" webkitdirectory="" multiple=""
-                /></label>
-              </div>
-            </div>
-            <div id="git-panel" hidden="" class="review-panel">
-              <p>
-                الصق مخرجات حالة Git أو اختر ملف JSON من Verify أو ملف حالة خاماً. نفّذ هذا الأمر في مجلد
-                المشروع:
-              </p>
-              <div class="command" dir="ltr">
-                <pre><code id="git-status-command">git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all</code></pre>
-                <button type="button" class="button secondary" id="copy-git-command">نسخ</button>
-              </div>
-              <p class="fine">
-                حالة Git: يشير الحرف الأول إلى التغييرات المجهزة للحفظ، والثاني إلى تغييرات مجلد العمل. M =
-                تعديل، A = إضافة، D = حذف، T = تغيير النوع، U = تعارض، ?? = غير متتبّع. تمثّل النقطة مسافة
-                فارغة.
-              </p>
-              <div class="git-source-switch" role="group">
-                <button
-                  class="button secondary"
-                  id="git-source-text"
-                  aria-pressed="true"
-                  aria-controls="git-text-panel"
-                >
-                  لصق النص</button
-                ><button
-                  class="button secondary"
-                  id="git-source-file"
-                  aria-pressed="false"
-                  aria-controls="git-file-panel"
-                >
-                  فتح ملف
-                </button>
-              </div>
-              <div id="git-text-panel">
-                <label for="git-input">حالة Git أو JSON</label
-                ><textarea
-                  id="git-input"
-                  dir="ltr"
-                  rows="6"
-                  spellcheck="false"
-                  autocomplete="off"
-                  autocapitalize="off"
-                ></textarea>
-              </div>
-              <div id="git-file-panel" hidden="">
-                <label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  ><span>حالة Git أو تقرير Verify بصيغة JSON</span
-                  ><span class="fine" style="display: block"
-                    >اختر ملف حالة Git أو JSON من Verify (أي امتداد). لا يمكن قراءة المحتويات الأخرى كحالة
-                    Git.</span
-                  ><input type="file" id="git-file"
-                /></label>
-              </div>
-            </div>
-            <div class="actions">
-              <button type="button" class="button primary" id="run-review">راجع الآن</button
-              ><button type="button" class="button secondary" id="clear-review">مسح</button>
-            </div>
-            <p id="review-message" role="status" aria-live="polite"></p>
-            <div class="privacy">
-              <svg aria-hidden="true" viewBox="0 0 24 24" class="i-lock">
-                <path
-                  d="M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 5v2"
-                ></path></svg
-              >تبقى ملفاتك على جهازك
-            </div>
-            <details class="limits-help">
-              <summary>
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-info">
-                  <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v5m0-9v.3"></path></svg
-                >الفحوص والحدود<svg aria-hidden="true" viewBox="0 0 24 24" class="i-down">
-                  <path d="M6 9l6 6 6-6"></path>
-                </svg>
-              </summary>
-              <p>
-                يحسب Verify بصمة SHA-256 لأي ملف ويعدّ الأسطر في نصوص UTF-8 وUTF-16 ذات علامة ترتيب البايت.
-                يشمل تقدير أسطر PDF النص المضمّن فقط. تتوفر قراءة PDF وفحوص JSON وعلامات التعارض للملفات حتى
-                64 MiB. تقتصر قراءة PDF أيضًا على 1000 صفحة و25 ثانية.
-              </p>
-              <p class="fine">
-                تدعم المقارنة التفصيلية حتى 1 MiB من النص و5000 سطر لكل نسخة. عند كثرة الفروق قد تظهر
-                البصمات فقط. معاينة مجموعات الملفات والمجلدات محدودة بـ 256 KiB و1000 سطر UTF-8 لكل ملف.
-              </p>
-              <p class="fine">
-                تقارن الأداة محتوى الملفات للكشف عن الاختلافات، لا سجل Git أو جودة الشيفرة. لا تُقارن المجلدات
-                الفارغة. يجب أن يدعم المتصفح اختيار المجلدات. يستخدم وضع Git القائمة المقدّمة فقط.
-              </p>
-              <p class="fine">
-                مجموعات الملفات والمجلدات · 10,000 مسار و512 MiB إجمالاً. حالة Git · 8 MiB.
-              </p>
-            </details>
-            <div id="review-result" hidden="">
-              <div class="review-result-top">
-                <h3 id="result-title"></h3>
-                <button id="new-file" type="button" hidden=""></button>
-                <div class="review-result-downloads">
-                  <button class="button secondary" id="save-readable-report">تنزيل TXT</button
-                  ><button type="button" class="button secondary" id="save-report">تنزيل JSON</button>
+              </label>
+              <div class="act">
+                <h3 class="h2">اختر ملفك <em>لترى ختمه.</em></h3>
+                <p>يحسب Verify قيمة SHA-&NoBreak;256 لملفك، وهي بصمة من 64 رقمًا وحرفًا. ومن هذه القيمة يُرسم الختم. إذا تغيّر بايت واحد في الملف، تغيّرت القيمة وتغيّر الختم. يبقى ملفك على جهازك.</p>
+                <div class="actions">
+                  <button type="button" class="button" id="choose-file">اختيار ملفات</button>
+                  <button type="button" class="quiet" id="choose-folder">اختيار مجلد</button>
+                  <span class="fine can-drop">أو اسحبها إلى هذه الصفحة</span>
                 </div>
-              </div>
-              <p id="example-notice" class="notice" hidden="">بيانات نموذجية، وليست مشروعك.</p>
-              <div id="single-details" hidden="" aria-labelledby="result-title"></div>
-              <div id="checksum" hidden="">
-                <div class="digest-head">
-                  <h4 id="hash-title"></h4>
-                  <button id="copy-hash" type="button" aria-label="نسخ SHA-256">نسخ SHA-256</button>
-                </div>
-                <code id="fingerprint" dir="ltr" translate="no"></code>
-                <label for="expected">بصمة SHA-256 المتوقعة</label
-                ><input
-                  id="expected"
-                  type="text"
-                  autocomplete="off"
-                  spellcheck="false"
-                  maxlength="256"
-                  placeholder="SHA-256"
-                  aria-describedby="match"
-                  autocapitalize="off"
-                /><output
-                  id="match"
-                  for="expected"
-                  data-invalid="أدخل 64 رمزًا سداسيًا عشريًا"
-                  data-match="البصمتان متطابقتان"
-                  data-mismatch="البصمتان مختلفتان"
-                ></output>
-              </div>
-              <p class="notice">لم تُشغّل الاختبارات. لم يتم التحقق من صحة الشيفرة أو أمانها.</p>
-              <div id="comparison-details">
-                <div class="metrics">
-                  <div>
-                    <span id="changed-count">0</span>
-                    <p>المسارات المتغيرة</p>
+                <input type="file" id="single-file" multiple hidden>
+                <input type="file" id="single-folder" webkitdirectory multiple hidden>
+                <div class="field">
+                  <label for="expectation">ألصق القيمة من صفحة التنزيل</label>
+                  <div class="entry">
+                    <textarea id="expectation" rows="1" wrap="off" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="expectation-note"></textarea>
+                    <button type="button" class="clear" id="clear-expectation" aria-label="إزالة القيمة المتوقعة" hidden><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                   </div>
-                  <div>
-                    <span id="finding-count">0</span>
-                    <p>نقاط للتحقق</p>
-                  </div>
-                </div>
-                <p id="excluded-count" class="fine"></p>
-                <div id="finding-list"></div>
-                <div id="filters" hidden="">
-                  <input
-                    type="search"
-                    id="search"
-                    placeholder="ابحث في المسارات"
-                    aria-label="ابحث في المسارات"
-                    autocomplete="off"
-                    spellcheck="false"
-                  /><select id="status-filter" aria-label="كل الحالات">
-                    <option value="">كل الحالات</option></select
-                  ><output id="matches"></output>
-                </div>
-                <div class="review-table-wrap">
-                  <table class="review-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">الحالة</th>
-                        <th scope="col">مسار الملف</th>
-                      </tr>
-                    </thead>
-                    <tbody id="changed-list"></tbody>
-                  </table>
+                  <output id="expectation-note" for="expectation">سلسلة طويلة من الأرقام والحروف بجانب رابط التنزيل، وغالبًا يُكتب بجانبها SHA-&NoBreak;256. إن لم تجدها، فاترك هذا الحقل فارغًا.</output>
                 </div>
               </div>
             </div>
+
+            <div class="tray" id="files-panel" hidden>
+              <div class="tray-head">
+                <h3 class="h2">نسختان <em>جنبًا إلى جنب.</em></h3>
+                <div class="switch" role="group" aria-label="ما الذي تريد مقارنته؟">
+                  <button type="button" id="version-files" aria-pressed="true" aria-controls="version-slots">ملفات</button>
+                  <button type="button" id="mode-folder" aria-pressed="false" aria-controls="folder-slots">مجلدات</button>
+                  <button type="button" id="version-paste" aria-pressed="false" aria-controls="version-editor">نصوص</button>
+                </div>
+              </div>
+              <div class="pair" id="version-slots">
+                <div class="slot" data-slot="files-old">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="files-old-name">النسخة الأقدم</span>
+                    <span class="slot-hint"><span class="can-drop">انقر للاختيار أو أفلت هنا</span><span class="no-drop">اضغط للاختيار</span></span>
+                  </button>
+                  <input type="file" id="files-old" multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="files-old-name" hidden>إزالة</button>
+                </div>
+                <button type="button" class="swap" id="version-swap" aria-label="تبديل الجانبين" title="تبديل الجانبين"><svg class="icon i-versions" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg></button>
+                <div class="slot" data-slot="files-new">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="files-new-name">النسخة الأحدث</span>
+                    <span class="slot-hint"><span class="can-drop">انقر للاختيار أو أفلت هنا</span><span class="no-drop">اضغط للاختيار</span></span>
+                  </button>
+                  <input type="file" id="files-new" multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="files-new-name" hidden>إزالة</button>
+                </div>
+              </div>
+              <div class="pair" id="folder-slots" hidden>
+                <div class="slot" data-slot="folder-old">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="folder-old-name">المجلد الأقدم</span>
+                    <span class="slot-hint"><span class="can-drop">انقر للاختيار أو أفلت هنا</span><span class="no-drop">اضغط للاختيار</span></span>
+                  </button>
+                  <input type="file" id="folder-old" webkitdirectory multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="folder-old-name" hidden>إزالة</button>
+                </div>
+                <button type="button" class="swap" id="folder-swap" aria-label="تبديل الجانبين" title="تبديل الجانبين"><svg class="icon i-versions" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg></button>
+                <div class="slot" data-slot="folder-new">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="folder-new-name">المجلد الأحدث</span>
+                    <span class="slot-hint"><span class="can-drop">انقر للاختيار أو أفلت هنا</span><span class="no-drop">اضغط للاختيار</span></span>
+                  </button>
+                  <input type="file" id="folder-new" webkitdirectory multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="folder-new-name" hidden>إزالة</button>
+                </div>
+              </div>
+              <div class="pair texts" id="version-editor" hidden>
+                <div class="field">
+                  <label for="text-old">النسخة الأقدم</label>
+                  <textarea id="text-old" rows="10" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="text-old-metrics"></textarea>
+                  <output id="text-old-metrics" for="text-old" aria-live="off"></output>
+                </div>
+                <div class="field">
+                  <label for="text-new">النسخة الأحدث</label>
+                  <textarea id="text-new" rows="10" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="text-new-metrics"></textarea>
+                  <output id="text-new-metrics" for="text-new" aria-live="off"></output>
+                </div>
+              </div>
+              <div class="tray-foot">
+                <p class="can-wait"><span id="kinds">تُقارن ملفات PDF وWord وExcel وPowerPoint والملفات النصية سطرًا بسطر، وملفات JSON حقلًا بحقل، والملفات الأخرى كلها بايتًا ببايت. </span>تبدأ المقارنة فور اختيار النسختين.</p>
+                <div class="actions" id="text-actions" hidden>
+                  <button type="button" class="button" id="run-text">مقارنة</button>
+                  <button type="button" class="quiet" id="clear-text">مسح</button>
+                  <button type="button" class="quiet" id="text-swap">تبديل الجانبين</button>
+                </div>
+                <button type="button" class="quiet" id="version-sample">فتح عرضَي سعر للتجربة</button>
+              </div>
+            </div>
+
+            <div class="tray g" id="git-panel" hidden>
+              <div class="git-copy">
+                <h3 class="h2">قبل كل commit، <em>نظرة أخيرة.</em></h3>
+                <p>للمطوّرين: نفِّذ الأمر في مجلد مشروعك، ثم ألصق هنا كل ما يظهر. يعرض لك Verify الملفات التي تغيّرت، والملفات التي تحتاج إلى مراجعة أدقّ.</p>
+                <div class="command" dir="ltr">
+                  <pre tabindex="0"><code id="git-status-command" translate="no"><span>git</span> <span>-c core.quotePath=false</span> <span>status</span> <span>--porcelain=v1</span> <span>--no-renames</span> <span>--untracked-files=all</span></code></pre>
+                  <button type="button" class="quiet" id="copy-git-command" dir="auto">نسخ الأمر</button>
+                </div>
+              </div>
+              <div class="git-input">
+                <div class="field">
+                  <label for="git-input">مخرجات Git أو تقرير Verify (بصيغة JSON)</label>
+                  <textarea id="git-input" dir="ltr" rows="9" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="git-note"></textarea>
+                  <output id="git-note" for="git-input" aria-live="off"></output>
+                </div>
+                <div class="actions">
+                  <button type="button" class="button" id="run-git">مراجعة</button>
+                  <button type="button" class="quiet" id="git-source-file">فتح ملف</button>
+                  <button type="button" class="quiet" id="clear-git">مسح</button>
+                  <input type="file" id="git-file" hidden>
+                </div>
+                <details class="help">
+                  <summary>ما معنى رموز الحالة؟<svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+                  <dl class="codes"><div><dt><code dir="ltr" translate="no">M</code></dt><dd>معدَّل</dd></div><div><dt><code dir="ltr" translate="no">A</code></dt><dd>مضاف</dd></div><div><dt><code dir="ltr" translate="no">D</code></dt><dd>محذوف</dd></div><div><dt><code dir="ltr" translate="no">U</code></dt><dd>فيه تعارض</dd></div><div><dt><code dir="ltr" translate="no">??</code></dt><dd>غير متتبَّع</dd></div></dl>
+                  <p>يعرض Git رمزين قبل اسم كل ملف. يدلّ الأول على التغييرات التي جهّزتها بالأمر <code dir="ltr" translate="no">git add</code>، ويدلّ الثاني على التغييرات التي لم تجهّزها بعد. أما المسافة فتعني أنه لا تغيير، ويعرضها Verify نقطةً.</p>
+                </details>
+              </div>
+            </div>
           </div>
-        </section>
-        <section class="section" id="features">
-          <h2>ما الذي يفعله Verify؟</h2>
-          <div class="cards">
-            <article class="feature">
-              <div class="number">
-                <svg viewBox="0 0 86 60" aria-hidden="true">
-                  <path class="etched" d="M9 20V9h11m21 0h11v11M9 42v11h11m21 0h11V42" />
-                  <path
-                    d="M14 29a16 16 0 0 1 32 0l-.5 5M16 41q1-4 1.2-11a12.8 12.8 0 0 1 25.6-1l-.1 5M19 45q2-6 2.2-16a8.9 8.9 0 0 1 17.8 0l-.2 5M23 47q2-6 2-18a5.1 5.1 0 0 1 10.2 0q0 9-2.3 15M27 48q2.8-8 3-19M31 47l.6-1.5"
-                  />
-                  <circle cx="53" cy="43" r="12" class="disc" />
-                  <path class="mark" d="m48 43 3 3 7-7" />
-                </svg>
-              </div>
-              <h3>تحقّق من البصمة</h3>
-              <p>قارن بصمة SHA-256 للملف بقيمة من مصدر موثوق. يؤكد التطابق تماثل المحتوى دون ضمان سلامته.</p>
-            </article>
-            <article class="feature">
-              <div class="number">
-                <svg viewBox="0 0 86 60" aria-hidden="true">
-                  <path class="etched" d="M10 7h29l8 8v39H10zM37 8v10h10M18 16h12M18 46h20" />
-                  <rect x="19" y="21" rx="2" width="49" height="10" class="minus" />
-                  <path class="removed" d="M23 26h5m6 0h17" />
-                  <rect x="19" y="33" rx="2" width="58" height="10" class="plus" />
-                  <path d="M23 38h5m-2.5-2.5v5m8.5-2.5h32" />
-                </svg>
-              </div>
-              <h3>قارن بين نسختين</h3>
-              <p>
-                اكتشف تغيّر مبلغ أو تاريخ في ملفي PDF، أو قارن حقول JSON، أو الصق نصين لترى الأسطر التي
-                تغيّرت.
-              </p>
-            </article>
-            <article class="feature">
-              <div class="number">
-                <svg viewBox="0 0 86 60" aria-hidden="true">
-                  <path class="etched" d="M8 15v39h32m-27-43v38h30" />
-                  <path d="M18 6h27l9 9v29H18zM44 6v10h10M25 17h11M25 24h21M25 30h15M25 36h12" />
-                  <circle class="disc" cx="56" cy="43" r="12" />
-                  <path class="mark" d="M56 37v11m-4-4 4 4 4-4" />
-                </svg>
-              </div>
-              <h3>احفظ التقرير</h3>
-              <p>
-                ابحث بالمسار أو رشّح حسب الحالة أو نزّل التقرير الكامل بصيغة TXT أو JSON. لا تُصدَّر معاينات
-                الأسطر.
-              </p>
-              <a class="button secondary" href="/demo-en.html"
-                >عرض تقرير نموذجي
-                <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M6 18 18 6M7 6h11v11"></path></svg
-              ></a>
-            </article>
+          <section class="report" id="review-result" hidden aria-labelledby="result-title"></section>
+        </div>
+      </section>
+
+      <section class="exhibit w g sec" id="change" aria-labelledby="change-title">
+        <div class="exhibit-copy">
+          <h2 id="change-title">غيِّر رقمًا واحدًا، <em>يتغيّر الختم.</em></h2>
+          <p>لا تختلف هاتان الفاتورتان إلا في رقم واحد. ومع ذلك تختلف قيمتا SHA-&NoBreak;256 في 60 خانة من أصل 64، ولا يتشابه الختمان إطلاقًا.</p>
+          <button type="button" class="quiet" data-example="digit">مقارنة النسختين</button>
+          <p class="fine">الختم مجرّد رسم لقيمة SHA-&NoBreak;256. وهو ليس توقيعًا إلكترونيًا ولا ختمًا إلكترونيًا بالمعنى القانوني. ولا يقارن Verify الأختام، بل يقارن كل خانات القيمة، وعددها 64.</p>
+        </div>
+          <article class="sheet before" lang="ar">
+            <h3>فاتورة رقم 045</h3>
+            <dl>
+              <div class="fee"><dt>الإجمالي</dt><dd>USD <b>4</b>8,000.00</dd></div>
+              <div><dt>التاريخ</dt><dd>12 مارس 2027</dd></div>
+              <div><dt>تاريخ الاستحقاق</dt><dd>11 أبريل 2027</dd></div>
+              <div><dt>البيان</dt><dd>تصميم الكتالوج</dd></div>
+            </dl>
+            <p class="mono"><bdi>فاتورة-v1.txt</bdi><br><span dir="ltr">d40431e0 … 1ce9c469</span></p>
+            <div class="seal" data-digest="d40431e0ca451f5d7ed6a8c6a46acddd8113cc060fed4e6c61dd670e1ce9c469" aria-hidden="true"></div>
+          </article>
+          <article class="sheet after" lang="ar">
+            <h3>فاتورة رقم 045</h3>
+            <dl>
+              <div class="fee"><dt>الإجمالي</dt><dd>USD <b>5</b>8,000.00</dd></div>
+              <div><dt>التاريخ</dt><dd>12 مارس 2027</dd></div>
+              <div><dt>تاريخ الاستحقاق</dt><dd>11 أبريل 2027</dd></div>
+              <div><dt>البيان</dt><dd>تصميم الكتالوج</dd></div>
+            </dl>
+            <p class="mono"><bdi>فاتورة-v2.txt</bdi><br><span dir="ltr">0b4bbdf6 … fabfb154</span></p>
+            <div class="seal" data-digest="0b4bbdf667c7213d5cd7f25c243f1ce2d6d34ff9472eb3ee8ecebd72fabfb154" aria-hidden="true"></div>
+          </article>
+      </section>
+
+      <section class="rows w" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">ماذا يفعل Verify؟</h2>
+        <article class="row g">
+          <h3>يتحقّق من ملف نزّلته</h3>
+          <div class="says"><p>ألصق القيمة (checksum) من صفحة التنزيل. يتعرّف Verify على نوعها، مثل SHA-&NoBreak;256 أو MD5، ثم يقارنها بقيمة ملفك خانةً بخانة.</p><button type="button" class="quiet" data-example="verify">عرض ملف مطابق</button></div>
+          <div class="specimen">
+            <code class="digits" dir="ltr" translate="no"><span><span>f437768e</span> <span>a365bbc3</span> <span>3e59bcbd</span> <span>5a4708a2</span> <span>8aeaad1b</span> <span>2942c64d</span> <span>2bf99dde</span> <span>19d57a45</span> </span></code>
+            <p>64 خانة، كلها متطابقة.</p>
           </div>
-        </section>
-        <section class="section" id="start">
-          <h2>كيف تستخدم Verify؟</h2>
-          <div class="steps">
-            <article class="step">
-              <span class="step-num">01</span>
-              <h3>ثبّت Python وGit</h3>
-              <p>ثبّت Python 3.10 أو إصداراً أحدث، وأداة Git على حاسوبك.</p>
-              <div class="step-links">
-                <a href="https://www.python.org/downloads/">Python</a
-                ><a href="https://git-scm.com/downloads">Git</a>
-              </div>
-            </article>
-            <article class="step">
-              <span class="step-num">02</span>
-              <h3>نزّل Verify</h3>
-              <p>نزّل ملف ZIP وفك ضغطه. افتح الطرفية (نافذة الأوامر) في المجلد الناتج.</p>
-              <div class="step-links">
-                <a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip"
-                  >تنزيل الشيفرة المصدرية</a
-                >
-              </div>
-            </article>
-            <article class="step">
-              <span class="step-num">03</span>
-              <h3>أنشئ تقريراً</h3>
-              <p>
-                في الأمر أدناه، استبدل /path/to/project بمسار مشروع Git محلي تثق به. الصق الأمر في الطرفية
-                واضغط Enter.
-              </p>
-            </article>
+        </article>
+        <article class="row g">
+          <h3>يقارن بين نسختين</h3>
+          <div class="says"><p>اعرف أي الأسطر تغيّرت بين ملفين من نوع PDF أو Word أو Excel أو نص. وإذا تغيّر مبلغ أو تاريخ، يحسب لك Verify مقدار الفرق أيضًا.</p><button type="button" class="quiet" data-example="compare">فتح عرضَي سعر للتجربة</button></div>
+          <div class="specimen change-lines">
+            <p class="was">Project fee: $<del>48,000.00</del></p>
+            <p class="is">Project fee: $<ins>56,000.00</ins></p>
+            <p class="delta"><bdi dir="ltr">+$8,000</bdi></p>
           </div>
+        </article>
+        <article class="row g">
+          <h3>يعثر على الخطأ</h3>
+          <div class="says"><p>إذا كان في ملف JSON خطأ، يبيّن لك Verify السطر والعمود وطريقة الإصلاح. ويعدّ أيضًا صفحات ملف PDF وأسطر الملف النصي.</p><button type="button" class="quiet" data-example="error">عرض مثال على خطأ</button></div>
+          <div class="specimen">
+            <pre class="source" dir="ltr" translate="no"><span><i>2</i>  &quot;language&quot;: &quot;ar&quot;,</span><span class="wrong"><i>3</i>  &quot;pages&quot;: 12<mark>,</mark></span><span><i>4</i>}</span></pre>
+            <p>السطر 3، العمود 14. احذف هذه الفاصلة. لا يسمح JSON بفاصلة قبل قوس الإغلاق.</p>
+          </div>
+        </article>
+        <article class="row g">
+          <h3>يعطيك تقريرًا تحتفظ به</h3>
+          <div class="says"><p>احفظ النتيجة في تقرير بصيغة PDF أو TXT أو JSON. وإذا اخترت عدة ملفات، يجمع Verify قيمها في قائمة <code dir="ltr" translate="no">SHA256SUMS</code> واحدة. اختر الملفات مع القائمة لاحقًا لترى أيها تغيّر.</p><button type="button" class="quiet" data-example="list">عرض مثال على قائمة</button></div>
+          <div class="specimen">
+            <div class="slip">
+              <ul>
+                <li data-state="match"><bdi class="mono">contract.txt</bdi><span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مطابق</span></li>
+                <li data-state="mismatch"><bdi class="mono">prices.csv</bdi><span><svg class="icon i-differs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M15.5 5l-7 14"/></svg>غير مطابق</span></li>
+                <li data-state="match"><bdi class="mono">notes.txt</bdi><span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>مطابق</span></li>
+              </ul>
+              <p class="mono">SHA256SUMS<br><span dir="ltr">a6653047 … 733b538e</span></p>
+              <div class="seal" data-digest="a6653047632b074077a8d347bef9feada5aa102560a8f837e912aa5a733b538e" aria-hidden="true"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+        <div class="w g">
+          <h2 id="privacy-title">ملفك <em>لا يغادر جهازك.</em></h2>
+          <p class="why">لا تحتوي هذه الصفحة على أي شيفرة ترسل ملفاتك. ويطبّق متصفحك أيضًا القاعدة أدناه: لا تستطيع الشيفرة في هذه الصفحة الاتصال بأي موقع آخر في الخلفية، ولا يمكن إرسال أي نموذج. <span id="offline" hidden>جرِّب بنفسك: اقطع الاتصال بالإنترنت، ثم اختر ملفًا. سيظل Verify يعمل.</span></p>
+          <p class="rule" dir="ltr" translate="no"><i>Content-Security-Policy:</i><br><span>connect-src 'none';</span> <span>form-action 'none'</span></p>
+          <div class="ledger">
+            <h3>ما يتضمّنه التقرير المحفوظ</h3>
+            <ul>
+              <li>أسماء الملفات والمجلدات وأحجامها وأنواعها</li>
+              <li>قيم SHA-&NoBreak;256 والقيم التي أدخلتها أنت ونتيجة الفحص والأخطاء المكتشفة</li>
+              <li>التاريخ، وعدد الأسطر والصفحات والفروق</li>
+            </ul>
+          </div>
+          <div class="ledger">
+            <h3>ما لا يتضمّنه أبدًا</h3>
+            <ul>
+              <li>نصوص ملفاتك أو مقتطفات منها</li>
+              <li>أسماء حقول JSON وقيمها</li>
+              <li>ما كتبته في حقل البحث</li>
+            </ul>
+          </div>
+          <p class="closing">لا حساب، ولا ملفات تعريف ارتباط، ولا شيفرة تتبّع. شيفرة الموقع كلها منشورة <a href="https://github.com/atelanceofficial/atelance-verify/tree/main/site">على GitHub</a>.</p>
+        </div>
+      </section>
+
+      <section class="cli w g sec" id="start" aria-labelledby="start-title">
+        <div class="cli-copy">
+          <h2 id="start-title">راجع تغييرات Git <em>من سطر الأوامر.</em></h2>
+          <p>للمطوّرين: شغّل هذه الأداة قبل أن تنشئ commit. يبيّن تقريرها ما تغيّر في مستودع Git، والملفات التي تحتاج إلى مراجعة أدقّ. وهي مفيدة خصوصًا بعد أن تعدّل أداة ذكاء اصطناعي ملفات كثيرة دفعة واحدة.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>ثبِّت Python وGit</h3>
+            <p>تحتاج إلى Python 3.10 وGit 2.20 أو إصدارات أحدث، ولا شيء غيرهما.</p>
+            <p class="step-links"><a href="https://www.python.org/downloads/">Python</a> <a href="https://git-scm.com/downloads">Git</a></p>
+          </li>
+          <li>
+            <h3>نزِّل Verify</h3>
+            <p>فُكّ ضغط ملف ZIP، ثم افتح سطر الأوامر في المجلد الناتج.</p>
+            <p class="step-links"><a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip">تنزيل ملف ZIP</a></p>
+          </li>
+          <li>
+            <h3>نفِّذ الأمر</h3>
+            <p>ضع مكان <code dir="ltr" translate="no">/path/to/project</code> مسار مشروعك. إذا لم يتعرّف سطر الأوامر على <code dir="ltr" translate="no">python</code>، فاكتب <code dir="ltr" translate="no">python3</code> أو <code dir="ltr" translate="no">py</code> بدلًا منه. يُحفظ التقرير باسم <code dir="ltr" translate="no">review.html</code> في المجلد نفسه. افتحه في متصفحك.</p>
+            <p class="step-links"><a href="/demo-en.html" hreflang="en">فتح مثال على التقرير (بالإنجليزية)</a></p>
+          </li>
+        </ol>
+        <div class="terminal">
           <div class="command" dir="ltr">
-            <span aria-hidden="true">›</span>
-            <pre><code>python -m atelance_verify <span class="flag">--repo</span> <span class="path">"/path/to/project"</span> <span class="flag">--format</span> html <span class="flag">--output</span> review.html</code></pre>
-            <button class="button secondary" id="copy-cli" dir="auto">نسخ الأمر</button>
+            <pre tabindex="0"><code translate="no"><span>python</span> <span>-m atelance_verify</span> <span>--repo &quot;/path/to/project&quot;</span> <span>--format html</span> <span>--output review.html</span> <span>--lang en</span></code></pre>
+            <button type="button" class="quiet" id="copy-cli" dir="auto">نسخ الأمر</button>
           </div>
-          <p class="guide">
-            افتح review.html في المتصفح. احفظ التقارير خارج المشروع الذي تراجعه. إذا لم يعمل python فجرّب
-            python3 أو py.
-            <a href="https://github.com/atelanceofficial/atelance-verify#try-it">التعليمات الكاملة</a>
-          </p>
-        </section>
-        <section class="section limits">
-          <div>
-            <h2>ما الذي لا يتحقق منه Verify؟</h2>
-            <p>
-              يعالج Verify الملفات في متصفحك. تعتمد مراجعة Git على الحالة أو JSON الذي تقدمه. لا يشغّل
-              الاختبارات ولا يضمن صحة الشيفرة أو أمانها. استخدم المستودعات المحلية التي تثق بها فقط. قد تحتوي
-              التقارير على مسارات ملفات خاصة. لم يخضع Verify لتدقيق أمني مستقل.
-            </p>
-            <a
-              class="button secondary"
-              href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md"
-              >سياسة الأمان
-              <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M6 18 18 6M7 6h11v11"></path></svg
-            ></a>
-          </div>
-          <div class="monogram" aria-hidden="true">
-            <img src="/mark.svg?v=1.5.0" width="158" height="112" alt="" />
-          </div>
-        </section>
-      </main>
-      <footer>
-        <div>
-          <a class="brand footer-brand" href="https://atelance.com" dir="ltr"
-            ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
-          /></a>
-          <p>مجاني ومفتوح المصدر.</p>
-          <p class="fine">من تطوير Atelance · Apache 2.0 · <bdi>v1.5.0</bdi></p>
+          <p class="fine">أعطِ التقرير التالي اسمًا آخر، لأن الأداة لا تكتب أبدًا فوق ملف موجود. وهي لا تشغّل اختباراتك، ولا يمكنها أن تقول لك هل الشيفرة صحيحة أو آمنة. تجد كل الخيارات في <a href="https://github.com/atelanceofficial/atelance-verify#command-line">دليل الاستخدام</a> (بالإنجليزية).</p>
         </div>
-        <div class="footer-links">
-          <a href="https://atelance.com">Atelance</a
-          ><a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a
-          ><a href="https://github.com/atelanceofficial/atelance-verify/issues">الملاحظات</a>
-        </div>
-      </footer>
-    </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="w">
+        <p>إصدار الموقع 2.0.0. مجاني ومفتوح المصدر برخصة Apache 2.0.</p>
+        <nav aria-label="روابط">
+          <a href="https://atelance.com">Atelance</a>
+          <a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a>
+          <a href="https://github.com/atelanceofficial/atelance-verify/issues">إرسال ملاحظات</a>
+          <a href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md">الأمان</a>
+        </nav>
+      </div>
+    </footer>
+    <script type="application/json" id="copy">{"copy":"نسخ","copied":"تم النسخ","copyFailed":"النص محدَّد، انسخه يدويًا","previous":"الصفحة السابقة","next":"الصفحة التالية","close":"إغلاق","nothing":"لا نتائج لهذا البحث.","all":"الكل","show":"العناصر المعروضة","pair":"{label}: {value}","quoted":"«⁨{name}⁩»","leftOut":"استُبعد ما يلي: {names}.","system":"ملفات النظام","bytes":{"zero":"{n} بايت","one":"بايت واحد","two":"بايتان","few":"{n} بايتات","many":"{n} بايتًا","other":"{n} بايت"},"files":{"zero":"لا ملفات","one":"ملف واحد","two":"ملفان","few":"{n} ملفات","many":"{n} ملفًا","other":"{n} ملف"},"link":"يتيح لك هذا الرابط التحقّق من الملف «{name}»، لكنه لا يحتوي على الملف نفسه. اختر ملفك هنا، وسيخبرك Verify هل هو الملف الصحيح بالضبط.","word":"قيمة SHA-256 لهذا الختم: ‎{hex}","expect":{"ready":"تعرّف Verify على القيمة: {algorithm}. اختر الملف الآن.","several":{"zero":"لم يتعرّف Verify على أي قيمة. ألصق قيمة أولًا.","one":"تعرّف Verify على قيمة واحدة. اختر الملف الآن لترى هل تطابقه.","two":"تعرّف Verify على قيمتين. اختر الملف الآن لترى أيهما تطابقه.","few":"تعرّف Verify على {n} قيم. اختر الملف الآن لترى أيها تطابقه.","many":"تعرّف Verify على {n} قيمة. اختر الملف الآن لترى أيها تطابقه.","other":"تعرّف Verify على {n} قيمة. اختر الملف الآن لترى أيها تطابقه."},"list":{"zero":"لا تضمّ هذه القائمة أي ملف. اختر قائمة أخرى.","one":"في القائمة قيمة ملف واحد. اختر الآن الملفات التي تريد فحصها.","two":"في القائمة قيمتا ملفين. اختر الآن الملفات التي تريد فحصها.","few":"في القائمة قيم {n} ملفات. اختر الآن الملفات التي تريد فحصها.","many":"في القائمة قيم {n} ملفًا. اختر الآن الملفات التي تريد فحصها.","other":"في القائمة قيم {n} ملف. اختر الآن الملفات التي تريد فحصها."},"asFile":"فتح كملف","signed":"هذه القائمة موقَّعة بتوقيع PGP. يقارن Verify القيم، لكنه لا يتحقّق من التوقيع.","damaged":"بعض القيم في هذه القائمة ناقصة. احصل على القائمة من صفحة الناشر مرة أخرى.","broken":"هذا الرابط ناقص أو تالف. انسخه كاملًا من جديد أو اطلب من المُرسِل أن يرسله مرة أخرى.","report":"هذه النسخة من التقرير ناقصة أو معدَّلة. اختر ملف التقرير الأصلي أو استخدم القيمة التي نشرها الناشر.","refused":"لا يتّضح من هذا النص ما هي القيمة الصحيحة. انسخ القيمة من صفحة الناشر.","digits":{"zero":"لا خانات في هذه القيمة. تتكوّن قيمة SHA-256 من 64 خانة. انسخ القيمة كاملة من جديد.","one":"في هذه القيمة خانة واحدة. تتكوّن قيمة SHA-256 من 64 خانة. انسخ القيمة كاملة من جديد.","two":"في هذه القيمة خانتان. تتكوّن قيمة SHA-256 من 64 خانة. انسخ القيمة كاملة من جديد.","few":"في هذه القيمة {n} خانات. تتكوّن قيمة SHA-256 من 64 خانة. انسخ القيمة كاملة من جديد.","many":"في هذه القيمة {n} خانة. تتكوّن قيمة SHA-256 من 64 خانة. انسخ القيمة كاملة من جديد.","other":"في هذه القيمة {n} خانة. تتكوّن قيمة SHA-256 من 64 خانة. انسخ القيمة كاملة من جديد."},"algorithm":"لا يستطيع Verify حساب {algorithm}. إذا نشر الناشر قيمة SHA-256 أو SHA-512 أيضًا، فألصقها بدلًا من هذه القيمة.","unknown":"لا توجد في هذا النص قيمة للمقارنة. انسخ سلسلة الأرقام والحروف كاملة من صفحة الناشر. تتكوّن قيمة SHA-256 من 64 خانة.","help":"سلسلة طويلة من الأرقام والحروف بجانب رابط التنزيل، وغالبًا يُكتب بجانبها SHA-256. إن لم تجدها، فاترك هذا الحقل فارغًا.","slot":"ملفك"},"compare":{"first":"اختر النسخة الأقدم والنسخة الأحدث. تبدأ المقارنة فور اختيارهما.","before":"اختر الآن النسخة الأقدم.","after":"اختر الآن النسخة الأحدث.","lines":{"zero":"لا أسطر","one":"سطر واحد","two":"سطران","few":"{n} أسطر","many":"{n} سطرًا","other":"{n} سطر"}},"progress":{"reading":"تجري قراءة «{name}»","opening":"تجري قراءة الملفات","left":"الوقت المتبقي: {time} تقريبًا","page":"الصفحة {n} من {total}","files":"الملفات المكتملة: {n} من {total}"},"messages":{"unreadable":"تعذّرت قراءة «⁨{name}⁩». ربما نُقل الملف أو حُذف، أو لم يُنزَّل من السحابة بعد.","unreadableAny":"تعذّرت قراءة الملفات. حاول اختيارها من جديد.","versions":"تعذّر إكمال المقارنة. أعد تحميل الصفحة وحاول من جديد.","kept":"نتيجتك السابقة ما زالت هنا.","retry":"إعادة المحاولة","cancelled":"تم الإلغاء.","busy":"ما زال هناك فحص جارٍ. انتظر حتى ينتهي، أو أوقفه أولًا.","aside":"لم يُستخدم الملف «{name}» لأنك أدخلت قيمة من قبل.","asideList":"لم يُستخدم الملف «{name}» لأنك أدخلت قائمة أخرى من قبل.","useList":"المقارنة بهذه القائمة","emptyFolder":"لا توجد في هذا المجلد ملفات يمكن قراءتها.","tooMany":"يوجد هنا أكثر من 10,000 ملف. اختر مجلدًا أصغر.","noFolders":"لا يتيح هذا المتصفح اختيار المجلدات. افتح المجلد واختر كل الملفات التي فيه.","folders":"تعذّرت مقارنة المجلدين. يجب أن يحتوي كل منهما، خارج ‎.git وnode_modules، على ملف واحد على الأقل.","foldersLimit":"الحد الأقصى لمقارنة المجلدات ‎512 MiB و10,000 ملف في المجموع. للمجلدات الأكبر، أنشئ قائمة SHA-256 من تبويب «التحقّق».","duplicate":"في إحدى النسختين ملفان بالاسم نفسه. أزل أحدهما وأعد المحاولة.","git":"لا يبدو هذا من مخرجات الأمر المعروض هنا. نفِّذ الأمر في مجلد مشروعك، ثم ألصق هنا كل ما يظهر.","gitLimit":"مخرجات Git كبيرة جدًا. الحد الأقصى ‎8 MiB و10,000 مسار.","gitEmpty":"ألصق مخرجات Git أولًا. إذا لم يُظهر الأمر أي شيء، فلا توجد تغييرات.","textLimit":"النص طويل جدًا. الحد الأقصى ‎1 MiB في كل جانب.","textEmpty":"ألصق نصًا في كلا الجانبين.","example":"تعذّر فتح المثال. تحقّق من اتصالك بالإنترنت وأعد المحاولة.","ready":"النتيجة جاهزة."},"drop":{"open":"أفلته لترى ختمه","check":"أفلته لمقارنته بالقيمة المتوقعة","list":"أفلتها لمقارنتها بالقائمة","fresh":"فتحه وحده","against":"مقارنته بالملف {name}","both":"أفلتهما للمقارنة بينهما"},"examples":{"label":"مثال","title":"اختر مثالًا","copyLink":"نسخ رابط المثال","kinds":{"verify":["ملف منزَّل من الإنترنت","هل هو حقًا ملف الناشر؟"],"compare":["عرضا سعر (PDF)","كيف تغيّر السعر وموعد التسليم؟"],"error":["ملف JSON فيه خطأ","في أي سطر يقع الخطأ؟"],"list":["قائمة ملفات","أي الملفات الثلاثة تغيّر؟"],"fields":["طلبا شراء (JSON)","أي الحقول مختلفة؟"],"git":["تغييرات Git","أي الملفات تحتاج إلى مراجعة قبل إنشاء commit؟"]},"invoice":{"file":"فاتورة","title":"فاتورة رقم 045","fee":["الإجمالي","USD 48,000.00","USD 58,000.00"],"rows":[["التاريخ","12 مارس 2027"],["تاريخ الاستحقاق","11 أبريل 2027"],["البيان","تصميم الكتالوج"]]},"quote":{"file":"Quote","title":"Quote 024","scope":"Scope","work":"Catalogue design","fee":["Project fee:","$48,000.00","$56,000.00"],"currency":"Currency: USD","date":["Delivery:","12 March 2027","19 March 2027"],"delivery":"Deliverables: PDF, SVG","lines":["Colour and typography","Digital proof included","Reference: 024"],"removed":"Shipping included","added":"One extra revision included"},"list":{"same":[["contract.txt","عقد رقم 024","تاريخ البدء: 12 مارس 2027"],["notes.txt","اعتُمدت البروفة الرقمية."]],"changed":["prices.csv","البند;المبلغ","الكتالوج;48000","الشحن;1200","الشحن;1500"]}},"report":{"back":"العودة إلى النتيجة السابقة","open":"عرض النتيجة","list":"العودة إلى القائمة","another":"فحص جديد","save":"حفظ التقرير","txt":"التقرير بصيغة TXT","json":"التقرير بصيغة JSON","print":"طباعة أو حفظ بصيغة PDF","svg":"الختم بصيغة SVG","png":"الختم بصيغة PNG","sealOf":"ختم الملف ⁨{name}⁩","created":"تاريخ الإنشاء: {date}"},"file":{"title":"تقرير الملف","name":"الملف","size":"الحجم","format":"النوع","text":"نص بترميز {encoding}‏","assumed":"هذا النص غير محفوظ بترميز UTF-8، لذلك قُرئ بترميز {encoding}. قد تظهر بعض الحروف خطأً.","unknown":"ملف غير نصي","lines":"الأسطر","noLines":"ليس نصًا","pages":"الصفحات","page":"الصفحة {n}","perPage":"الأسطر في كل صفحة","json":"JSON","jsonStates":{"valid":"صالح","invalid":"غير صالح","not_json":"ليس JSON","depth_limit":"تداخل عميق جدًا","size_limit":"لم يُفحص"},"types":["كائن","مصفوفة","سلسلة نصية","عدد","قيمة منطقية","null"],"position":"السطر {line}، العمود {column}","fix":"{place}. {hint}","coverage":"الصفحات التي فيها نص: {n} من {total}.","largeText":"هذا الملف أكبر من ‎64 MiB. عُدّت أسطره، لكن لم تُفحص صياغة JSON ولا علامات التعارض.","largePdf":"ملف PDF هذا أكبر من ‎64 MiB. حُسبت قيمة SHA-256، لكن لم تُعدّ أسطره.","pdf":{"ok":"عدد الأسطر تقريبي، ولا يشمل النصوص داخل الصور.","no_text":["لا يوجد نص","لا يحتوي ملف PDF هذا على نص مقروء. يجب أولًا تحويل الصفحات الممسوحة ضوئيًا إلى نص (OCR)."],"locked":["محمي بكلمة مرور","لعدّ الأسطر، اختر نسخة من الملف بلا كلمة مرور."],"limit":["كبير جدًا","ملف PDF هذا أكبر من أن يُقرأ كاملًا. سيكون عدد الأسطر ناقصًا، لذلك لا يُعرض."],"unreadable":["تعذّرت القراءة","تعذّرت قراءة نص ملف PDF هذا. ربما كان الملف تالفًا. جرِّب نسخة أخرى."],"unavailable":["غير متاح","تعذّر تشغيل قارئ PDF. أعد تحميل الصفحة وحاول من جديد."]},"findings":{"empty":["الملف فارغ","إذا كان ينبغي أن يكون فيه محتوى، فربما انقطع التنزيل أو لم يُحفظ الملف جيدًا."],"signature":["امتداد الملف لا يناسب محتواه","إذا كنت نزّلت الملف، فنزِّله من جديد. وإذا كنت حفظته بنفسك، فاحفظه من جديد بالصيغة الصحيحة."],"json":["ملف JSON غير صالح","راجع صياغة JSON في الملف."],"conflict":["قد يحتوي هذا الملف على تعارض دمج لم يُحلّ","ابحث عن الأسطر التي تبدأ بالعلامة ⁦\u003c\u003c\u003c\u003c\u003c\u003c\u003c⁩ أو ⁦=======⁩ أو ⁦>>>>>>>⁩. أبقِ النص الذي تريده، واحذف هذه الأسطر."],"sensitive":["قد يحتوي الملف على بيانات سرية","لا تشارك ملفات فيها مفاتيح خاصة أو كلمات مرور."]},"hints":{"trailing_comma":"احذف هذه الفاصلة. لا يسمح JSON بفاصلة قبل قوس الإغلاق.","object_key":"ضع اسم الحقل بين علامتَي اقتباس مزدوجتين.","colon":"ضع نقطتين رأسيتين بين اسم الحقل وقيمته.","separator":"تنقص هنا فاصلة أو قوس إغلاق.","string":"علامة الاقتباس الختامية ناقصة، أو في النص محرف خاص مكتوب خطأً.","trailing_content":"يوجد نص بعد نهاية البيانات. يحتوي ملف JSON على قيمة واحدة فقط، فإذا كانت لديك سجلات متعددة، فضعها في مصفوفة.","value":"يجب أن تكون هنا قيمة JSON صالحة: نص بين علامتَي اقتباس مزدوجتين، أو رقم، أو true أو false أو null.","comment":"لا يسمح JSON بالتعليقات. احذف هذا التعليق.","quotes":"استخدم هنا علامة الاقتباس المزدوجة المستقيمة (\").","invisible":"يوجد هنا محرف غير مرئي لا يسمح به JSON. احذفه.","extra_comma":"احذف هذه الفاصلة.","cut":"ينتهي الملف هنا، لكن البيانات غير مكتملة. ينقص قوس إغلاق أو علامة اقتباس، أو انقطع الملف قبل نهايته."},"pasted":"يعيد المتصفح حفظ الصورة عند لصقها. لذلك قد تختلف هذه القيمة عن قيمة الملف الأصلي. اختر الملف نفسه لتتأكّد.","compare":"مقارنة بملف آخر","link":"نسخ رابط التحقّق","linkNote":"انسخ الرابط وأرسله مع الملف. من يفتح الرابط يستطيع أن يتأكّد من أنه تلقّى هذا الملف بالضبط. يحتوي الرابط على اسم الملف وحجمه وقيمة SHA-256، ولا يحتوي على الملف نفسه.","alone":"لتعرف هل تغيّر هذا الملف، ألصق أدناه القيمة من صفحة التنزيل، أو قارنه بملف آخر.","later":"وإن أردت فحصه مرة أخرى لاحقًا، فاحفظ التقرير بصيغة TXT، ثم اختر الملف والتقرير معًا.","notice":"يدلّ التطابق على أن الملف لم يتغيّر. ولا يدلّ على أنه آمن."},"check":{"label":"القيمة المتوقعة","field":"ألصق القيمة من صفحة التنزيل","actual":"قيمة هذا الملف","forget":"إزالة القيمة المتوقعة","fromLink":"جاءت هذه القيمة من الرابط.","fromList":"جاءت هذه القيمة من «⁨{name}⁩».","computing":"يجري حساب {algorithm}","trying":"لا تطابق مع {algorithm}. تجري الآن تجربة {others}","match":"الملف مطابق","matchText":"ملفك مطابق تمامًا للملف الذي حُسبت منه هذه القيمة.","unchanged":"لم يتغيّر ملفك منذ حفظ التقرير.","weakMatch":"قيمة {algorithm} لهذا الملف هي نفسها القيمة التي أدخلتها.","trust":"الثقة بهذه النتيجة على قدر الثقة بمصدر القيمة.","renamed":"محتواه مطابق لمحتوى «{name}» في القائمة. الاسم وحده مختلف.","several":{"zero":"لا تخصّ هذا الملف أي قيمة مما ألصقته.","one":"القيمة التي ألصقتها تخصّ هذا الملف.","two":"إحدى القيمتين اللتين ألصقتهما تخصّ هذا الملف. وهذا يكفي.","few":"ألصقت {n} قيم، وواحدة منها تخصّ هذا الملف. وهذا يكفي.","many":"ألصقت {n} قيمة، وواحدة منها تخصّ هذا الملف. وهذا يكفي.","other":"ألصقت {n} قيمة، وواحدة منها تخصّ هذا الملف. وهذا يكفي."},"none":{"zero":"لا تخصّ هذا الملف أي قيمة مما ألصقته.","one":"القيمة التي ألصقتها لا تخصّ هذا الملف.","two":"القيمتان اللتان ألصقتهما لا تخصّان هذا الملف.","few":"ألصقت {n} قيم، ولا تخصّ أي منها هذا الملف.","many":"ألصقت {n} قيمة، ولا تخصّ أي منها هذا الملف.","other":"ألصقت {n} قيمة، ولا تخصّ أي منها هذا الملف."},"weak":"تكشف {algorithm} التلف العرضي، لكنها قد لا تكشف تغييرًا متعمَّدًا. إذا نشر الناشر قيمة SHA-256 أيضًا، فاستخدم تلك القيمة.","mismatch":"الملف غير مطابق","mismatchText":"ملفك ليس الملف الذي حُسبت منه هذه القيمة. لا تفتحه الآن.","linkText":"الملف الذي اخترته ليس الملف الذي أُنشئ له هذا الرابط. لا تفتحه الآن.","changed":"تغيّر ملفك أو تلف بعد حفظ التقرير. إن لم تغيّره بنفسك، فلا تفتحه. نزِّله من جديد أو استعِده من نسخة احتياطية.","listChanged":"تغيّر ملفك أو تلف بعد إنشاء القائمة. إن لم تغيّره بنفسك، فلا تفتحه. نزِّله من جديد أو استعِده من نسخة احتياطية.","otherFile":"حُفظ التقرير للملف «{name}». أما ملفك فمحتواه مختلف.","listFor":"هذه القيمة في القائمة هي قيمة الملف «{name}». تأكّد من أنك اخترت الملف الصحيح.","notCompared":"لم يُقارَن ملفك بعد.","steps":["تأكّد من أنك نسخت القيمة الصحيحة. لكل إصدار ولكل نظام (Windows وMac وLinux) قيمة خاصة به.","نزِّل الملف من جديد واختره هنا. لا حاجة إلى لصق القيمة مرة أخرى.","إن بقي غير مطابق، فلا تفتحه، واسأل الناشر."],"linkSteps":["أُنشئ الرابط للملف «{name}». تأكّد من أنك اخترت الملف الصحيح.","نزِّل الملف من جديد واختره هنا.","إن بقي غير مطابق، فاسأل من أرسل إليك الرابط."],"near":{"zero":"لا تختلف أي خانة، فالقيمتان متطابقتان.","one":"تختلف خانة واحدة فقط. الأرجح أن القيمة المتوقعة كُتبت خطأً. لو كان الملف مختلفًا، لاختلفت كل الخانات تقريبًا.","two":"تختلف خانتان فقط. الأرجح أن القيمة المتوقعة كُتبت خطأً. لو كان الملف مختلفًا، لاختلفت كل الخانات تقريبًا.","few":"تختلف {n} خانات فقط. الأرجح أن القيمة المتوقعة كُتبت خطأً. لو كان الملف مختلفًا، لاختلفت كل الخانات تقريبًا.","many":"تختلف {n} خانة فقط. الأرجح أن القيمة المتوقعة كُتبت خطأً. لو كان الملف مختلفًا، لاختلفت كل الخانات تقريبًا.","other":"تختلف {n} خانة فقط. الأرجح أن القيمة المتوقعة كُتبت خطأً. لو كان الملف مختلفًا، لاختلفت كل الخانات تقريبًا."},"size":"حجم الملف {actual}، لكن يجب أن يكون {expected}.","short":"ربما توقّف التنزيل قبل أن يكتمل.","unlisted":"الملف ليس في القائمة","unlistedText":"الملف «{name}» غير مذكور في القائمة، وليس فيها ملف بالمحتوى نفسه.","damaged":"القيمة في القائمة ناقصة","again":"اختيار الملف بعد إعادة تنزيله","other":"اختيار ملف آخر","repaste":"لصق القيمة من جديد","otherList":"اختيار قائمة أخرى"},"versions":{"before":"الأقدم","after":"الأحدث","identical":"الملفان متطابقان","identicalText":"قد يختلف الاسم أو التاريخ، لكن المحتوى واحد.","different":"الملفان مختلفان","found":{"zero":"لا فروق","one":"فرق واحد","two":"فرقان اثنان","few":"{n} فروق","many":"{n} فرقًا","other":"{n} فرق"},"sameData":"البيانات نفسها، والملفان مختلفان","sameText":"النص نفسه، والملفان مختلفان","samePdf":"النص المقروء نفسه، والملفان مختلفان","invisible":"كل الأسطر متطابقة. لا يُرى الفرق بالعين، فهو مثلًا في نهايات الأسطر أو في ترميز النص.","onlyEndings":"كل الأسطر متطابقة. لا تختلف إلا نهايات الأسطر، وهي لا تُرى: كانت {before} وأصبحت {after}. يحدث هذا كثيرًا عند نقل ملف من Windows إلى Mac أو العكس.","onlyMoved":"تغيّر الترتيب فقط، أما المحتوى فهو نفسه.","endings":"نهايات الأسطر مختلفة: كانت {before} وأصبحت {after}.","pages":"عدد الصفحات مختلف: كان {before} وأصبح {after}.","blank":"سطر فارغ","hidden":"العلامة ␣ تمثّل مسافة. والعلامة ‎\\u{…}‎ هي رمز محرف لا يُرى أو يشبه محرفًا آخر.","rest":"ابتداءً من الرقم {n}، نُسخت النصوص فقط. أما فروق المبالغ والتواريخ ورموز المحارف فتجدها في الصفحة.","cut":"هذا النص طويل جدًا، فلا تظهر هنا كل التغييرات. ينسخ زر «نسخ الفروق» النصين الأقدم والأحدث كاملين.","swap":"تبديل الجانبين","instead":"إنشاء قائمة SHA-256 للملفين","another":"مقارنة جديدة","copy":"نسخ الفروق","reasons":{"empty":"الملف «{name}» فارغ (0 بايت). نزّله من جديد أو اطلب من المُرسِل أن يرسله مرة أخرى.","limit":"الملفان أكبر من أن يُقارنا سطرًا بسطر. الحد الأقصى لكل نسخة ‎8 MiB من النص و100,000 سطر.","mixed":"صيغتا الملفين مختلفتان، فلا يمكن مقارنتهما سطرًا بسطر. احفظ الملفين بصيغة واحدة، مثل PDF، ثم حاول مرة أخرى.","binary":"هذان الملفان ليسا نصيين، لذلك قورنت بايتاتهما.","oneBinary":"أحد الملفين ليس نصيًا، لذلك قورنت البايتات.","partial":"بعض الأجزاء بلا نص مقروء. تقتصر النتيجة على الأجزاء الأخرى.","repeated":"في ملف JSON عدة حقول بالاسم نفسه، لذلك قورنت أسطره بدلًا من حقوله.","raw":"ملف JSON هذا كبير جدًا ولا يمكن مقارنته حقلًا بحقل، لذلك قورنت أسطره."},"unread":{"locked":["الملف «{name}» محمي بكلمة مرور. احفظ نسخة منه بلا كلمة مرور، ثم أعد المقارنة.","الملفان محميان بكلمة مرور. احفظ من كل منهما نسخة بلا كلمة مرور، ثم أعد المقارنة."],"old":["الملف «{name}» ليس بصيغة {format} الحالية. احفظه بصيغة ‎{ending}، ثم أعد المقارنة.","الملفان ليسا بصيغة {format} الحالية. احفظهما بصيغة ‎{ending}، ثم أعد المقارنة."],"no_text":["لا يحتوي الملف «{name}» على نص مقروء. يجب أولًا تحويل الصفحات الممسوحة ضوئيًا إلى نص (OCR).","لا يحتوي أي من الملفين على نص مقروء. يجب أولًا تحويل الصفحات الممسوحة ضوئيًا إلى نص (OCR)."],"unreadable":["تعذّرت قراءة نص الملف «{name}». ربما كان الملف تالفًا. جرِّب نسخة أخرى.","تعذّرت قراءة نص الملفين. ربما كانا تالفين. جرِّب نسختين أخريين."],"limit":["الملف «{name}» كبير جدًا. الحد الأقصى ‎64 MiB و1,000 صفحة و25 ثانية للقراءة.","ملفا PDF كبيران جدًا. الحد الأقصى لكل منهما ‎64 MiB و1,000 صفحة و25 ثانية للقراءة."],"large":["الملف «{name}» كبير جدًا. الحد الأقصى ‎64 MiB، للملف نفسه ولمحتواه بعد فك الضغط.","الملفان كبيران جدًا. الحد الأقصى لكل منهما ‎64 MiB، للملف نفسه ولمحتواه بعد فك الضغط."]},"covers":{"pdf":"تشمل المقارنة النص وحقول النماذج والتعليقات والروابط والمرفقات. ولا تشمل الصور ولا الصفحات الممسوحة ضوئيًا ولا تنسيق الصفحات ولا التوقيعات. ومواضع الأسطر تقريبية.","word":"تشمل المقارنة النص والجداول والتعليقات والروابط والحواشي ورأس الصفحة وتذييلها. ولا تشمل الصور ولا التنسيق ولا الترقيم التلقائي. وتُعامل التغييرات المتعقَّبة كأنها مقبولة.","excel":"تشمل المقارنة قيم الخلايا ومربعات النص والتعليقات والروابط ورأس الصفحة وتذييلها. ولا تشمل المعادلات ولا التنسيق ولا الصور ولا المخططات.","powerpoint":"تشمل المقارنة نص الشرائح والروابط وملاحظات المحاضر. ولا تشمل الصور ولا المخططات ولا التعليقات ولا التخطيط.","json":"لا يُعدّ ترتيب الحقول ولا المسافات ولا صيغ الهروب (⁦\\u0061 = a⁩) فروقًا، أما ترتيب عناصر المصفوفة فيُعدّ فرقًا."},"approximate":"أرقام الصفحات تقريبية.","line":"السطر {n}","paragraph":"الفقرة {n}","row":"الصف {n}","slide":"الشريحة {n}","notes":{"comment":"تعليق","link":"رابط","attachment":"مرفق","struck":"نص مشطوب","header":"رأس الصفحة","footer":"تذييل الصفحة","footnote":"حاشية سفلية","speaker":"ملاحظات المحاضر","sheet":"اسم ورقة العمل","box":"مربع نص"},"kinds":{"changed":"معدَّل","added":"مضاف","removed":"محذوف","moved":"منقول"},"filters":{"changed":"المعدَّلة","added":"المضافة","removed":"المحذوفة","moved":"المنقولة"},"absent":{"before":"غير موجود في النسخة الأقدم","after":"غير موجود في النسخة الأحدث"},"elsewhere":{"before":"النص نفسه موجود في موضع آخر من النسخة الأقدم: {place}","after":"النص نفسه موجود في موضع آخر من النسخة الأحدث: {place}"},"movedTo":"نُقل إلى","search":"البحث في الفروق","digests":"قيم SHA-256","bytes":{"title":"أين تقع الفروق في الملف؟","busy":"تجري مقارنة البايتات","cut":"الملف الأحدث هو بداية الملف الأقدم فقط: يتطابق أول {start}، وينقص آخر {removed}. ربما توقّف النسخ قبل أن يكتمل.","appended":"بقي محتوى الملف الأقدم كاملًا، وأُضيف إلى نهايته {added}.","aligned":{"zero":"الحجم نفسه، ولا يختلف أي بايت. الموضع: {at} (الإزاحة {offset}).","one":"الحجم نفسه، ويختلف بايت واحد فقط: البايت {at} (الإزاحة {offset}).","two":"الحجم نفسه، ويختلف بايتان. الأول هو البايت {at} (الإزاحة {offset}).","few":"الحجم نفسه، وتختلف {n} بايتات. الأول هو البايت {at} (الإزاحة {offset}).","many":"الحجم نفسه، ويختلف {n} بايتًا. الأول هو البايت {at} (الإزاحة {offset}).","other":"الحجم نفسه، ويختلف {n} بايت. الأول هو البايت {at} (الإزاحة {offset})."},"middle":"لم يتغيّر أول {start} ولا آخر {end}. أما ما بينهما فتغيّر: كان {removed} وأصبح {added}.","apart":"يختلف الملفان في البداية وفي النهاية.","start":"تتطابق البداية فقط ({start}). وتغيّر الباقي: كان {removed} وأصبح {added}.","end":"تتطابق النهاية فقط ({end}). وتغيّر الباقي: كان {removed} وأصبح {added}."},"notice":"يبيّن التقرير المحفوظ عدد الفروق، ولا يبيّن ما هي. ويتضمّن أسماء الملفات وأحجامها وقيم SHA-256، ولا يتضمّن أي نص من الملفات.","noticePlain":"يتضمّن التقرير المحفوظ أسماء الملفات وأحجامها وقيم SHA-256، ولا يتضمّن أي نص من الملفات."},"list":{"made":{"zero":"قائمة SHA-256 فارغة","one":"قائمة SHA-256 تضمّ ملفًا واحدًا","two":"قائمة SHA-256 تضمّ ملفين","few":"قائمة SHA-256 تضمّ {n} ملفات","many":"قائمة SHA-256 تضمّ {n} ملفًا","other":"قائمة SHA-256 تضمّ {n} ملف"},"own":"قيمة SHA-256 للقائمة","ownText":"احفظ هذه القيمة في مكان آخر. ستبيّن لك لاحقًا هل تغيّرت القائمة نفسها.","madeText":"احفظ القائمة، وهي ملف صغير اسمه SHA256SUMS، بجانب ملفاتك. اختر الملفات مع القائمة لاحقًا لترى أيها تغيّر.","wrong":"الملف غير المطابق تغيّر أو تلف بعد إنشاء القائمة. إن لم تغيّره بنفسك، فلا تفتحه. نزِّله من جديد أو استعِده من نسخة احتياطية.","stop":"إيقاف","resume":"متابعة","stopped":{"zero":"أُوقف الفحص قبل أن يكتمل أي ملف.","one":"أُوقف الفحص. اكتمل ملف واحد.","two":"أُوقف الفحص. اكتمل ملفان.","few":"أُوقف الفحص. اكتملت {n} ملفات.","many":"أُوقف الفحص. اكتمل {n} ملفًا.","other":"أُوقف الفحص. اكتمل {n} ملف."},"allMatch":{"zero":"لا ملفات مطابقة","one":"الملف مطابق للقائمة","two":"الملفان مطابقان للقائمة","few":"كل الملفات مطابقة","many":"كل الملفات مطابقة","other":"كل الملفات مطابقة"},"matching":{"zero":"لا ملفات مطابقة","one":"ملف واحد مطابق","two":"ملفان مطابقان","few":"{n} ملفات مطابقة","many":"{n} ملفًا مطابقًا","other":"{n} ملف مطابق"},"rest":{"zero":"لا ملفات أخرى في القائمة.","one":"في القائمة ملف آخر لم تختره، فلم يُفحص.","two":"في القائمة ملفان آخران لم تخترهما، فلم يُفحصا.","few":"في القائمة {n} ملفات أخرى لم تخترها، فلم تُفحص.","many":"في القائمة {n} ملفًا آخر لم تخترها، فلم تُفحص.","other":"في القائمة {n} ملف آخر لم تخترها، فلم تُفحص."},"restNamed":{"zero":"{names} مذكورة في القائمة، لكنك لم تخترها، فلم تُفحص.","one":"{names} مذكور في القائمة، لكنك لم تختره، فلم يُفحص.","two":"{names} مذكوران في القائمة، لكنك لم تخترهما، فلم يُفحصا.","few":"{names} مذكورة في القائمة، لكنك لم تخترها، فلم تُفحص.","many":"{names} مذكورة في القائمة، لكنك لم تخترها، فلم تُفحص.","other":"{names} مذكورة في القائمة، لكنك لم تخترها، فلم تُفحص."},"problems":{"mismatch":{"zero":"لا ملفات غير مطابقة","one":"ملف واحد غير مطابق","two":"ملفان غير مطابقين","few":"{n} ملفات غير مطابقة","many":"{n} ملفًا غير مطابق","other":"{n} ملف غير مطابق"},"missing":{"zero":"لا ملفات مفقودة","one":"ملف واحد مفقود","two":"ملفان مفقودان","few":"{n} ملفات مفقودة","many":"{n} ملفًا مفقودًا","other":"{n} ملف مفقود"},"unreadable":{"zero":"لا ملفات تعذّرت قراءتها","one":"ملف واحد تعذّرت قراءته","two":"ملفان تعذّرت قراءتهما","few":"{n} ملفات تعذّرت قراءتها","many":"{n} ملفًا تعذّرت قراءتها","other":"{n} ملف تعذّرت قراءتها"},"damaged":{"zero":"لا قيم ناقصة","one":"قيمة واحدة ناقصة","two":"قيمتان ناقصتان","few":"{n} قيم ناقصة","many":"{n} قيمة ناقصة","other":"{n} قيمة ناقصة"},"not_listed":{"zero":"كل الملفات في القائمة","one":"ملف واحد ليس في القائمة","two":"ملفان ليسا في القائمة","few":"{n} ملفات ليست في القائمة","many":"{n} ملفًا ليس في القائمة","other":"{n} ملف ليس في القائمة"}},"found":"الملف المطابق هو «{name}»","notFound":{"zero":"لا ملفات للمقارنة","one":"هذا الملف غير مطابق","two":"كلا الملفين غير مطابق","few":"لا ملف مطابق بين {n} ملفات","many":"لا ملف مطابق بين {n} ملفًا","other":"لا ملف مطابق بين {n} ملف"},"against":"مرجع المقارنة: «⁨{name}⁩».","pasted":"مرجع المقارنة: القائمة التي ألصقتها.","total":"{files}. الحجم الإجمالي: {size}.","states":{"match":"مطابق","mismatch":"غير مطابق","damaged":"قيمة ناقصة","missing":"مفقود","not_listed":"ليس في القائمة","unreadable":"تعذّرت قراءته","waiting":"في الانتظار"},"renamed":"اسمه في القائمة «{name}»","save":"حفظ القائمة","again":"اختيار الملفات من جديد","compare":"مقارنة هذين الملفين","earlier":"مقارنة بقائمة سابقة","notice":"تسجّل القائمة قيمة SHA-256 لكل ملف كما هو الآن. ولا تدلّ على أن الملفات آمنة.","noticeChecked":"«مطابق» تعني أن الملف هو نفسه المذكور في القائمة. تأكّد من أن القائمة من مصدر تثق به."},"changes":{"titles":{"files":"فروق الملفات","folder":"فروق المجلدين","git":"حالة Git"},"found":{"zero":"لا ملفات مختلفة","one":"يختلف ملف واحد","two":"يختلف ملفان","few":"تختلف {n} ملفات","many":"يختلف {n} ملفًا","other":"يختلف {n} ملف"},"uncommitted":{"zero":"لا ملفات خارج commit","one":"ملف واحد لم يدخل في commit بعد","two":"ملفان لم يدخلا في commit بعد","few":"{n} ملفات لم تدخل في commit بعد","many":"{n} ملفًا لم يدخل في commit بعد","other":"{n} ملف لم يدخل في commit بعد"},"none":{"git":"لا تغييرات في هذه المخرجات","files":"لا فروق على الإطلاق","contents":"المحتوى متطابق"},"places":{"zero":"لم يتغيّر اسم أي ملف أو مكانه.","one":"تغيّر اسم ملف واحد أو مكانه فقط.","two":"تغيّر اسم ملفين أو مكانهما فقط.","few":"تغيّرت أسماء {n} ملفات أو أماكنها فقط.","many":"تغيّرت أسماء {n} ملفًا أو أماكنها فقط.","other":"تغيّرت أسماء {n} ملف أو أماكنها فقط."},"kinds":{"untracked":["غير متتبَّع","غير المتتبَّعة"],"conflict":["فيه تعارض","المتعارضة"],"renamed":["معاد تسميته","المعاد تسميتها"]},"staged":["مجهَّز","مجهَّز جزئيًا"],"uncertain":"غير مؤكد","filtered":"الملفات الموسومة «غير مؤكد» قد لا تكون تغيّرت. فهي تمر عبر مرشّح في Git مثل Git LFS، ولا يشغّل Verify أي مرشّح. إن كنت تثق بالمشروع، فنفّذ الأمر «git status». فهو لا يعرض إلا الملفات التي تغيّرت فعلًا.","renames":"الملف الذي تغيّر اسمه يظهر مرتين: «{removed}» باسمه القديم، و«{added}» باسمه الجديد.","was":"سابقًا: {name}","noFindings":"لا شيء هنا يحتاج إلى عناية خاصة.","only":{"staged":"تظهر هنا التغييرات المجهَّزة والتعارضات فقط.","working":"تظهر هنا التغييرات التي لم تجهّزها بعد والتعارضات فقط."},"suggestions":"ما يستحقّ النظر","search":"البحث في مسارات الملفات","lines":"عرض الأسطر المعدَّلة","notice":"تستند الملاحظات إلى مسارات الملفات فقط. ولا تبيّن هل المحتوى صحيح أو آمن.","noticeGit":"لم تُشغَّل أي اختبارات، ولم تُفحص صحة الشيفرة ولا أمانها. راجع مسارات الملفات قبل أن تشارك التقرير.","findings":{"conflict":["يوجد تعارض دمج","يجب حلّ التعارض قبل إنشاء commit جديد."],"test_removed":["حُذف ملف اختبار أو تغيّر اسمه","إن غيّرت اسمه فقط، فلا حاجة إلى فعل شيء. وإن حذفته، فتأكّد من أن هذا الاختبار لم يعد لازمًا."],"sensitive":["ملفات قد تحتوي على بيانات سرية","راجع ما فيها من كلمات مرور ومفاتيح وإعدادات وصول قبل أن تشارك الملفات."],"manifest":["تغيّر ملف التبعيات","إذا أُضيفت حزم، فراجعها وراجع تراخيصها."],"lock_only":["تغيّر ملف القفل دون قائمة الحزم","أما الملف الذي يضمّ قائمة حزمك فلم يتغيّر. ابحث عن سبب تغيّر ملف القفل."],"no_test_change":["تغيّرت الشيفرة ولم تتغيّر الاختبارات","شغِّل الاختبارات المعنية، وانظر هل يلزم اختبار جديد."],"partial":["ملفات مجهَّزة جزئيًا فقط","لا يدخل في commit إلا الجزء المجهَّز. تأكّد من أن هذا ما تريده."],"test_changed":["تغيّر ملف اختبار","راجع الاختبار المعدَّل وشغِّله."],"untracked":["ملفات جديدة لا يتتبّعها Git","قرِّر أيها تضيف وأيها تتجاهل."]}}}</script>
   </body>
 </html>

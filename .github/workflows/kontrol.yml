@@ -2,26 +2,17 @@ name: Verify 2.0 kontrol
 on: { push: { branches: ["kontrol/verify-2-test"] } }
 permissions: { contents: read }
 jobs:
-  python:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          git --version; nproc
-          python3 -B kontrol/parca.py
-  modul:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: node src/build.mjs --check && node --test tests/*.test.mjs tests/browser-engine.test.cjs
   neden:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
+    strategy: { fail-fast: false, matrix: { mod: [duz, duz+chrome, nogl, no3d, nogpu, eski, eski+chrome] } }
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm install --no-save playwright && npx playwright install --with-deps chromium webkit
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - if: startsWith(matrix.mod, 'eski')
+        run: git fetch -q origin main && git checkout -q origin/main -- site
       - run: node kontrol/neden.cjs
+        env: { MOD: "${{ matrix.mod }}" }

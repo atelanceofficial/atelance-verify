@@ -1,24 +1,25 @@
-const pw = require("playwright"), { serve } = require("../tests/site-server.cjs");
-const strip = process.env.STRIP;
+const pw = require("playwright"), path = require("path"), { serve } = require("../tests/site-server.cjs");
+const [mode, channel] = (process.env.MOD || "duz").split("+");
 (async () => {
+  const args = mode === "no3d" ? ["--disable-3d-apis"] : mode === "nogpu" ? ["--disable-gpu"] : [];
   const server = await serve();
-  const runs = [["chromium", {}, null], ["chromium", { args: ["--disable-3d-apis"] }, null], ["chromium", {}, "connection-allowlist"], ["chromium", {}, "sw"], ["chromium", { channel: "chrome" }, null], ["webkit", {}, null]];
-  for (const [engine, opts, without] of runs) {
-    let browser; try { browser = await pw[engine].launch(opts); } catch (e) { console.log(engine, JSON.stringify(opts), "acilmadi", e.message.slice(0, 100)); continue; }
-    const context = await browser.newContext({ serviceWorkers: without === "sw" ? "block" : "allow" }), page = await context.newPage(), open = new Map(), log = [], began = Date.now();
-    page.on("request", (r) => open.set(r.url(), r.resourceType())); page.on("requestfinished", (r) => open.delete(r.url()));
-    page.on("requestfailed", (r) => { open.delete(r.url()); log.push("FAIL " + r.url().slice(-50) + " " + r.failure()?.errorText); });
-    page.on("pageerror", (e) => log.push("PE " + e.message)); page.on("console", (m) => log.push(m.type() + " " + m.text().slice(0, 160)));
-    if (without === "connection-allowlist") await page.route("**/*", async (route) => { const r = await route.fetch(), h = r.headers(); delete h["connection-allowlist"]; await route.fulfill({ response: r, headers: h }); });
-    const out = [];
-    for (const path of ["/", "/tr/"]) {
-      const t = Date.now();
-      const how = await page.goto(server.base + path, { waitUntil: "load", timeout: 12000 }).then(() => "yuklendi", (e) => "TAKILDI");
-      const alive = await Promise.race([page.evaluate(() => ({ s: document.readyState, seal: [...document.querySelectorAll("canvas")].length })).catch((e) => e.message.slice(0, 60)), new Promise((d) => setTimeout(() => d("SAYFA CEVAP VERMIYOR"), 4000))]);
-      out.push(`${path} ${how} ${Date.now() - t}ms ${JSON.stringify(alive)}`);
+  const browser = await pw.chromium.launch({ args, ...(channel && { channel }) });
+  let stuck = 0;
+  for (let n = 0; n < 5; n++) {
+    const context = await browser.newContext(), page = await context.newPage(), cdp = await context.newCDPSession(page);
+    if (mode === "nogl") await page.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...r) { return /webgl/.test(k) ? null : g.call(this, k, ...r); }; const o = OffscreenCanvas.prototype.getContext; OffscreenCanvas.prototype.getContext = function (k, ...r) { return /webgl/.test(k) ? null : o.call(this, k, ...r); }; });
+    await cdp.send("Debugger.enable").catch(() => {});
+    const stack = new Promise((done) => cdp.on("Debugger.paused", (e) => done(e.callFrames.slice(0, 6).map((f) => `${f.functionName || "?"} ${f.url.split("/").pop()}:${f.location.lineNumber + 1}`).join(" < "))));
+    const began = Date.now(), how = await page.goto(server.base + "/tr/", { waitUntil: "load", timeout: 10000 }).then(() => "yuklendi", () => "TAKILDI");
+    const loaded = Date.now() - began; let worst = 0, dead = how !== "yuklendi", where = "";
+    while (!dead && Date.now() - began < 7000) {
+      const t = Date.now(), ok = await Promise.race([page.evaluate(() => 1).then(() => true, () => true), new Promise((d) => setTimeout(() => d(false), 6000))]);
+      worst = Math.max(worst, Date.now() - t); if (!ok) dead = true; await new Promise((d) => setTimeout(d, 100));
     }
-    console.log(`\n${engine} ${browser.version()} ${JSON.stringify(opts)} -${without}`); console.log(out.join("\n")); console.log("bekleyen:", [...open].map(([u, k]) => k + " " + u.slice(-60)).join(", ") || "yok"); console.log([...new Set(log)].slice(0, 12).join("\n"));
-    await Promise.race([browser.close(), new Promise((d) => setTimeout(d, 5000))]);
+    if (dead) { stuck++; cdp.send("Debugger.pause").catch(() => {}); where = await Promise.race([stack, new Promise((d) => setTimeout(() => d("JS degil, sayfa disinda"), 3000))]); }
+    console.log(process.env.MOD, n, how, loaded + "ms", "en uzun bekleme", worst + "ms", dead ? "KILITLI: " + where : "");
+    await Promise.race([context.close(), new Promise((d) => setTimeout(d, 3000))]);
   }
+  console.log("SONUC", process.env.MOD, browser.version(), `${stuck}/5 kilitlendi`);
   process.exit(0);
 })();

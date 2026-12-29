@@ -1,0 +1,13 @@
+{
+  "ar": "هل تغيّر *ملفك؟*",
+  "compare-en": "eaca521151fe89785a43ed056d257b34a049c387d9208f1a96eab8c9a2d87154",
+  "compare-tr": "f44e5d35c5aaa3899ce3420e77a68b8caee355f96319aa9dea54b6ee614136c2",
+  "de": "Ist Ihre Datei *noch dieselbe?*",
+  "en": "Has your file *changed?*",
+  "es": "¿Ha cambiado *tu archivo?*",
+  "fr": "Votre fichier *a-t-il changé ?*",
+  "tr": "Dosyan *değişti mi?*",
+  "verify-en": "3cee32b4e2b8bba6cf10b817e5fee6675cb0183026e1f47dc52f9b76d0ca99e0",
+  "verify-tr": "719cff6c59d481df00c4cc284364589b9f88be4d8ecccd85e92c617eb2e07cc1",
+  "zh": "你的文件*变了吗？*"
+}

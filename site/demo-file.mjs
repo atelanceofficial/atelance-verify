@@ -1,5 +1,23 @@
 // Demo files take the regular inspection path. No report or digest is precomputed.
-export function exampleFile(kind) {
+const text = (lines, name) => new File([lines.join("\n") + "\n"], name, { type: "text/plain" });
+
+/** The two invoices of the start page. The page is built from the same words, so it can name their digests. pair(label, value) joins a line. */
+export function exampleInvoice({ file, title, fee: [label, ...fees], rows }, pair) {
+  return fees.map((fee, i) => text([title, pair(label, fee), ...rows.map((row) => pair(...row))], `${file}-v${i + 1}.txt`));
+}
+
+/**
+ * A folder as it was when its SHA256SUMS was written, except for the last line of one file.
+ * digest(file) resolves to the SHA-256 of a file.
+ */
+export async function exampleList({ same, changed }, digest) {
+  const [first, second] = same.map(([name, ...lines]) => text(lines, name));
+  const [name, ...lines] = changed, [then, now] = lines.splice(-2).map((last) => text([...lines, last], name));
+  const list = await Promise.all([first, then, second].map(async (file) => `${await digest(file)}  ${file.name}`));
+  return { files: [first, now, second], list: text(list, "SHA256SUMS") };
+}
+
+export function exampleFile(kind, lang = "en") {
   if (kind === "pdf") return new File([catalog()], "Atelance-Sample.pdf", { type: "application/pdf" });
   if (kind === "json") {
     const data = {
@@ -13,14 +31,12 @@ export function exampleFile(kind) {
     return new File([JSON.stringify(data, null, 2) + "\n"], "catalog.json", { type: "application/json" });
   }
   if (kind === "error") {
-    const invalid = '{\n  "language": "tr",\n  "pages": 12,\n}\n';
-    return new File([invalid], "settings.json", { type: "application/json" });
+    return new File([`{\n  "language": "${lang}",\n  "pages": 12,\n}\n`], "settings.json", { type: "application/json" });
   }
   throw new Error("Unknown sample");
 }
 
-// A synthetic, text-only PDF of an archive index. ASCII keeps /Length and
-// cross-reference offsets equal to JavaScript string lengths.
+// A synthetic, text-only PDF of an archive index.
 function catalog() {
   const sections = [
     ["Research", 14],
@@ -38,17 +54,29 @@ function catalog() {
   );
 }
 
-export function exampleVersions(kind, lang) {
+/**
+ * The two price quotes as text, page by page. The PDF files are written from these lines, and the start
+ * page quotes one of them, so both always say the same.
+ */
+export function quotePages({ title, scope, work, fee, currency, date, delivery, lines, removed, added }) {
+  return [1, 2].map((version) => [
+    [`ATELANCE STUDIO   /   ${title}`, work, `${fee[0]} ${fee[version]}`, currency, `${date[0]} ${date[version]}`, delivery],
+    [`ATELANCE STUDIO   /   ${scope}`, lines[0], ...(version === 1 ? [removed] : []), lines[1], ...(version === 2 ? [added] : []), lines[2]],
+  ]);
+}
+/** quote: the words of the price quote in the language of the page. */
+export function exampleVersions(kind, quote) {
   if (kind === "fields") {
-    const before = {
-      order: { currency: "TRY", total: 48000 },
+    // The line about the currency ends with its code, such as "Currency: USD".
+    const currency = quote.currency.slice(-3), before = {
+      order: { currency, total: 48000 },
       shipping: "standard",
       items: [{ qty: 400 }],
       gift: false,
     };
     const after = {
       items: [{ qty: 500 }],
-      order: { total: 56000, currency: "TRY" },
+      order: { total: 56000, currency },
       shipping: "standard",
       insured: true,
     };
@@ -59,63 +87,29 @@ export function exampleVersions(kind, lang) {
         }),
     );
   }
-  if (kind !== "compare") throw new Error("Unknown comparison");
-  const tr = lang === "tr";
-  return [false, true].map((revised) => {
-    const price = revised ? "56.000,00 TL" : "48.000,00 TL";
-    const day = revised ? "19" : "12";
-    const offer = tr
-      ? [
-          [
-            "ATELANCE STUDIO   /   Teklif 024",
-            "Katalog projesi",
-            "Proje bedeli: " + price,
-            "Para birimi: TRY",
-            "Teslim tarihi: " + day + " Mart 2027",
-            "Teslim: PDF, SVG",
-          ],
-          [
-            "ATELANCE STUDIO   /   Kapsam",
-            "Renk ve tipografi",
-            ...(!revised ? ["Kargo dahil"] : []),
-            "Dijital prova dahil",
-            ...(revised ? ["Bir ek revizyon dahil"] : []),
-            "Referans: 024",
-          ],
-        ]
-      : [
-          [
-            "ATELANCE STUDIO   /   Estimate 024",
-            "Catalogue design",
-            "Project fee: " + (revised ? "56,000.00" : "48,000.00") + " TRY",
-            "Currency: TRY",
-            "Delivery: " + day + " March 2027",
-            "Deliverables: PDF, SVG",
-          ],
-          [
-            "ATELANCE STUDIO   /   Scope",
-            "Colour and typography",
-            ...(!revised ? ["Shipping included"] : []),
-            "Digital proof included",
-            ...(revised ? ["One extra revision included"] : []),
-            "Valid for 14 days.",
-          ],
-        ];
-    const file = (tr ? "Teklif" : "Estimate") + (revised ? "-v2.pdf" : "-v1.pdf");
-    return new File([buildPdf(offer)], file, { type: "application/pdf" });
-  });
+  if (kind !== "compare") throw new Error("Unknown sample");
+  return quotePages(quote).map((pages, i) => new File([buildPdf(pages)], `${quote.file}-v${i + 1}.pdf`, { type: "application/pdf" }));
 }
+
+// The built-in fonts of a PDF know the letters of Western European languages. Written as octal
+// escapes they stay ASCII, so an offset in the file is an index into the string.
+const WINDOWS = { "€": 0x80, "’": 0x92, "–": 0x96, "“": 0x93, "”": 0x94 };
+const literal = (text) => text.replace(/[^\x20-\x7e]|[()\\]/g, (letter) => {
+  const code = WINDOWS[letter] || letter.charCodeAt(0);
+  if (code > 255) throw new Error(`"${letter}" is not in the encoding of the sample PDF`);
+  return `\\${code.toString(8).padStart(3, "0")}`;
+});
 
 function buildPdf(sections) {
   const pages = sections.map((_, i) => 4 + i * 2 + " 0 R").join(" ");
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
     `<< /Type /Pages /Kids [${pages}] /Count ${sections.length} >>`,
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
   ];
   for (const [title, ...body] of sections) {
-    const lines = [`BT /F1 18 Tf 54 738 Td (${title}) Tj ET`];
-    body.forEach((line, n) => lines.push(`BT /F1 12 Tf 54 ${698 - n * 22} Td (${line}) Tj ET`));
+    const lines = [`BT /F1 18 Tf 54 738 Td (${literal(title)}) Tj ET`];
+    body.forEach((line, n) => lines.push(`BT /F1 12 Tf 54 ${698 - n * 22} Td (${literal(line)}) Tj ET`));
     const stream = lines.join("\n");
     objects.push(
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${objects.length + 2} 0 R >>`,

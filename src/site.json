@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "cli": "0.3.0",
+  "origin": "https://verify.atelance.com",
+  "parent": "https://atelance.com",
+  "repository": "https://github.com/atelanceofficial/atelance-verify",
+  "fonts": ["cormorant-garamond", "cormorant-garamond-italic", "jost"],
+  "display": [
+    "hero.title", "link.title", "bench.verify.title", "bench.compare.title", "bench.compare.before", "bench.compare.after",
+    "bench.compare.beforeFolder", "bench.compare.afterFolder", "bench.git.title", "change.title", "features", "privacy.title", "start",
+    "app.progress.files", "app.messages.cancelled", "app.drop", "app.examples.title", "app.examples.kinds", "app.examples.invoice",
+    "app.check.match", "app.check.mismatch", "app.check.unlisted", "app.check.damaged",
+    "app.versions.identical", "app.versions.different", "app.versions.found", "app.versions.sameData", "app.versions.sameText", "app.versions.samePdf",
+    "app.list.made", "app.list.stopped", "app.list.allMatch", "app.list.matching", "app.list.problems", "app.list.found", "app.list.notFound",
+    "app.changes.found", "app.changes.uncommitted", "app.changes.none"
+  ],
+  "icons": [["/icon.svg", "any"], ["/icon-192.png", "192x192"], ["/icon-512.png", "512x512"], ["/icon-maskable.png", "512x512", "maskable"]],
+  "locales": [
+    { "code": "en", "path": "/", "tag": "en", "dir": "ltr", "name": "English" },
+    { "code": "tr", "path": "/tr/", "tag": "tr", "dir": "ltr", "name": "Türkçe" },
+    { "code": "de", "path": "/de/", "tag": "de", "dir": "ltr", "name": "Deutsch" },
+    { "code": "fr", "path": "/fr/", "tag": "fr", "dir": "ltr", "name": "Français" },
+    { "code": "es", "path": "/es/", "tag": "es", "dir": "ltr", "name": "Español" },
+    { "code": "zh", "path": "/zh/", "tag": "zh-Hans", "dir": "ltr", "name": "简体中文", "fonts": ["noto-serif-sc", "jost"] },
+    { "code": "ar", "path": "/ar/", "tag": "ar", "dir": "rtl", "name": "العربية", "numbers": "ar-u-nu-latn", "fonts": ["amiri", "vazirmatn"] }
+  ]
+}

@@ -1,528 +1,421 @@
 <!doctype html>
-<html lang="zh-Hans" dir="ltr">
+<html lang="zh-Hans" dir="ltr" data-version="2.0.0">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#071310" />
-    <title>Atelance Verify — 验证文件。 查看差异。</title>
-    <meta name="description" content="查看两份 PDF 的差异、比较 JSON 字段并统计行数。文件始终留在你的设备上。" />
-    <link rel="canonical" href="https://verify.atelance.com/zh/" />
-    <link rel="alternate" hreflang="en" href="https://verify.atelance.com/" />
-    <link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/" />
-    <link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/" />
-    <link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/" />
-    <link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/" />
-    <link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/" />
-    <link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/" />
-    <link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Atelance Verify" />
-    <meta property="og:title" content="Atelance Verify — 验证文件。 查看差异。" />
-    <meta property="og:description" content="查看两份 PDF 的差异、比较 JSON 字段并统计行数。文件始终留在你的设备上。" />
-    <meta property="og:url" content="https://verify.atelance.com/zh/" />
-    <meta property="og:image" content="https://verify.atelance.com/og-verify.jpg?v=1.5.0" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Atelance Verify" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1.5.0" />
-    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=1.5.0" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1.5.0" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/inter-latin-wght-normal.woff2" />
-    <link rel="stylesheet" href="/style.css?v=1.5.0" />
-    <script defer="" src="/motion.js?v=1.5.0"></script>
-    <script defer="" src="/review-engine.js?v=1.5.0"></script>
-    <script defer="" src="/file-report.js?v=1.5.0"></script>
-    <script defer="" src="/version-report.js?v=1.5.0"></script>
-    <script defer="" src="/review.js?v=1.5.0"></script>
-    <noscript
-      ><style>
-        #open-file,
-        #try-example,
-        .menu {
-          display: none;
-        }
-      </style></noscript
-    >
+    <meta charset="utf-8">
+    <script src="/arrive.js?v=326b104b"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Atelance Verify：SHA-256 校验与文件对比</title>
+    <meta name="description" content="用 SHA-256 校验下载的文件，逐行查看两个 PDF、Word、Excel 或文本文件之间的改动。文件始终留在你的设备上。">
+    <meta name="theme-color" content="#090b0a">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://verify.atelance.com/zh/">
+    <link rel="alternate" hreflang="en" href="https://verify.atelance.com/">
+    <link rel="alternate" hreflang="tr" href="https://verify.atelance.com/tr/">
+    <link rel="alternate" hreflang="de" href="https://verify.atelance.com/de/">
+    <link rel="alternate" hreflang="fr" href="https://verify.atelance.com/fr/">
+    <link rel="alternate" hreflang="es" href="https://verify.atelance.com/es/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://verify.atelance.com/zh/">
+    <link rel="alternate" hreflang="ar" href="https://verify.atelance.com/ar/">
+    <link rel="alternate" hreflang="x-default" href="https://verify.atelance.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Atelance Verify">
+    <meta property="og:title" content="Atelance Verify：SHA-256 校验与文件对比">
+    <meta property="og:description" content="用 SHA-256 校验下载的文件，逐行查看两个 PDF、Word、Excel 或文本文件之间的改动。文件始终留在你的设备上。">
+    <meta property="og:url" content="https://verify.atelance.com/zh/">
+    <meta property="og:image" content="https://verify.atelance.com/og-verify-zh.jpg?v=94d45f76">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="镶金边的祖母绿珐琅 Verify 印章">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=b858069a">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=266ee492">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=d0b2bdf1">
+    <link rel="manifest" href="/zh/manifest.webmanifest">
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/noto-serif-sc.woff2?v=cf93c1ae" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jost.woff2?v=41d4c5d5" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=207ea298">
+    <link rel="modulepreload" href="/checksum.mjs?v=36480407">
+    <link rel="modulepreload" href="/demo-file.mjs?v=ef000ff8">
+    <link rel="modulepreload" href="/expect.mjs?v=273302d6">
+    <link rel="modulepreload" href="/saved-report.mjs?v=4e42492e">
+    <link rel="modulepreload" href="/refusal.mjs?v=21515d80">
+    <link rel="modulepreload" href="/hero.mjs?v=b6f97bb1">
+    <link rel="modulepreload" href="/reader.mjs?v=b4d49a61">
+    <link rel="modulepreload" href="/trusted.mjs?v=e1aad62b">
+    <link rel="modulepreload" href="/report.mjs?v=3bfe6a4a">
+    <link rel="modulepreload" href="/seal.mjs?v=c6fca518">
+    <link rel="modulepreload" href="/ui.mjs?v=6735d729">
+    <link rel="modulepreload" href="/icons.mjs?v=15604eb3">
+    <link rel="modulepreload" href="/intake.mjs?v=214f6005">
+    <link rel="modulepreload" href="/report-changes.mjs?v=b5bc67c4">
+    <link rel="modulepreload" href="/report-file.mjs?v=e86e008e">
+    <link rel="modulepreload" href="/report-list.mjs?v=f27bf0bf">
+    <link rel="modulepreload" href="/report-versions.mjs?v=27367b32">
+    <link rel="modulepreload" href="/byte-map.mjs?v=ced8b391">
+    <script defer src="/review-engine.js?v=cd01d4e2"></script>
+    <script type="module" src="/app.mjs?v=0fec9f5e"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Atelance Verify","url":"https://verify.atelance.com/zh/","description":"用 SHA-256 校验下载的文件，逐行查看两个 PDF、Word、Excel 或文本文件之间的改动。文件始终留在你的设备上。","inLanguage":"zh-Hans","softwareVersion":"2.0.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"image":"https://verify.atelance.com/og-verify-zh.jpg","sameAs":"https://github.com/atelanceofficial/atelance-verify","publisher":{"@type":"Organization","name":"Atelance","url":"https://atelance.com"}}</script>
   </head>
   <body>
-    <a class="skip" href="#main">跳转到内容</a>
-    <div class="shell">
-      <header class="nav">
-        <a class="brand" href="/zh/" dir="ltr" aria-label="Atelance Verify"
-          ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
-        /></a>
-        <nav class="nav-links" id="links">
-          <a href="#features">功能</a><a href="#start">命令行指南</a
-          ><a href="https://github.com/atelanceofficial/atelance-verify"
-            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-github">
-              <path
-                d="M9 21v-3.5q0-1 .7-1.7C5 15.2 3 13 3 9q0-2 1.6-3.5Q4 4 4.8 2q2 0 4 1.5 3-.9 6.4 0Q17 2 19.2 2q.8 2 .2 3.5Q21 7 21 9q0 6-6.7 6.8.7.7.7 2V21M9 19q-4 1-5-1.5L2 16"
-              ></path></svg
-            >GitHub<svg aria-hidden="true" viewBox="0 0 24 24" class="i-external">
-              <path d="M6 18 18 6M7 6h11v11"></path></svg
-          ></a>
-        </nav>
-        <details class="language">
-          <summary>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-              <circle cx="12" cy="12" r="9"></circle>
-              <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
-              <path d="M3 12h18"></path></svg
-            ><span class="sr">语言: </span><bdi>简体中文</bdi
-            ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-down"><path d="M6 9l6 6 6-6"></path></svg>
-          </summary>
-          <div class="language-menu">
-            <a href="/" lang="en" hreflang="en" dir="ltr">English<span aria-hidden="true"></span></a
-            ><a href="/tr/" lang="tr" hreflang="tr" dir="ltr">Türkçe<span aria-hidden="true"></span></a
-            ><a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch<span aria-hidden="true"></span></a
-            ><a href="/fr/" lang="fr" hreflang="fr" dir="ltr">Français<span aria-hidden="true"></span></a
-            ><a href="/es/" lang="es" hreflang="es" dir="ltr">Español<span aria-hidden="true"></span></a
-            ><a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr" aria-current="page"
-              >简体中文<span aria-hidden="true">✓</span></a
-            ><a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية<span aria-hidden="true"></span></a>
-          </div>
-        </details>
-        <button class="menu" aria-label="菜单" aria-controls="links" aria-expanded="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="i-menu">
-            <path d="M3 6h18M3 12h18M3 18h18"></path>
-          </svg>
-        </button>
-      </header>
-      <main id="main">
-        <section class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM9 12l2 2 4-5" /></svg
-              >本地运行
-            </div>
-            <h1>验证文件。 <span>查看差异。</span></h1>
-            <p>查看两份 PDF 的差异、比较 JSON 字段并统计行数。文件始终留在你的设备上。</p>
-            <div class="actions">
-              <button type="button" class="button primary" id="open-file">
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-arrow">
-                  <path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-                </svg>
-                选择文件
-              </button>
-              <button class="button secondary" id="try-example">
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play">
-                  <path d="M7 4 20 12 7 20Z"></path></svg
-                >试用示例
-              </button>
-            </div>
-          </div>
-          <div class="art" aria-hidden="true">
-            <img src="/signature.svg?v=1.5.0" width="568" height="264" fetchpriority="high" alt="" />
-          </div>
-          <button
-            type="button"
-            id="motion"
-            hidden
-            data-replay="重新书写签名"
-            data-pause="暂停书写"
-            data-resume="继续书写"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-pause"><path d="M9 5v14m6-14v14" /></svg>
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-play"><path d="M7 4 20 12 7 20Z" /></svg>
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="i-replay">
-              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
-            </svg>
-          </button>
-        </section>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="top w">
+      <a class="brand" href="/zh/" dir="ltr"><svg class="mark" viewBox="0 0 252 179" aria-hidden="true"><path d="M45 91C13 102 10 78 32 52C53 28 76 17 78 41C81 79 51 172 89 172C126 172 181 33 248 5C221 -1 165 64 130 114C102 151 95 160 97 131C100 89 119 12 78 12C39 12 -34 127 45 91Z"/></svg><span>Atelance Verify</span></a>
+      <button type="button" class="menu" aria-label="菜单" aria-controls="links" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <nav class="nav-links" id="links" aria-label="菜单">
+        <a href="#features">功能</a>
+        <a href="#privacy">隐私</a>
+        <a href="#start">面向开发者</a>
+        <a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a>
+      </nav>
+      <details class="language">
+        <summary aria-label="语言：简体中文 (ZH)"><bdi data-code="ZH">简体中文</bdi><svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+        <div class="language-menu">
+          <a href="/" lang="en" hreflang="en" dir="ltr">English</a>
+          <a href="/tr/" lang="tr" hreflang="tr" dir="ltr">Türkçe</a>
+          <a href="/de/" lang="de" hreflang="de" dir="ltr">Deutsch</a>
+          <a href="/fr/" lang="fr" hreflang="fr" dir="ltr">Français</a>
+          <a href="/es/" lang="es" hreflang="es" dir="ltr">Español</a>
+          <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" dir="ltr" aria-current="page">简体中文<svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a>
+          <a href="/ar/" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+        </div>
+      </details>
+    </header>
 
-        <section class="section review-workspace" id="review" tabindex="-1" aria-labelledby="review-title">
-          <h2 class="sr" id="review-title">开始检查</h2>
-          <noscript><p class="notice">网页审查需要 JavaScript。下方命令行工具无需 JavaScript。</p></noscript>
-          <div
-            id="review-controls"
-            hidden=""
-            data-drop-error="请使用选择器选择文件夹。此处仅可拖入一个文件。"
-            data-copied="已复制"
-            data-failed="请手动复制"
-          >
-            <div class="review-modes" role="group" aria-label="开始检查">
-              <button
-                type="button"
-                class="button secondary"
-                id="mode-single"
-                aria-pressed="true"
-                aria-controls="single-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-single">
-                  <path
-                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8m-8 4h5"
-                  ></path></svg
-                ><span>单个文件</span></button
-              ><button
-                type="button"
-                class="button secondary"
-                id="mode-files"
-                aria-pressed="false"
-                aria-controls="files-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-files">
-                  <path d="M5 8h13l-4-4M19 16H6l4 4"></path></svg
-                ><span>比较文件</span></button
-              ><button
-                type="button"
-                class="button secondary"
-                id="mode-folder"
-                aria-pressed="false"
-                aria-controls="folder-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-folder">
-                  <path
-                    d="M3 5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10h18"
-                  ></path></svg
-                ><span>比较文件夹</span></button
-              ><button
-                type="button"
-                class="button secondary"
-                id="mode-git"
-                aria-pressed="false"
-                aria-controls="git-panel"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-git">
-                  <path
-                    d="M6 3v12m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12-12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM18 9q0 9-9 9"
-                  ></path></svg
-                ><span>Git 更改</span>
-              </button>
+    <main id="main" tabindex="-1">
+      <section class="hero w g">
+        <div class="hero-copy">
+          <div class="usual">
+            <h1>你的文件<em>变了吗？</em></h1>
+            <p class="lead"><span>确认下载的文件是否与原文件完全相同。</span><span>逐行查看两个版本之间的改动。</span><span>文件始终留在你的设备上。</span></p>
+          </div>
+          <div class="arrival">
+            <h1>文件<em>拿对了吗？</em></h1>
+            <p class="lead" id="link-text">这个链接用来校验某个特定的文件，但不包含文件本身。请在这里选择你的文件，Verify 会告诉你它是不是正确的那一个。</p>
+          </div>
+          <div class="actions">
+            <button type="button" class="button" id="open-file">选择文件</button>
+            <button type="button" class="quiet usual" id="try-example">查看示例</button>
+          </div>
+          <p class="fine usual">免费，无需注册。</p>
+          <p class="fine arrival">链接中的校验值来自制作链接的人，而不是 Atelance。如果你不信任这个人，请从发布方自己的网页复制校验值，再粘贴到下方。</p>
+        </div>
+        <div class="stage" dir="ltr">
+          <div class="seal" id="hero-seal">
+            <picture aria-hidden="true">
+              <source type="image/avif" srcset="/seal-720.avif?v=07d0ac15 720w, /seal.avif?v=ff83f62e 1200w" sizes="(min-width: 900px) 40vw, 360px">
+              <img src="/seal.webp?v=38f5ee11" width="960" height="960" alt="" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="sign">
+            <div class="art" aria-hidden="true"><img src="/signature.svg?v=a3ac8463" width="568" height="264" alt=""></div>
+            <p class="mono" id="hero-digest" aria-hidden="true"><span>eea2745e</span> <span>2867a677</span> <span>2adc3e81</span> <span>3211e6ce</span><br><span>7b6ebd31</span> <span>2d7e84a7</span> <span>c1b1aa2f</span> <span>8c75fd4b</span> </p>
+            <div class="caption" dir="ltr">
+              <button type="button" id="motion" hidden data-replay="重新书写签名" data-pause="暂停书写" data-resume="继续书写"><svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18.5 12 8 18.5z"/></svg><svg class="icon i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7.5 7.5 0 1 1 1.6 5.6M5 5.5V11h5.5"/></svg></button>
+              <label class="word"><span class="sr">输入一个词，看看它的印章</span><input type="text" id="seal-word" placeholder="输入一个词，看看它的印章" maxlength="256" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
             </div>
-            <div id="single-panel" class="review-panel">
-              <label class="file-box drop"
-                ><span class="upload" aria-hidden="true">
-                  <span class="sheet back-sheet"></span>
-                  <span class="sheet front-sheet"
-                    ><svg viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6" /></svg
-                  ></span>
+            <p class="sr" id="word-digest" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bench" id="review" tabindex="-1" aria-labelledby="review-title">
+        <div class="w">
+          <h2 class="sr" id="review-title">检查文件</h2>
+          <div class="tabs" role="group" aria-label="检查文件">
+            <button type="button" id="mode-single" aria-pressed="true" aria-controls="single-panel">校验</button>
+            <button type="button" id="mode-files" aria-pressed="false" aria-controls="files-panel">对比</button>
+            <button type="button" id="mode-git" aria-pressed="false" aria-controls="git-panel">Git</button>
+          </div>
+          <div class="status">
+            <div id="review-message" role="status" tabindex="-1"></div>
+            <div id="progress" hidden>
+              <p id="progress-text"></p>
+              <button type="button" class="quiet" id="cancel">取消</button>
+              <progress max="100" aria-labelledby="progress-text"></progress>
+            </div>
+          </div>
+          <p class="note no-start">Verify 无法启动。它需要 JavaScript 和较新的浏览器。请重新加载页面，或换一个浏览器。</p>
+          <div id="review-controls">
+            <div class="tray g" id="single-panel">
+              <label class="plate" id="plate" for="single-file" aria-hidden="true">
+                <span class="seal" id="blank" aria-hidden="true">
+                  <picture>
+                    <source type="image/avif" srcset="/blank.avif?v=5dc3e6e9">
+                    <img src="/blank.webp?v=086c47a2" width="800" height="800" alt="" loading="lazy">
+                  </picture>
                 </span>
-                <span class="prompt">将文件拖到此处 <strong>或从设备选择</strong></span>
-                <small>任意文件类型 <span>·</span> 无需扩展名</small>
-                <input type="file" id="single-file" aria-label="选择文件"
-              /></label>
-            </div>
-            <div id="files-panel" hidden="" class="review-panel">
-              <p class="panel-description">
-                两边各选一个文件，文件名可以不同。选择多个文件时，系统会按名称匹配。
-              </p>
-              <div class="folder-grid">
-                <label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >旧文件<input id="files-old" type="file" multiple="" /></label
-                ><label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >新文件<input id="files-new" type="file" multiple=""
-                /></label>
-              </div>
-            </div>
-            <div id="folder-panel" hidden="" class="review-panel">
-              <p>选择项目的旧版本和新版本文件夹。文件仅在本地比较，不会上传。</p>
-              <div class="folder-grid">
-                <label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >旧文件夹<input id="folder-old" type="file" webkitdirectory="" multiple="" /></label
-                ><label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  >新文件夹<input id="folder-new" type="file" webkitdirectory="" multiple=""
-                /></label>
-              </div>
-            </div>
-            <div id="git-panel" hidden="" class="review-panel">
-              <p>粘贴 Git 状态输出，或选择 Verify JSON 文件或原始状态文件。在项目文件夹中运行以下命令：</p>
-              <div class="command" dir="ltr">
-                <pre><code id="git-status-command">git -c core.quotePath=false status --porcelain=v1 --no-renames --untracked-files=all</code></pre>
-                <button type="button" class="button secondary" id="copy-git-command">复制</button>
-              </div>
-              <p class="fine">
-                Git 状态：第一个字符表示已暂存的更改，第二个表示工作目录中的更改。M = 修改，A = 新增，D =
-                删除，T = 类型更改，U = 冲突，?? = 未跟踪。圆点表示空格。
-              </p>
-              <div class="git-source-switch" role="group">
-                <button
-                  class="button secondary"
-                  id="git-source-text"
-                  aria-pressed="true"
-                  aria-controls="git-text-panel"
-                >
-                  粘贴文本</button
-                ><button
-                  class="button secondary"
-                  id="git-source-file"
-                  aria-pressed="false"
-                  aria-controls="git-file-panel"
-                >
-                  打开文件
-                </button>
-              </div>
-              <div id="git-text-panel">
-                <label for="git-input">Git 状态或 JSON</label
-                ><textarea
-                  id="git-input"
-                  dir="ltr"
-                  rows="6"
-                  spellcheck="false"
-                  autocomplete="off"
-                  autocapitalize="off"
-                ></textarea>
-              </div>
-              <div id="git-file-panel" hidden="">
-                <label class="file-box"
-                  ><svg aria-hidden="true" viewBox="0 0 24 24" class="i-upload">
-                    <path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"></path></svg
-                  ><span>Git 状态或 Verify JSON</span
-                  ><span class="fine" style="display: block"
-                    >选择 Git 状态文件或 Verify JSON 文件（不限扩展名）。其他文件内容不能作为 Git
-                    状态读取。</span
-                  ><input type="file" id="git-file"
-                /></label>
-              </div>
-            </div>
-            <div class="actions">
-              <button type="button" class="button primary" id="run-review">立即审查</button
-              ><button type="button" class="button secondary" id="clear-review">清空</button>
-            </div>
-            <p id="review-message" role="status" aria-live="polite"></p>
-            <div class="privacy">
-              <svg aria-hidden="true" viewBox="0 0 24 24" class="i-lock">
-                <path
-                  d="M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 5v2"
-                ></path></svg
-              >文件保留在此设备上
-            </div>
-            <details class="limits-help">
-              <summary>
-                <svg aria-hidden="true" viewBox="0 0 24 24" class="i-info">
-                  <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v5m0-9v.3"></path></svg
-                >检查和限制<svg aria-hidden="true" viewBox="0 0 24 24" class="i-down">
-                  <path d="M6 9l6 6 6-6"></path>
-                </svg>
-              </summary>
-              <p>
-                Verify 会计算任何文件的 SHA-256，并统计 UTF-8 和带 BOM 的 UTF-16 文本的行数。PDF 只估算嵌入文本的行数。PDF 解析、JSON
-                校验和冲突检测适用于不超过 64 MiB 的文件。每个 PDF 最多处理 1000 页，最长 25 秒。
-              </p>
-              <p class="fine">
-                详细比较时，每个版本最多支持 1 MiB 文本和 5000 行。若差异很大，可能只显示指纹。多文件和文件夹的行预览仅支持每个文件不超过 256 KiB 且不超过 1000 行的
-                UTF-8 文本。
-              </p>
-              <p class="fine">
-                文件夹比较检查文件内容是否不同，不检查 Git
-                历史或代码质量。不比较空文件夹。浏览器必须支持文件夹选择。Git 模式仅使用提供的列表。
-              </p>
-              <p class="fine">
-                文件组和文件夹合计最多 10,000 个路径、512 MiB。Git 状态输入最多 8 MiB。
-              </p>
-            </details>
-            <div id="review-result" hidden="">
-              <div class="review-result-top">
-                <h3 id="result-title"></h3>
-                <button id="new-file" type="button" hidden=""></button>
-                <div class="review-result-downloads">
-                  <button class="button secondary" id="save-readable-report">下载 TXT</button
-                  ><button type="button" class="button secondary" id="save-report">下载 JSON</button>
+              </label>
+              <div class="act">
+                <h3 class="h2">选择文件，<em>看看它的印章。</em></h3>
+                <p>Verify 会算出文件的 SHA-&NoBreak;256 值。它就像文件的指纹，由 64 个数字和字母组成，印章也是根据它画出来的。文件只要变了一个字节，指纹和印章都会变。文件始终留在你的设备上。</p>
+                <div class="actions">
+                  <button type="button" class="button" id="choose-file">选择文件</button>
+                  <button type="button" class="quiet" id="choose-folder">选择文件夹</button>
+                  <span class="fine can-drop">或拖到本页</span>
                 </div>
-              </div>
-              <p id="example-notice" class="notice" hidden="">示例数据，不是您的项目。</p>
-              <div id="single-details" hidden="" aria-labelledby="result-title"></div>
-              <div id="checksum" hidden="">
-                <div class="digest-head">
-                  <h4 id="hash-title"></h4>
-                  <button id="copy-hash" type="button" aria-label="复制 SHA-256">复制 SHA-256</button>
-                </div>
-                <code id="fingerprint" dir="ltr" translate="no"></code>
-                <label for="expected">预期的 SHA-256</label
-                ><input
-                  id="expected"
-                  type="text"
-                  autocomplete="off"
-                  spellcheck="false"
-                  maxlength="256"
-                  placeholder="SHA-256"
-                  aria-describedby="match"
-                  autocapitalize="off"
-                /><output
-                  id="match"
-                  for="expected"
-                  data-invalid="请输入 64 个十六进制字符"
-                  data-match="哈希值匹配"
-                  data-mismatch="哈希值不匹配"
-                ></output>
-              </div>
-              <p class="notice">尚未运行测试，代码的正确性和安全性未得到验证。</p>
-              <div id="comparison-details">
-                <div class="metrics">
-                  <div>
-                    <span id="changed-count">0</span>
-                    <p>已更改的路径</p>
+                <input type="file" id="single-file" multiple hidden>
+                <input type="file" id="single-folder" webkitdirectory multiple hidden>
+                <div class="field">
+                  <label for="expectation">粘贴下载页面上的校验值</label>
+                  <div class="entry">
+                    <textarea id="expectation" rows="1" wrap="off" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="expectation-note"></textarea>
+                    <button type="button" class="clear" id="clear-expectation" aria-label="移除预期校验值" hidden><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                   </div>
-                  <div>
-                    <span id="finding-count">0</span>
-                    <p>待检查事项</p>
-                  </div>
-                </div>
-                <p id="excluded-count" class="fine"></p>
-                <div id="finding-list"></div>
-                <div id="filters" hidden="">
-                  <input
-                    type="search"
-                    id="search"
-                    placeholder="搜索路径"
-                    aria-label="搜索路径"
-                    autocomplete="off"
-                    spellcheck="false"
-                  /><select id="status-filter" aria-label="所有状态">
-                    <option value="">所有状态</option></select
-                  ><output id="matches"></output>
-                </div>
-                <div class="review-table-wrap">
-                  <table class="review-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">状态</th>
-                        <th scope="col">文件路径</th>
-                      </tr>
-                    </thead>
-                    <tbody id="changed-list"></tbody>
-                  </table>
+                  <output id="expectation-note" for="expectation">下载链接旁边的一长串数字和字母，通常标有 SHA-&NoBreak;256。如果没有，留空即可。</output>
                 </div>
               </div>
             </div>
+
+            <div class="tray" id="files-panel" hidden>
+              <div class="tray-head">
+                <h3 class="h2">两个版本，<em>并排对比。</em></h3>
+                <div class="switch" role="group" aria-label="要对比什么？">
+                  <button type="button" id="version-files" aria-pressed="true" aria-controls="version-slots">文件</button>
+                  <button type="button" id="mode-folder" aria-pressed="false" aria-controls="folder-slots">文件夹</button>
+                  <button type="button" id="version-paste" aria-pressed="false" aria-controls="version-editor">文本</button>
+                </div>
+              </div>
+              <div class="pair" id="version-slots">
+                <div class="slot" data-slot="files-old">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="files-old-name">旧版</span>
+                    <span class="slot-hint"><span class="can-drop">点击选择，或拖到这里</span><span class="no-drop">点击选择</span></span>
+                  </button>
+                  <input type="file" id="files-old" multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="files-old-name" hidden>移除</button>
+                </div>
+                <button type="button" class="swap" id="version-swap" aria-label="新旧对调" title="新旧对调"><svg class="icon i-versions" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg></button>
+                <div class="slot" data-slot="files-new">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="files-new-name">新版</span>
+                    <span class="slot-hint"><span class="can-drop">点击选择，或拖到这里</span><span class="no-drop">点击选择</span></span>
+                  </button>
+                  <input type="file" id="files-new" multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="files-new-name" hidden>移除</button>
+                </div>
+              </div>
+              <div class="pair" id="folder-slots" hidden>
+                <div class="slot" data-slot="folder-old">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="folder-old-name">旧版文件夹</span>
+                    <span class="slot-hint"><span class="can-drop">点击选择，或拖到这里</span><span class="no-drop">点击选择</span></span>
+                  </button>
+                  <input type="file" id="folder-old" webkitdirectory multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="folder-old-name" hidden>移除</button>
+                </div>
+                <button type="button" class="swap" id="folder-swap" aria-label="新旧对调" title="新旧对调"><svg class="icon i-versions" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg></button>
+                <div class="slot" data-slot="folder-new">
+                  <button type="button" class="slot-pick">
+                    <span class="ring" aria-hidden="true"><span class="seal"></span><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                    <span class="slot-name" id="folder-new-name">新版文件夹</span>
+                    <span class="slot-hint"><span class="can-drop">点击选择，或拖到这里</span><span class="no-drop">点击选择</span></span>
+                  </button>
+                  <input type="file" id="folder-new" webkitdirectory multiple hidden>
+                  <button type="button" class="quiet slot-clear" aria-describedby="folder-new-name" hidden>移除</button>
+                </div>
+              </div>
+              <div class="pair texts" id="version-editor" hidden>
+                <div class="field">
+                  <label for="text-old">旧版</label>
+                  <textarea id="text-old" rows="10" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="text-old-metrics"></textarea>
+                  <output id="text-old-metrics" for="text-old" aria-live="off"></output>
+                </div>
+                <div class="field">
+                  <label for="text-new">新版</label>
+                  <textarea id="text-new" rows="10" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="text-new-metrics"></textarea>
+                  <output id="text-new-metrics" for="text-new" aria-live="off"></output>
+                </div>
+              </div>
+              <div class="tray-foot">
+                <p class="can-wait"><span id="kinds">PDF、Word、Excel、PowerPoint 和文本文件逐行对比，JSON 逐个字段对比，其他文件逐字节对比。</span>两个版本都选好后，自动开始对比。</p>
+                <div class="actions" id="text-actions" hidden>
+                  <button type="button" class="button" id="run-text">开始对比</button>
+                  <button type="button" class="quiet" id="clear-text">清空</button>
+                  <button type="button" class="quiet" id="text-swap">新旧对调</button>
+                </div>
+                <button type="button" class="quiet" id="version-sample">查看两份示例报价单</button>
+              </div>
+            </div>
+
+            <div class="tray g" id="git-panel" hidden>
+              <div class="git-copy">
+                <h3 class="h2">提交之前，<em>再看一眼。</em></h3>
+                <p>面向开发者：在项目文件夹里运行这条命令，再把全部输出粘贴到这里。Verify 会显示哪些文件有改动，哪些文件需要仔细看看。</p>
+                <div class="command" dir="ltr">
+                  <pre tabindex="0"><code id="git-status-command" translate="no"><span>git</span> <span>-c core.quotePath=false</span> <span>status</span> <span>--porcelain=v1</span> <span>--no-renames</span> <span>--untracked-files=all</span></code></pre>
+                  <button type="button" class="quiet" id="copy-git-command" dir="auto">复制命令</button>
+                </div>
+              </div>
+              <div class="git-input">
+                <div class="field">
+                  <label for="git-input">Git 输出或 Verify 报告（JSON）</label>
+                  <textarea id="git-input" dir="ltr" rows="9" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="git-note"></textarea>
+                  <output id="git-note" for="git-input" aria-live="off"></output>
+                </div>
+                <div class="actions">
+                  <button type="button" class="button" id="run-git">开始检查</button>
+                  <button type="button" class="quiet" id="git-source-file">打开文件</button>
+                  <button type="button" class="quiet" id="clear-git">清空</button>
+                  <input type="file" id="git-file" hidden>
+                </div>
+                <details class="help">
+                  <summary>状态码是什么意思？<svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></summary>
+                  <dl class="codes"><div><dt><code dir="ltr" translate="no">M</code></dt><dd>修改</dd></div><div><dt><code dir="ltr" translate="no">A</code></dt><dd>新增</dd></div><div><dt><code dir="ltr" translate="no">D</code></dt><dd>删除</dd></div><div><dt><code dir="ltr" translate="no">U</code></dt><dd>冲突</dd></div><div><dt><code dir="ltr" translate="no">??</code></dt><dd>未跟踪</dd></div></dl>
+                  <p>Git 会在每个文件名前面显示两个字符。第一个表示已用 <code dir="ltr" translate="no">git add</code> 暂存的改动，第二个表示尚未暂存的改动。空格表示没有改动，Verify 会把它显示为圆点。</p>
+                </details>
+              </div>
+            </div>
           </div>
-        </section>
-        <section class="section" id="features">
-          <h2>Verify 能做什么</h2>
-          <div class="cards">
-            <article class="feature">
-              <div class="number">
-                <svg viewBox="0 0 86 60" aria-hidden="true">
-                  <path class="etched" d="M9 20V9h11m21 0h11v11M9 42v11h11m21 0h11V42" />
-                  <path
-                    d="M14 29a16 16 0 0 1 32 0l-.5 5M16 41q1-4 1.2-11a12.8 12.8 0 0 1 25.6-1l-.1 5M19 45q2-6 2.2-16a8.9 8.9 0 0 1 17.8 0l-.2 5M23 47q2-6 2-18a5.1 5.1 0 0 1 10.2 0q0 9-2.3 15M27 48q2.8-8 3-19M31 47l.6-1.5"
-                  />
-                  <circle cx="53" cy="43" r="12" class="disc" />
-                  <path class="mark" d="m48 43 3 3 7-7" />
-                </svg>
-              </div>
-              <h3>核对文件指纹</h3>
-              <p>将文件的 SHA-256 与可信来源的值进行比较。匹配表示文件内容相同，不能保证文件安全。</p>
-            </article>
-            <article class="feature">
-              <div class="number">
-                <svg viewBox="0 0 86 60" aria-hidden="true">
-                  <path class="etched" d="M10 7h29l8 8v39H10zM37 8v10h10M18 16h12M18 46h20" />
-                  <rect x="19" y="21" rx="2" width="49" height="10" class="minus" />
-                  <path class="removed" d="M23 26h5m6 0h17" />
-                  <rect x="19" y="33" rx="2" width="58" height="10" class="plus" />
-                  <path d="M23 38h5m-2.5-2.5v5m8.5-2.5h32" />
-                </svg>
-              </div>
-              <h3>对比两个版本</h3>
-              <p>
-                找出两份 PDF 中变化的金额或日期，比较 JSON 字段，或粘贴两段文字查看修改过的行。
-              </p>
-            </article>
-            <article class="feature">
-              <div class="number">
-                <svg viewBox="0 0 86 60" aria-hidden="true">
-                  <path class="etched" d="M8 15v39h32m-27-43v38h30" />
-                  <path d="M18 6h27l9 9v29H18zM44 6v10h10M25 17h11M25 24h21M25 30h15M25 36h12" />
-                  <circle class="disc" cx="56" cy="43" r="12" />
-                  <path class="mark" d="M56 37v11m-4-4 4 4 4-4" />
-                </svg>
-              </div>
-              <h3>保存报告</h3>
-              <p>按路径搜索、按状态筛选，或下载完整的 TXT 或 JSON 报告。导出内容不含行预览。</p>
-              <a class="button secondary" href="/demo-en.html"
-                >查看示例报告
-                <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M6 18 18 6M7 6h11v11"></path></svg
-              ></a>
-            </article>
+          <section class="report" id="review-result" hidden aria-labelledby="result-title"></section>
+        </div>
+      </section>
+
+      <section class="exhibit w g sec" id="change" aria-labelledby="change-title">
+        <div class="exhibit-copy">
+          <h2 id="change-title">改一个数字，<em>就是另一枚印章。</em></h2>
+          <p>这两份账单只差一个数字，但它们的 SHA-&NoBreak;256 值在 64 位中有 61 位不同，两枚印章也完全不像。</p>
+          <button type="button" class="quiet" data-example="digit">对比这两份</button>
+          <p class="fine">印章只是根据 SHA-&NoBreak;256 值画出的图案，不是电子签名，也不是电子印章。Verify 对比的不是图案，而是 SHA-&NoBreak;256 值的全部 64 位。</p>
+        </div>
+          <article class="sheet before" lang="zh-Hans">
+            <h3>账单 035</h3>
+            <dl>
+              <div class="fee"><dt>合计</dt><dd>¥<b>4</b>8,000.00</dd></div>
+              <div><dt>日期</dt><dd>2027年3月12日</dd></div>
+              <div><dt>付款期限</dt><dd>2027年4月11日</dd></div>
+              <div><dt>项目</dt><dd>画册设计</dd></div>
+            </dl>
+            <p class="mono"><bdi>账单-v1.txt</bdi><br><span dir="ltr">d868e722 … 8f20ee43</span></p>
+            <div class="seal" data-digest="d868e72202bfb327d84f9b1df20c5d9b40bd139562f8c772bb87c5178f20ee43" aria-hidden="true"></div>
+          </article>
+          <article class="sheet after" lang="zh-Hans">
+            <h3>账单 035</h3>
+            <dl>
+              <div class="fee"><dt>合计</dt><dd>¥<b>5</b>8,000.00</dd></div>
+              <div><dt>日期</dt><dd>2027年3月12日</dd></div>
+              <div><dt>付款期限</dt><dd>2027年4月11日</dd></div>
+              <div><dt>项目</dt><dd>画册设计</dd></div>
+            </dl>
+            <p class="mono"><bdi>账单-v2.txt</bdi><br><span dir="ltr">10c2af78 … 71ef5c1f</span></p>
+            <div class="seal" data-digest="10c2af78d01bc5452908e9a1d70087e37a35ea65280ee48c64d8c36d71ef5c1f" aria-hidden="true"></div>
+          </article>
+      </section>
+
+      <section class="rows w" id="features" aria-labelledby="features-title">
+        <h2 id="features-title">Verify 能做什么？</h2>
+        <article class="row g">
+          <h3>校验下载的文件</h3>
+          <div class="says"><p>粘贴下载页面上的校验值。Verify 会识别它的类型（SHA-&NoBreak;256、MD5 等），再与你文件的校验值逐位核对。</p><button type="button" class="quiet" data-example="verify">查看匹配示例</button></div>
+          <div class="specimen">
+            <code class="digits" dir="ltr" translate="no"><span><span>f437768e</span> <span>a365bbc3</span> <span>3e59bcbd</span> <span>5a4708a2</span> <span>8aeaad1b</span> <span>2942c64d</span> <span>2bf99dde</span> <span>19d57a45</span> </span></code>
+            <p>64 位全部相同。</p>
           </div>
-        </section>
-        <section class="section" id="start">
-          <h2>如何使用 Verify</h2>
-          <div class="steps">
-            <article class="step">
-              <span class="step-num">01</span>
-              <h3>安装 Python 和 Git</h3>
-              <p>在电脑上安装 Python 3.10 或更高版本以及 Git。</p>
-              <div class="step-links">
-                <a href="https://www.python.org/downloads/">Python</a
-                ><a href="https://git-scm.com/downloads">Git</a>
-              </div>
-            </article>
-            <article class="step">
-              <span class="step-num">02</span>
-              <h3>下载 Verify</h3>
-              <p>下载 ZIP 文件并解压。在解压后的文件夹中打开终端（命令窗口）。</p>
-              <div class="step-links">
-                <a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip"
-                  >下载源代码</a
-                >
-              </div>
-            </article>
-            <article class="step">
-              <span class="step-num">03</span>
-              <h3>生成报告</h3>
-              <p>
-                在下面的命令中，将 /path/to/project 替换为您信任的本地 Git
-                项目的路径。将命令粘贴到终端，然后按回车键。
-              </p>
-            </article>
+        </article>
+        <article class="row g">
+          <h3>对比两个版本</h3>
+          <div class="says"><p>查看两个 PDF、Word、Excel 或文本文件之间有哪些行变了。如果变的是金额或日期，Verify 还会算出相差多少。</p><button type="button" class="quiet" data-example="compare">查看两份示例报价单</button></div>
+          <div class="specimen change-lines">
+            <p class="was">Project fee: $<del>48,000.00</del></p>
+            <p class="is">Project fee: $<ins>56,000.00</ins></p>
+            <p class="delta"><bdi dir="ltr">+$8,000</bdi></p>
           </div>
+        </article>
+        <article class="row g">
+          <h3>找出错误</h3>
+          <div class="says"><p>JSON 文件有错时，Verify 会指出错在哪一行、哪一列，以及怎么改。它还会统计 PDF 的页数和文本文件的行数。</p><button type="button" class="quiet" data-example="error">查看错误示例</button></div>
+          <div class="specimen">
+            <pre class="source" dir="ltr" translate="no"><span><i>2</i>  &quot;language&quot;: &quot;zh&quot;,</span><span class="wrong"><i>3</i>  &quot;pages&quot;: 12<mark>,</mark></span><span><i>4</i>}</span></pre>
+            <p>第 3 行，第 14 列：删除这个逗号。JSON 不允许在右括号前加逗号。</p>
+          </div>
+        </article>
+        <article class="row g">
+          <h3>留存记录</h3>
+          <div class="says"><p>结果可以保存为 PDF、TXT 或 JSON 报告。选择多个文件，Verify 会把校验值写进名为 <code dir="ltr" translate="no">SHA256SUMS</code> 的清单。以后把文件和清单一起选上，就能看出哪个文件变了。</p><button type="button" class="quiet" data-example="list">查看清单示例</button></div>
+          <div class="specimen">
+            <div class="slip">
+              <ul>
+                <li data-state="match"><bdi class="mono">contract.txt</bdi><span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>匹配</span></li>
+                <li data-state="mismatch"><bdi class="mono">prices.csv</bdi><span><svg class="icon i-differs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M15.5 5l-7 14"/></svg>不匹配</span></li>
+                <li data-state="match"><bdi class="mono">notes.txt</bdi><span><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>匹配</span></li>
+              </ul>
+              <p class="mono">SHA256SUMS<br><span dir="ltr">474b2557 … f86a4941</span></p>
+              <div class="seal" data-digest="474b25570fff16a991c07980033f740a3d9d3de49f70b5ef9e1e4b53f86a4941" aria-hidden="true"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+        <div class="w g">
+          <h2 id="privacy-title">文件不离开<em>你的设备。</em></h2>
+          <p class="why">这个页面没有任何发送文件的代码。浏览器还会执行下面这条规则：本页的脚本不能在后台连接任何其他网站，表单也无法提交。<span id="offline" hidden>你可以自己验证：断开网络，再选择一个文件。Verify 照样能用。</span></p>
+          <p class="rule" dir="ltr" translate="no"><i>Content-Security-Policy:</i><br><span>connect-src 'none';</span> <span>form-action 'none'</span></p>
+          <div class="ledger">
+            <h3>保存的报告里有</h3>
+            <ul>
+              <li>文件和文件夹的名称、大小和类型</li>
+              <li>SHA-&NoBreak;256 值、你提供的校验值、检查结果和发现的错误</li>
+              <li>日期，以及行数、页数和差异数量</li>
+            </ul>
+          </div>
+          <div class="ledger">
+            <h3>报告里没有</h3>
+            <ul>
+              <li>文件中的文字或摘录</li>
+              <li>JSON 字段的名称和值</li>
+              <li>你在搜索框里输入的内容</li>
+            </ul>
+          </div>
+          <p class="closing">无需账号，没有 Cookie，也没有跟踪代码。网站的全部代码都在 <a href="https://github.com/atelanceofficial/atelance-verify/tree/main/site">GitHub</a> 上。</p>
+        </div>
+      </section>
+
+      <section class="cli w g sec" id="start" aria-labelledby="start-title">
+        <div class="cli-copy">
+          <h2 id="start-title">在终端里<em>检查 Git 改动。</em></h2>
+          <p>面向开发者：提交之前，先运行这个工具。它的报告会列出 Git 仓库里改了什么，以及哪些文件需要仔细看看。AI 工具一次改动了很多文件时，它最有用。</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>安装 Python 和 Git</h3>
+            <p>需要 Python 3.10 或更高版本，以及 Git 2.20 或更高版本，其他什么都不用装。</p>
+            <p class="step-links"><a href="https://www.python.org/downloads/">Python</a> <a href="https://git-scm.com/downloads">Git</a></p>
+          </li>
+          <li>
+            <h3>下载 Verify</h3>
+            <p>解压 ZIP，在解压后的文件夹里打开终端。</p>
+            <p class="step-links"><a href="https://github.com/atelanceofficial/atelance-verify/archive/refs/heads/main.zip">下载 ZIP</a></p>
+          </li>
+          <li>
+            <h3>运行命令</h3>
+            <p>把 <code dir="ltr" translate="no">/path/to/project</code> 换成你的项目路径。如果终端找不到 <code dir="ltr" translate="no">python</code>，请改用 <code dir="ltr" translate="no">python3</code> 或 <code dir="ltr" translate="no">py</code>。报告会以 <code dir="ltr" translate="no">review.html</code> 为名保存在同一个文件夹里，用浏览器打开即可。</p>
+            <p class="step-links"><a href="/demo-en.html" hreflang="en">打开示例报告（英文）</a></p>
+          </li>
+        </ol>
+        <div class="terminal">
           <div class="command" dir="ltr">
-            <span aria-hidden="true">›</span>
-            <pre><code>python -m atelance_verify <span class="flag">--repo</span> <span class="path">"/path/to/project"</span> <span class="flag">--format</span> html <span class="flag">--output</span> review.html</code></pre>
-            <button class="button secondary" id="copy-cli" dir="auto">复制命令</button>
+            <pre tabindex="0"><code translate="no"><span>python</span> <span>-m atelance_verify</span> <span>--repo &quot;/path/to/project&quot;</span> <span>--format html</span> <span>--output review.html</span> <span>--lang en</span></code></pre>
+            <button type="button" class="quiet" id="copy-cli" dir="auto">复制命令</button>
           </div>
-          <p class="guide">
-            在浏览器中打开 review.html。请将报告保存在被检查的项目之外。如果 python 无法运行，请尝试 python3
-            或 py。 <a href="https://github.com/atelanceofficial/atelance-verify#try-it">完整使用说明</a>
-          </p>
-        </section>
-        <section class="section limits">
-          <div>
-            <h2>Verify 不检查什么</h2>
-            <p>
-              Verify 在浏览器中处理文件。Git 检查使用您提供的状态或 JSON。
-              它不会运行测试，也不保证代码正确或安全。请仅使用您信任的本地仓库。报告可能包含私密文件路径。Verify
-              尚未接受独立安全审计。
-            </p>
-            <a
-              class="button secondary"
-              href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md"
-              >安全政策
-              <svg class="i-external" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M6 18 18 6M7 6h11v11"></path></svg
-            ></a>
-          </div>
-          <div class="monogram" aria-hidden="true">
-            <img src="/mark.svg?v=1.5.0" width="158" height="112" alt="" />
-          </div>
-        </section>
-      </main>
-      <footer>
-        <div>
-          <a class="brand footer-brand" href="https://atelance.com" dir="ltr"
-            ><img src="/brand.svg?v=1.5.0" width="892" height="134" alt="Atelance Verify"
-          /></a>
-          <p>免费且开源。</p>
-          <p class="fine">由 Atelance 开发 · Apache 2.0 · <bdi>v1.5.0</bdi></p>
+          <p class="fine">下一份报告请换一个文件名，因为这个工具从不覆盖已有的文件。它不会运行你的测试，也无法判断代码是否正确或安全。全部选项见<a href="https://github.com/atelanceofficial/atelance-verify#command-line">使用指南</a>（英文）。</p>
         </div>
-        <div class="footer-links">
-          <a href="https://atelance.com">Atelance</a
-          ><a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a
-          ><a href="https://github.com/atelanceofficial/atelance-verify/issues">反馈</a>
-        </div>
-      </footer>
-    </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="w">
+        <p>网站版本 2.0.0。免费开源，采用 Apache 2.0 许⁠可⁠证。</p>
+        <nav aria-label="链接">
+          <a href="https://atelance.com">Atelance</a>
+          <a href="https://github.com/atelanceofficial/atelance-verify">GitHub</a>
+          <a href="https://github.com/atelanceofficial/atelance-verify/issues">反馈</a>
+          <a href="https://github.com/atelanceofficial/atelance-verify/blob/main/SECURITY.md">安全</a>
+        </nav>
+      </div>
+    </footer>
+    <script type="application/json" id="copy">{"copy":"复制","copied":"已复制","copyFailed":"已选中，请手动复制","previous":"上一页","next":"下一页","close":"关闭","nothing":"没有符合条件的结果。","all":"全部","show":"筛选结果","pair":"{label}：{value}","quoted":"“{name}”","leftOut":"已跳过：{names}。","system":"系统文件","bytes":{"other":"{n} 字节"},"files":{"other":"{n} 个文件"},"link":"这个链接用来校验文件“{name}”，但不包含文件本身。请在这里选择你的文件，Verify 会告诉你它是不是正确的那一个。","word":"这枚印章的 SHA-256 值：{hex}","expect":{"ready":"已识别校验值：{algorithm}。现在请选择文件。","several":{"other":"已识别 {n} 个校验值。现在请选择文件，看看哪一个匹配。"},"list":{"other":"清单中有 {n} 个文件的校验值。请选择要核对的文件。"},"asFile":"作为文件打开","signed":"这份清单带有 PGP 签名。Verify 只核对校验值，不验证签名。","damaged":"这份清单中有的校验值不完整。请从发布方那里重新获取清单。","broken":"这个链接不完整或已损坏。请重新复制完整的链接，或请对方再发一次。","report":"这份报告副本不完整或已被改动。请选择原来的报告文件，或使用发布方提供的校验值。","refused":"这段文字没有说明哪个校验值才是正确的。请从发布方的网页复制校验值。","digits":{"other":"这个校验值有 {n} 位，而 SHA-256 值有 64 位。请重新复制完整的校验值。"},"algorithm":"Verify 无法计算 {algorithm}。如果发布方也提供 SHA-256 或 SHA-512 值，请改为粘贴那个值。","unknown":"这段文字里没有校验值。请从发布方的网页复制整串数字和字母。SHA-256 值有 64 位。","help":"下载链接旁边的一长串数字和字母，通常标有 SHA-256。如果没有，留空即可。","slot":"你的文件"},"compare":{"first":"请选择旧版和新版。两个版本都选好后，自动开始对比。","before":"接下来请选择旧版。","after":"接下来请选择新版。","lines":{"other":"{n} 行"}},"progress":{"reading":"正在读取“{name}”","opening":"正在读取文件","left":"大约还需 {time}","page":"第 {n}/{total} 页","files":"已完成 {n}/{total} 个文件"},"messages":{"unreadable":"无法读取“{name}”。文件可能已移动、已删除，或尚未从云端下载。","unreadableAny":"无法读取这些文件。请重新选择。","versions":"对比未能完成。请刷新页面重试。","kept":"之前的结果还在。","retry":"重试","cancelled":"已取消。","busy":"还有一项检查正在进行。请等它完成，或先停止它。","aside":"没有使用“{name}”，因为你已经提供了校验值。","asideList":"没有使用“{name}”，因为你已经提供了另一份清单。","useList":"用这份清单核对","emptyFolder":"这个文件夹里没有可读取的文件。","tooMany":"这里的文件超过 10,000 个。请选择小一些的文件夹。","noFolders":"这个浏览器无法选择文件夹。请打开文件夹，选中里面的全部文件。","folders":"无法对比这两个文件夹。除 .git 和 node_modules 之外，每个文件夹至少要有一个文件。","foldersLimit":"文件夹对比的上限是总共 512 MiB 和 10,000 个文件。更大的文件夹，请在“校验”中生成 SHA-256 清单。","duplicate":"其中一个版本里有两个同名文件。请移除其中一个再试。","git":"这不像是本页这条命令的输出。请在项目文件夹里运行这条命令，再粘贴全部输出。","gitLimit":"Git 输出太大。上限为 8 MiB 和 10,000 个路径。","gitEmpty":"请先粘贴 Git 输出。如果命令没有输出任何内容，就说明没有改动。","textLimit":"文本太长。每一边最多 1 MiB。","textEmpty":"请在两边都粘贴文本。","example":"无法打开示例。请检查网络连接后重试。","ready":"结果已就绪。"},"drop":{"open":"松手，看看它的印章","check":"松手，核对校验值","list":"松手，对照清单核对","fresh":"单独打开","against":"与 {name} 对比","both":"松手，对比两个版本"},"examples":{"label":"示例","title":"选择示例","copyLink":"复制示例链接","kinds":{"verify":["下载的文件","真的是发布方的文件吗？"],"compare":["两份报价单（PDF）","价格和交付日期有什么变化？"],"error":["出错的 JSON 文件","错在哪一行？"],"list":["一份文件清单","三个文件中，哪个变了？"],"fields":["两份订单（JSON）","哪些字段不同？"],"git":["Git 改动","提交之前，哪些文件需要看看？"]},"invoice":{"file":"账单","title":"账单 035","fee":["合计","¥48,000.00","¥58,000.00"],"rows":[["日期","2027年3月12日"],["付款期限","2027年4月11日"],["项目","画册设计"]]},"quote":{"file":"Quote","title":"Quote 024","scope":"Scope","work":"Catalogue design","fee":["Project fee:","$48,000.00","$56,000.00"],"currency":"Currency: USD","date":["Delivery:","12 March 2027","19 March 2027"],"delivery":"Deliverables: PDF, SVG","lines":["Colour and typography","Digital proof included","Reference: 024"],"removed":"Shipping included","added":"One extra revision included"},"list":{"same":[["contract.txt","合同编号：024","生效日期：2027年3月12日"],["notes.txt","数码样稿已确认。"]],"changed":["prices.csv","项目,金额","画册设计,48000","运费,1200","运费,1500"]}},"report":{"back":"返回之前的结果","open":"查看结果","list":"返回清单","another":"新建检查","save":"保存报告","txt":"报告（TXT）","json":"报告（JSON）","print":"打印或存为 PDF","svg":"印章（SVG）","png":"印章（PNG）","sealOf":"“{name}”的印章","created":"生成时间：{date}"},"file":{"title":"文件报告","name":"文件","size":"大小","format":"类型","text":"{encoding} 文本","assumed":"这份文本不是以 UTF-8 保存的，因此按 {encoding} 读取。个别文字可能显示不正确。","unknown":"二进制文件","lines":"行数","noLines":"非文本","pages":"页数","page":"第 {n} 页","perPage":"每页行数","json":"JSON","jsonStates":{"valid":"格式正确","invalid":"格式有误","not_json":"非 JSON","depth_limit":"嵌套过深","size_limit":"未检查"},"types":["对象","数组","字符串","数字","布尔值","null"],"position":"第 {line} 行，第 {column} 列","fix":"{place}：{hint}","coverage":"共 {total} 页，其中 {n} 页有文字。","largeText":"这个文件超过 64 MiB。已统计行数，但没有检查 JSON 语法和冲突标记。","largePdf":"这份 PDF 超过 64 MiB。已计算 SHA-256 值，但没有统计行数。","pdf":{"ok":"行数是估算值，图片中的文字不计在内。","no_text":["没有文字","这份 PDF 没有可读取的文字。扫描的页面要先转换成文字（OCR）。"],"locked":["已加密","要统计行数，请选择不带密码的 PDF 副本。"],"limit":["文件太大","这份 PDF 太大，无法全部读完。行数会统计不全，所以没有显示。"],"unreadable":["无法读取","无法读取这份 PDF 的文字。文件可能已损坏，请换一个副本试试。"],"unavailable":["无法统计","PDF 阅读器未能启动。请刷新页面重试。"]},"findings":{"empty":["文件是空的","如果它不应该是空的，可能是下载中断了，或者没有正确保存。"],"signature":["扩展名与内容不符","如果是下载的文件，请重新下载。如果是你自己保存的，请用正确的格式重新保存。"],"json":["JSON 格式有误","请检查文件中的 JSON 语法。"],"conflict":["这个文件可能含有未解决的合并冲突","找到以 \u003c\u003c\u003c\u003c\u003c\u003c\u003c、======= 或 >>>>>>> 开头的行。保留需要的文字，并删除这几行。"],"sensitive":["可能含有机密信息","不要分享含有私钥或密码的文件。"]},"hints":{"trailing_comma":"删除这个逗号。JSON 不允许在右括号前加逗号。","object_key":"字段名要放在双引号里。","colon":"在字段名和值之间加上冒号。","separator":"这里缺少逗号或右括号。","string":"缺少结束引号，或者文字中的特殊字符写法有误。","trailing_content":"数据结束后还有文字。一个 JSON 文件只能有一个值，多条记录请放进一个数组。","value":"这里应该是一个有效的 JSON 值：双引号里的文字、数字、true、false 或 null。","comment":"删除这条注释。JSON 不允许写注释。","quotes":"这里要用英文直双引号（\"）。","invisible":"这里有一个 JSON 不允许的不可见字符。请删除它。","extra_comma":"删除这个逗号。","cut":"文件到这里就结束了，但数据不完整。可能缺少右括号或引号，也可能是文件被截断了。"},"pasted":"粘贴图片时，浏览器会重新保存图片，所以这个值可能与原文件的值不同。要得到准确的结果，请直接选择原文件。","compare":"与其他文件对比","link":"复制校验链接","linkNote":"复制链接，和文件一起发送。对方打开链接，就能确认收到的正是这个文件。链接包含文件名、大小和 SHA-256 值，不包含文件本身。","alone":"要知道这个文件有没有变，请在下方粘贴下载页面上的校验值，或与另一个文件对比。","later":"如果以后想再次检查这个文件，请先把报告保存为 TXT。到时把文件和报告一起选上就行。","notice":"校验值匹配，只表示文件没有变，不代表文件是安全的。"},"check":{"label":"预期校验值","field":"粘贴下载页面上的校验值","actual":"实际校验值","forget":"移除预期校验值","fromLink":"校验值来自链接。","fromList":"校验值来自“{name}”。","computing":"正在计算 {algorithm}","trying":"{algorithm} 不匹配，正在尝试 {others}","match":"校验值匹配","matchText":"你的文件与生成这个校验值的文件完全相同。","unchanged":"自保存报告以来，你的文件没有改动。","weakMatch":"这个文件的 {algorithm} 值与你提供的值相同。","trust":"这个结果是否可信，取决于校验值的来源是否可信。","renamed":"内容与清单中的“{name}”相同，只是文件名不同。","several":{"other":"你粘贴的 {n} 个校验值中，有一个属于这个文件。有一个匹配就够了。"},"none":{"other":"你粘贴的 {n} 个校验值都不属于这个文件。"},"weak":"{algorithm} 能发现意外损坏，但可能漏掉蓄意的改动。如果发布方也提供 SHA-256 值，请改用它。","mismatch":"校验值不匹配","mismatchText":"你的文件与生成这个校验值的文件不同。请先不要打开它。","linkText":"你选择的文件不是这个链接对应的文件。请先不要打开它。","changed":"保存报告之后，你的文件有过改动或损坏。如果不是你自己改的，请不要打开它。请重新下载，或从备份中恢复。","listChanged":"清单生成之后，你的文件有过改动或损坏。如果不是你自己改的，请不要打开它。请重新下载，或从备份中恢复。","otherFile":"这份报告是为“{name}”保存的。你选择的文件内容与它不同。","listFor":"清单中，这个校验值属于“{name}”。请确认你选对了文件。","notCompared":"你的文件还没有核对。","steps":["确认你复制的是正确的校验值。每个版本、每个系统（Windows、Mac、Linux）都有各自的校验值。","重新下载文件，然后在这里选择。校验值不用重新粘贴。","如果仍然不匹配，不要打开文件，请联系发布方。"],"linkSteps":["这个链接是为“{name}”创建的。请确认你选对了文件。","重新下载文件，然后在这里选择。","如果仍然不匹配，请询问给你发送链接的人。"],"near":{"other":"只有 {n} 位不同，很可能是预期校验值输错了。如果是别的文件，几乎每一位都会不同。"},"size":"文件大小为 {actual}，但应为 {expected}。","short":"下载可能没有完成。","unlisted":"不在清单中","unlistedText":"清单中没有“{name}”，也没有内容相同的文件。","damaged":"清单中的校验值不完整","again":"选择重新下载的文件","other":"选择其他文件","repaste":"重新粘贴校验值","otherList":"选择其他清单"},"versions":{"before":"旧版","after":"新版","identical":"两个文件完全相同","identicalText":"文件名或日期可能不同，但内容相同。","different":"两个文件不同","found":{"other":"{n} 处差异"},"sameData":"数据相同，文件不同","sameText":"文本相同，文件不同","samePdf":"可读取的文字相同，文件不同","invisible":"每一行都相同。差异肉眼看不见，例如换行符或文本编码不同。","onlyEndings":"每一行都相同，只有看不见的换行符不同：原来是 {before}，现在是 {after}。文件从 Windows 转到 Mac，或者反过来，常会这样。","onlyMoved":"只有顺序变了，内容没有变。","endings":"换行符不同：原来是 {before}，现在是 {after}。","pages":"页数不同：原来 {before} 页，现在 {after} 页。","blank":"空行","hidden":"␣ 代表空格。\\u{…} 是字符代码，表示看不见的字符，或看起来与其他字符一样的字符。","rest":"从第 {n} 处起，只复制了文字。金额和日期相差多少，以及字符代码，请在页面上查看。","cut":"这段文字太长，这里没有显示全部改动。“复制差异”会完整复制改动前后的文字。","swap":"新旧对调","instead":"为两个文件生成 SHA-256 清单","another":"新建对比","copy":"复制差异","reasons":{"empty":"“{name}”是空的（0 字节）。请重新下载，或请对方再发一次。","limit":"文件太大，无法逐行对比。上限是每个版本 8 MiB 文本和 100,000 行。","mixed":"两个文件的格式不同，无法逐行对比。请把两个文件存为同一种格式（例如 PDF），再试一次。","binary":"这些文件不是文本，因此对比的是字节。","oneBinary":"其中一个文件不是文本，因此对比的是字节。","partial":"有些部分没有可读取的文字，结果只涵盖其余部分。","repeated":"JSON 中有多个同名字段，因此对比的是行，而不是字段。","raw":"这个 JSON 太大，无法逐个字段对比，因此对比的是行。"},"unread":{"locked":["“{name}”设有密码。请另存一份没有密码的副本，再重新对比。","两个文件都设有密码。请分别另存没有密码的副本，再重新对比。"],"old":["“{name}”不是新版 {format} 格式。请另存为 {ending}，再重新对比。","两个文件都不是新版 {format} 格式。请都另存为 {ending}，再重新对比。"],"no_text":["“{name}”中没有可读取的文字。扫描的页面要先转换成文字（OCR）。","两个文件中都没有可读取的文字。扫描的页面要先转换成文字（OCR）。"],"unreadable":["无法读取“{name}”的文字。文件可能已损坏，请换一个副本试试。","两个文件的文字都无法读取。文件可能已损坏，请换其他副本试试。"],"limit":["“{name}”太大。上限是 64 MiB、1,000 页和 25 秒的读取时间。","两份 PDF 都太大。每份的上限是 64 MiB、1,000 页和 25 秒的读取时间。"],"large":["“{name}”太大。文件本身和解压后的内容都不能超过 64 MiB。","两个文件都太大。每个文件本身和解压后的内容都不能超过 64 MiB。"]},"covers":{"pdf":"对比范围包括文字、表单字段、批注、链接和附件，不包括图片、扫描页、版式和签名。行号是近似值。","word":"对比范围包括文字、表格、批注、链接、脚注、页眉和页脚，不包括图片、格式和自动编号。修订内容按已接受处理。","excel":"对比范围包括单元格的值、文本框、批注、链接、页眉和页脚，不包括公式、格式、图片和图表。","powerpoint":"对比范围包括幻灯片文字、链接和演讲者备注，不包括图片、图表、批注和版式。","json":"字段的顺序、空白和转义写法（\\u0061 = a）不算差异，数组中各项的顺序算差异。"},"approximate":"页码是近似值。","line":"第 {n} 行","paragraph":"第 {n} 段","row":"第 {n} 行","slide":"第 {n} 张幻灯片","notes":{"comment":"批注","link":"链接","attachment":"附件","struck":"删除线","header":"页眉","footer":"页脚","footnote":"脚注","speaker":"演讲者备注","sheet":"工作表名称","box":"文本框"},"kinds":{"changed":"修改","added":"新增","removed":"删除","moved":"移动"},"filters":{"changed":"修改","added":"新增","removed":"删除","moved":"移动"},"absent":{"before":"旧版中没有","after":"新版中没有"},"elsewhere":{"before":"旧版的其他位置也有相同的文字：{place}","after":"新版的其他位置也有相同的文字：{place}"},"movedTo":"移到","search":"搜索差异","digests":"SHA-256 值","bytes":{"title":"差异在文件的什么位置？","busy":"正在对比字节","cut":"新文件只是旧文件的开头部分：有 {start} 相同，末尾的 {removed} 缺失。复制可能中途停止了。","appended":"新文件包含完整的旧文件，末尾多了 {added}。","aligned":{"other":"大小相同，有 {n} 个字节不同。差异始于第 {at} 个字节（偏移量 {offset}）。"},"middle":"开头的 {start} 和末尾的 {end} 没有变。中间的部分变了：原来是 {removed}，现在是 {added}。","apart":"两个文件的开头和末尾都不同。","start":"只有开头相同（{start}）。其余部分变了：原来是 {removed}，现在是 {added}。","end":"只有末尾相同（{end}）。其余部分变了：原来是 {removed}，现在是 {added}。"},"notice":"保存的报告只写明有多少处差异，不写明具体是什么。报告包含文件名、大小和 SHA-256 值，不包含文件中的文字。","noticePlain":"保存的报告包含文件名、大小和 SHA-256 值，不包含文件中的文字。"},"list":{"made":{"other":"{n} 个文件的 SHA-256 清单"},"own":"清单的 SHA-256 值","ownText":"请把这个值存放在别处。以后可以用它确认清单本身有没有被改动。","madeText":"保存清单，并和文件放在一起。它是一个名为 SHA256SUMS 的小文件。以后把文件和清单一起选上，就能看出哪些文件变了。","wrong":"不匹配的文件在清单生成之后有过改动或损坏。如果不是你自己改的，请不要打开它。请重新下载，或从备份中恢复。","stop":"停止","resume":"继续","stopped":{"other":"已停止。已完成 {n} 个文件。"},"allMatch":{"other":"所有文件都匹配"},"matching":{"other":"{n} 个文件匹配"},"rest":{"other":"清单中另有 {n} 个文件没有选择，因此没有核对。"},"restNamed":{"other":"{names}在清单中，但没有选择，因此没有核对。"},"problems":{"mismatch":{"other":"{n} 个文件不匹配"},"missing":{"other":"{n} 个文件缺失"},"unreadable":{"other":"{n} 个文件无法读取"},"damaged":{"other":"{n} 个校验值不完整"},"not_listed":{"other":"{n} 个文件不在清单中"}},"found":"匹配的是“{name}”","notFound":{"other":"{n} 个文件都不匹配"},"against":"已对照 {name} 核对。","pasted":"已对照你粘贴的清单核对。","total":"{files}，共 {size}。","states":{"match":"匹配","mismatch":"不匹配","damaged":"校验值不完整","missing":"缺失","not_listed":"不在清单中","unreadable":"无法读取","waiting":"等待中"},"renamed":"清单中名为“{name}”","save":"保存清单","again":"重新选择文件","compare":"对比这两个文件","earlier":"与以前的清单对比","notice":"清单记录的是每个文件当前的 SHA-256 值，不代表这些文件安全。","noticeChecked":"标为“匹配”的文件与清单中的文件相同。请确认清单来自可信的来源。"},"changes":{"titles":{"files":"文件差异","folder":"文件夹差异","git":"Git 状态"},"found":{"other":"{n} 个文件不同"},"uncommitted":{"other":"{n} 个文件尚未提交"},"none":{"git":"这份输出中没有改动","files":"没有任何差异","contents":"文件内容相同"},"places":{"other":"只有 {n} 个文件的名称或位置变了。"},"kinds":{"untracked":["未跟踪","未跟踪"],"conflict":["冲突","冲突"],"renamed":["改名","改名"]},"staged":["已暂存","部分暂存"],"uncertain":"不确定","filtered":"标为“不确定”的文件可能没有改动。它们经过 Git LFS 之类的 Git 过滤器，而 Verify 从不运行过滤器。如果你信任这个项目，请运行“git status”。它只列出真正有改动的文件。","renames":"改了名的文件会出现两次：旧文件名标为“{removed}”，新文件名标为“{added}”。","was":"原为：{name}","noFindings":"没有需要特别留意的地方。","only":{"staged":"这里只列出已暂存的改动和冲突。","working":"这里只列出尚未暂存的改动和冲突。"},"suggestions":"值得留意","search":"搜索文件路径","lines":"显示有改动的行","notice":"这些建议只以文件路径为依据，不能说明内容是否正确或安全。","noticeGit":"没有运行测试，也没有检查代码是否正确或安全。分享报告前，请检查其中的文件路径。","findings":{"conflict":["存在合并冲突","请先解决冲突，再提交。"],"test_removed":["有测试文件被删除或改名","如果只是改了名，就不用处理。如果是删除，请确认是否还需要这个测试。"],"sensitive":["可能含有机密信息的文件","分享之前，请检查其中是否含有密码、密钥或访问设置。"],"manifest":["依赖文件有改动","如果新增了软件包，请检查它们及其许可证。"],"lock_only":["锁文件有改动","列出软件包的文件却没有变。请查明锁文件为什么会变。"],"no_test_change":["代码改了，测试没改","运行相关测试，再看看是否需要新的测试。"],"partial":["只暂存了一部分的文件","只有已暂存的部分会进入提交。请确认这是你想要的。"],"test_changed":["测试文件有改动","检查改动后的测试，并运行一遍。"],"untracked":["Git 尚未跟踪的新文件","决定哪些要添加，哪些要忽略。"]}}}</script>
   </body>
 </html>

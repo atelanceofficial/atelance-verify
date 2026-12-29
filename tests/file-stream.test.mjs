@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { File } from "node:buffer";
 import engine from "../site/review-engine.js";
-import { inspectStream } from "../site/file-stream.mjs";
+import { digestStream, inspectStream } from "../site/file-stream.mjs";
 import { compareVersions } from "../site/compare-versions.mjs";
 
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -189,6 +189,27 @@ test("files above 64 MiB never require a whole buffer, even with no signature", 
   assert(progress.every((n, i) => !i || n > progress[i - 1]));
 });
 
+test("a very large text in an old encoding gets the same answer as a small one", async () => {
+  // Almost all of it is ASCII. The first other letter comes in the last slice, and it decides.
+  const lines = Buffer.from("Tutar;1\n".repeat(chunk / 8)), slices = engine.MAXFILE / chunk, streamed = (file, legacy) => inspectStream(file, true, undefined, undefined, undefined, legacy);
+  const inspect = (part, end, legacy) => engine.inspect({
+    name: "liste.csv", size: engine.MAXFILE + end.length,
+    arrayBuffer: () => assert.fail("must not load the entire file"),
+    slice: (from, to) => new Blob([from < engine.MAXFILE ? part.subarray(0, to - from) : end]),
+  }, hash, undefined, { large: (file) => streamed(file, legacy) });
+  await Promise.all(Object.entries({
+    "Windows-1254": "deee6765720dfd6c6b0a676fee6c", "Windows-1252": "4dfc6e6368656e0a80203130", "Windows-1256": "e3d1cdc8c70ac7e1e3cde3cf", GB18030: "d5e2cac70abec9cec4bcfe",
+  }).map(async ([legacy, hex]) => {
+    const end = Buffer.from(hex, "hex"), small = engine.readText(Buffer.concat([lines, end]), false, undefined, legacy), large = await inspect(lines, end, legacy);
+    assert.deepEqual([large.format, large.lines, large.text_checked], [legacy, small.lines + (slices - 1) * (chunk / 8), true]);
+    assert.equal(small.format, legacy);
+  }));
+  // Bytes that could be letters are not yet a text.
+  assert.equal((await inspect(Buffer.alloc(chunk, 0xe7), Buffer.of(0xe7), "Windows-1254")).format, "unknown");
+  for (const [end, legacy, encoding] of [["ş", "Windows-1254", "UTF-8"], [[0xfe], "", undefined], [[1, 0xfe], "Windows-1254", undefined], [[0x81, 0xfe], "Windows-1252", undefined], [[0xd5], "GB18030", undefined]])
+    assert.equal((await streamed(new File([lines, Buffer.from(end)], "x"), legacy)).encoding, encoding, `${end} ${legacy}`);
+});
+
 test("streamed text and PDFs keep useful metadata without claiming full validation", async () => {
   const file = (prefix, name) => ({
     name,
@@ -208,9 +229,12 @@ test("streamed text and PDFs keep useful metadata without claiming full validati
   assert.equal(result.summary.before.lines, 6);
   assert.equal(result.summary.after.pdf_status, "limit");
   assert.equal(result.summary.method, "bytes");
-  assert.equal(result.summary.reason, "limit");
+  assert.equal(result.summary.reason, "mixed");
   assert.equal(result.summary.counts, null);
   assert.deepEqual(result.edits, []);
+  const again = async (file, tryText) => ({ ...(await large(file, tryText)), sha256: hash(file.name) });
+  for (const [a, b, reason] of [[text, file("[]", "next.json"), "limit"], [pdf, file("%PDF-1.7", "next.pdf"), "unread"]])
+    assert.equal((await compareVersions(a, b, { engine, hash, large: again, pdf: () => assert.fail("too large") })).summary.reason, reason);
 });
 
 test("batch selection retains its aggregate limit, independently of single-file parsing", async () => {
@@ -222,4 +246,20 @@ test("batch selection retains its aggregate limit, independently of single-file 
     engine.compare(tooBig, tooBig, () => assert.fail(), "files"),
     /limit/,
   );
+});
+
+test("every published algorithm agrees with OpenSSL across slice boundaries", async () => {
+  const bytes = Uint8Array.from({ length: chunk + 12345 }, (_, i) => (i * 7 + (i >> 9)) & 255);
+  const known = {
+    MD5: "md5", "SHA-1": "sha1", "SHA-224": "sha224", "SHA-256": "sha256", "SHA-384": "sha384", "SHA-512": "sha512",
+    "SHA3-256": "sha3-256", "SHA3-512": "sha3-512", BLAKE2b: "blake2b512",
+  };
+  const seen = [];
+  const found = await digestStream(new File([bytes], "a.bin"), [...Object.keys(known), "BLAKE3"], (percent) => seen.push(percent));
+  for (const [name, id] of Object.entries(known)) assert.equal(found[name], createHash(id).update(bytes).digest("hex"), name);
+  assert.equal(found.BLAKE3.length, 64);
+  assert.equal(seen.at(-1), 100);
+  const empty = await digestStream(new File([], "empty"), ["BLAKE3", "SHA-256"]);
+  assert.equal(empty.BLAKE3, "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262");
+  assert.equal(empty["SHA-256"], hash(new Uint8Array()));
 });

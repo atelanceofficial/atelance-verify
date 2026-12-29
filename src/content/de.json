@@ -1,0 +1,827 @@
+{
+  "meta": {
+    "title": "Atelance Verify: SHA-256 prüfen und Dateien vergleichen",
+    "description": "Downloads per SHA-256 prüfen. Zeile für Zeile sehen, worin sich zwei PDF-, Word-, Excel- oder Textdateien unterscheiden. Ihre Dateien bleiben auf Ihrem Gerät.",
+    "image": "Das Siegel von Verify in smaragdgrüner Emaille mit goldener Lünette"
+  },
+  "nav": {
+    "skip": "Zum Inhalt springen",
+    "menu": "Menü",
+    "language": "Sprache",
+    "features": "Funktionen",
+    "privacy": "Datenschutz",
+    "start": "Für Entwickler"
+  },
+  "hero": {
+    "title": "Ist Ihre Datei *noch dieselbe?*",
+    "lead": "Prüfen Sie, ob ein Download dem Original entspricht. Vergleichen Sie zwei Versionen Zeile für Zeile. Ihre Dateien bleiben auf Ihrem Gerät.",
+    "choose": "Dateien wählen",
+    "examples": "Beispiele",
+    "free": "Kostenlos und ohne Konto.",
+    "word": "Wort eingeben, Siegel sehen",
+    "replay": "Namenszug neu zeichnen",
+    "pause": "Zeichnen anhalten",
+    "resume": "Zeichnen fortsetzen"
+  },
+  "link": {
+    "title": "Ist es *die richtige Datei?*",
+    "unnamed": "Mit diesem Link prüfen Sie eine bestimmte Datei. Er enthält die Datei selbst nicht. Wählen Sie hier Ihre Datei. Verify zeigt Ihnen, ob es genau die richtige ist.",
+    "trust": "Die Prüfsumme im Link stammt von der Person, die den Link erstellt hat, nicht von Atelance. Wenn Sie dieser Person nicht vertrauen, kopieren Sie die Prüfsumme von der Seite des Anbieters und fügen Sie sie unten ein."
+  },
+  "bench": {
+    "title": "Dateien prüfen",
+    "script": "Verify konnte nicht starten. Es braucht JavaScript und einen aktuellen Browser. Laden Sie die Seite neu oder versuchen Sie es mit einem anderen Browser.",
+    "tabs": {
+      "verify": "Prüfen",
+      "compare": "Vergleichen",
+      "git": "Git"
+    },
+    "pick": "Wählen oder hier ablegen",
+    "tap": "Zum Auswählen tippen",
+    "remove": "Entfernen",
+    "cancel": "Abbrechen",
+    "clear": "Leeren",
+    "copyCommand": "Befehl kopieren",
+    "verify": {
+      "title": "Datei wählen, *Siegel sehen.*",
+      "text": "Verify berechnet den SHA-256-Wert Ihrer Datei: einen Fingerabdruck aus 64 Ziffern und Buchstaben. Daraus entsteht das Siegel. Ändert sich auch nur ein Byte der Datei, ändern sich Wert und Siegel. Ihre Datei bleibt auf Ihrem Gerät.",
+      "folder": "Ordner wählen",
+      "drop": "oder auf diese Seite ziehen"
+    },
+    "compare": {
+      "title": "Zwei Versionen *nebeneinander.*",
+      "source": "Was möchten Sie vergleichen?",
+      "files": "Dateien",
+      "folders": "Ordner",
+      "text": "Texte",
+      "before": "Ältere Version",
+      "after": "Neuere Version",
+      "beforeFolder": "Älterer Ordner",
+      "afterFolder": "Neuerer Ordner",
+      "swap": "Versionen tauschen",
+      "kinds": "PDF-, Word-, Excel-, PowerPoint- und Textdateien werden Zeile für Zeile verglichen, JSON Feld für Feld, alle anderen Byte für Byte.",
+      "hint": "Der Vergleich beginnt, sobald beide ausgewählt sind.",
+      "run": "Vergleichen",
+      "sample": "Zwei Beispielangebote ansehen"
+    },
+    "git": {
+      "title": "Ein letzter Blick *vor dem Commit.*",
+      "text": "Für Entwickler: Führen Sie den Befehl im Projektordner aus und fügen Sie die ganze Ausgabe hier ein. Verify zeigt, welche Dateien sich geändert haben und welche Sie genauer ansehen sollten.",
+      "input": "Git-Ausgabe oder Verify-Bericht (JSON)",
+      "run": "Auswerten",
+      "open": "Datei öffnen",
+      "codes": "Was bedeuten die Statuscodes?",
+      "codesText": "Git schreibt vor jeden Dateinamen zwei Zeichen. Das erste steht für Änderungen, die Sie mit `git add` vorgemerkt haben, das zweite für Änderungen, die noch nicht vorgemerkt sind. Ein Leerzeichen bedeutet: keine Änderung. Verify zeigt es als Punkt."
+    }
+  },
+  "change": {
+    "title": "Andere Ziffer, *anderes Siegel.*",
+    "text": "Diese beiden Rechnungen unterscheiden sich in einer einzigen Ziffer. Trotzdem sind {n} der {total} Stellen ihrer SHA-256-Werte verschieden, und ihre Siegel sehen sich überhaupt nicht ähnlich.",
+    "open": "Beide vergleichen",
+    "note": "Das Siegel ist nur ein Bild des SHA-256-Werts. Es ist keine elektronische Signatur und kein elektronisches Siegel im rechtlichen Sinn. Verify vergleicht nicht die Bilder, sondern alle 64 Stellen der Werte."
+  },
+  "features": {
+    "title": "Was kann Verify?",
+    "verify": {
+      "title": "Downloads prüfen",
+      "text": "Fügen Sie die Prüfsumme von der Download-Seite ein. Verify erkennt ihre Art (SHA-256, MD5 und andere) und vergleicht sie Stelle für Stelle mit der Prüfsumme Ihrer Datei.",
+      "sample": "Alle {n} Stellen stimmen überein.",
+      "open": "Geprüften Download ansehen"
+    },
+    "compare": {
+      "title": "Versionen vergleichen",
+      "text": "Sehen Sie, in welchen Zeilen sich zwei PDF-, Word-, Excel- oder Textdateien unterscheiden. Bei Beträgen und Terminen rechnet Verify auch den Unterschied aus.",
+      "open": "Zwei Beispielangebote ansehen"
+    },
+    "inspect": {
+      "title": "Fehler finden",
+      "text": "Ist eine JSON-Datei fehlerhaft, zeigt Verify, in welcher Zeile und Spalte der Fehler steckt und wie Sie ihn beheben. Außerdem zählt es die Seiten eines PDFs und die Zeilen einer Textdatei.",
+      "open": "Beispielfehler ansehen"
+    },
+    "list": {
+      "title": "Ergebnisse festhalten",
+      "text": "Speichern Sie das Ergebnis als Bericht (PDF, TXT oder JSON). Wenn Sie mehrere Dateien wählen, schreibt Verify ihre SHA-256-Werte in eine Liste namens `SHA256SUMS`. Wählen Sie später die Dateien zusammen mit der Liste, um zu sehen, welche Datei sich geändert hat.",
+      "open": "Beispielliste ansehen"
+    }
+  },
+  "privacy": {
+    "title": "Ihre Datei bleibt *auf Ihrem Gerät.*",
+    "text": "Kein Code auf dieser Seite versendet Ihre Dateien. Außerdem befolgt Ihr Browser die Regel unten: Skripte auf dieser Seite können im Hintergrund keine andere Website erreichen, und Formulare lassen sich nicht abschicken.",
+    "kept": {
+      "title": "Ein gespeicherter Bericht enthält",
+      "items": [
+        "Namen von Dateien und Ordnern, Größen und Typen",
+        "SHA-256-Werte, von Ihnen angegebene Prüfsummen, das Ergebnis und gefundene Fehler",
+        "Das Datum und die Zahl der Zeilen, Seiten und Unterschiede"
+      ]
+    },
+    "left": {
+      "title": "Er enthält nie",
+      "items": [
+        "Text oder Auszüge aus Ihren Dateien",
+        "Namen und Werte von JSON-Feldern",
+        "Ihre Eingaben im Suchfeld"
+      ]
+    },
+    "closing": "Kein Konto, keine Cookies, kein Tracking-Code. Der gesamte Code dieser Seite liegt [auf GitHub](source).",
+    "offline": "Überzeugen Sie sich selbst: Trennen Sie die Internetverbindung und wählen Sie eine Datei. Verify funktioniert trotzdem."
+  },
+  "start": {
+    "title": "Git-Änderungen *im Terminal prüfen.*",
+    "text": "Für Entwickler: Starten Sie dieses Programm vor dem Commit. Sein Bericht zeigt, was sich in Ihrem Git-Repository geändert hat und welche Dateien Sie genauer ansehen sollten. Das hilft vor allem, wenn ein KI-Werkzeug viele Dateien auf einmal geändert hat.",
+    "install": {
+      "title": "Python und Git installieren",
+      "text": "Sie brauchen Python 3.10 oder neuer und Git 2.20 oder neuer, sonst nichts."
+    },
+    "download": {
+      "title": "Verify herunterladen",
+      "text": "Entpacken Sie die ZIP-Datei und öffnen Sie im entpackten Ordner ein Terminal.",
+      "link": "Als ZIP herunterladen"
+    },
+    "run": {
+      "title": "Befehl ausführen",
+      "text": "Ersetzen Sie `/path/to/project` durch den Pfad Ihres Projekts. Kennt Ihr Terminal `python` nicht, schreiben Sie stattdessen `python3` oder `py`. Der Bericht wird im selben Ordner als `review.html` gespeichert. Öffnen Sie ihn im Browser."
+    },
+    "note": "Geben Sie dem nächsten Bericht einen anderen Namen, denn das Programm überschreibt nie eine Datei. Es führt Ihre Tests nicht aus und kann nicht sagen, ob der Code richtig oder sicher ist. Alle Optionen stehen in der [Anleitung](readme) (englisch).",
+    "sample": "Beispielbericht öffnen (englisch)"
+  },
+  "footer": {
+    "text": "Website {version}. Kostenlos und quelloffen unter der Apache-2.0-Lizenz.",
+    "links": "Links",
+    "feedback": "Feedback",
+    "security": "Sicherheit"
+  },
+  "missing": {
+    "meta": "Seite nicht gefunden | Atelance Verify",
+    "title": "Diese Seite *gibt es nicht.*",
+    "text": "Vielleicht ist der Link veraltet oder enthält einen Tippfehler.",
+    "home": "Verify öffnen"
+  },
+  "app": {
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Markiert, bitte selbst kopieren",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "close": "Schließen",
+    "nothing": "Keine Treffer.",
+    "all": "Alle",
+    "show": "Anzeige filtern",
+    "pair": "{label}: {value}",
+    "quoted": "„{name}“",
+    "leftOut": "Ausgelassen: {names}.",
+    "system": "Systemdateien",
+    "bytes": {
+      "one": "{n} Byte",
+      "other": "{n} Byte"
+    },
+    "files": {
+      "one": "{n} Datei",
+      "other": "{n} Dateien"
+    },
+    "link": "Mit diesem Link prüfen Sie die Datei „{name}“. Er enthält die Datei selbst nicht. Wählen Sie hier Ihre Datei. Verify zeigt Ihnen, ob es genau die richtige ist.",
+    "word": "SHA-256-Wert dieses Siegels: {hex}",
+    "expect": {
+      "ready": "Prüfsumme erkannt: {algorithm}. Wählen Sie jetzt die Datei.",
+      "several": {
+        "one": "{n} Prüfsumme erkannt. Wählen Sie jetzt die Datei, um zu sehen, ob sie passt.",
+        "other": "{n} Prüfsummen erkannt. Wählen Sie jetzt die Datei, um zu sehen, welche passt."
+      },
+      "list": {
+        "one": "Die Liste enthält die Prüfsumme von {n} Datei. Wählen Sie jetzt die Dateien, die Sie prüfen möchten.",
+        "other": "Die Liste enthält die Prüfsummen von {n} Dateien. Wählen Sie jetzt die Dateien, die Sie prüfen möchten."
+      },
+      "asFile": "Als Datei öffnen",
+      "signed": "Diese Liste ist mit PGP signiert. Verify vergleicht die Werte, prüft aber nicht die Signatur.",
+      "damaged": "Einige Prüfsummen in dieser Liste sind unvollständig. Holen Sie die Liste noch einmal beim Anbieter.",
+      "broken": "Dieser Link ist unvollständig oder beschädigt. Kopieren Sie den ganzen Link noch einmal oder bitten Sie um einen neuen.",
+      "report": "Diese Kopie eines Berichts ist unvollständig oder wurde verändert. Wählen Sie die ursprüngliche Berichtsdatei oder verwenden Sie die Prüfsumme des Anbieters.",
+      "refused": "Aus diesem Text geht nicht hervor, welche Prüfsumme die richtige ist. Kopieren Sie die Prüfsumme von der Seite des Anbieters.",
+      "digits": {
+        "one": "Diese Prüfsumme hat {n} Stelle. Ein SHA-256-Wert hat 64. Kopieren Sie noch einmal die ganze Prüfsumme.",
+        "other": "Diese Prüfsumme hat {n} Stellen. Ein SHA-256-Wert hat 64. Kopieren Sie noch einmal die ganze Prüfsumme."
+      },
+      "algorithm": "Verify kann {algorithm} nicht berechnen. Nennt der Anbieter auch einen SHA-256- oder SHA-512-Wert, fügen Sie diesen ein.",
+      "unknown": "In diesem Text steht keine Prüfsumme. Kopieren Sie die ganze Reihe aus Ziffern und Buchstaben von der Seite des Anbieters. Bei SHA-256 sind es 64.",
+      "help": "Eine lange Reihe aus Ziffern und Buchstaben neben dem Download, oft mit „SHA-256“ beschriftet. Wenn es keine gibt, lassen Sie das Feld leer.",
+      "slot": "Ihre Datei"
+    },
+    "compare": {
+      "first": "Wählen Sie die ältere und die neuere Version. Der Vergleich beginnt, sobald beide ausgewählt sind.",
+      "before": "Wählen Sie jetzt die ältere Version.",
+      "after": "Wählen Sie jetzt die neuere Version.",
+      "lines": {
+        "one": "{n} Zeile",
+        "other": "{n} Zeilen"
+      }
+    },
+    "progress": {
+      "reading": "„{name}“ wird gelesen",
+      "opening": "Dateien werden gelesen",
+      "left": "noch etwa {time}",
+      "page": "Seite {n} von {total}",
+      "files": "{n} von {total} Dateien fertig"
+    },
+    "messages": {
+      "unreadable": "„{name}“ ließ sich nicht lesen. Vielleicht wurde die Datei verschoben, gelöscht oder noch nicht aus der Cloud geladen.",
+      "unreadableAny": "Die Dateien ließen sich nicht lesen. Wählen Sie sie noch einmal aus.",
+      "versions": "Der Vergleich ließ sich nicht abschließen. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+      "kept": "Ihr vorheriges Ergebnis ist noch da.",
+      "retry": "Erneut versuchen",
+      "cancelled": "Abgebrochen.",
+      "busy": "Es läuft noch eine Prüfung. Warten Sie, bis sie fertig ist, oder halten Sie sie an.",
+      "aside": "„{name}“ wurde nicht verwendet, weil Sie schon eine Prüfsumme angegeben hatten.",
+      "asideList": "„{name}“ wurde nicht verwendet, weil Sie schon eine andere Liste angegeben hatten.",
+      "useList": "Mit dieser Liste prüfen",
+      "emptyFolder": "In diesem Ordner gibt es keine lesbaren Dateien.",
+      "tooMany": "Das sind mehr als 10.000 Dateien. Wählen Sie einen kleineren Ordner.",
+      "noFolders": "Dieser Browser kann keine Ordner auswählen. Öffnen Sie den Ordner und wählen Sie alle Dateien darin aus.",
+      "folders": "Die Ordner ließen sich nicht vergleichen. In jedem muss mindestens eine Datei außerhalb von .git und node_modules liegen.",
+      "foldersLimit": "Ein Ordnervergleich ist auf insgesamt 512 MiB und 10.000 Dateien begrenzt. Erstellen Sie für größere Ordner unter „Prüfen“ eine SHA-256-Liste.",
+      "duplicate": "Eine der Versionen enthält zwei Dateien mit demselben Namen. Entfernen Sie eine davon und versuchen Sie es noch einmal.",
+      "git": "Das sieht nicht nach der Ausgabe des hier gezeigten Befehls aus. Führen Sie den Befehl im Projektordner aus und fügen Sie die ganze Ausgabe ein.",
+      "gitLimit": "Die Git-Ausgabe ist zu groß. Die Grenze liegt bei 8 MiB und 10.000 Pfaden.",
+      "gitEmpty": "Fügen Sie zuerst die Git-Ausgabe ein. Hat der Befehl nichts ausgegeben, gibt es keine Änderungen.",
+      "textLimit": "Der Text ist zu lang. In jedes Feld passt höchstens 1 MiB.",
+      "textEmpty": "Fügen Sie in beide Felder Text ein.",
+      "example": "Das Beispiel ließ sich nicht öffnen. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.",
+      "ready": "Das Ergebnis ist da."
+    },
+    "drop": {
+      "open": "Loslassen und das Siegel sehen",
+      "check": "Loslassen und mit der Prüfsumme vergleichen",
+      "list": "Loslassen und mit der Liste vergleichen",
+      "fresh": "Einzeln öffnen",
+      "against": "Mit {name} vergleichen",
+      "both": "Loslassen und vergleichen"
+    },
+    "examples": {
+      "label": "Beispiel",
+      "title": "Beispiel wählen",
+      "copyLink": "Link zu diesem Beispiel kopieren",
+      "kinds": {
+        "verify": [
+          "Ein Download",
+          "Ist es wirklich die Datei des Anbieters?"
+        ],
+        "compare": [
+          "Zwei Angebote (PDF)",
+          "Wie haben sich Preis und Termin geändert?"
+        ],
+        "error": [
+          "Eine fehlerhafte JSON-Datei",
+          "In welcher Zeile steckt der Fehler?"
+        ],
+        "list": [
+          "Eine Liste mit drei Dateien",
+          "Welche hat sich geändert?"
+        ],
+        "fields": [
+          "Zwei Bestellungen (JSON)",
+          "Welche Felder sind anders?"
+        ],
+        "git": [
+          "Änderungen in Git",
+          "Welche Dateien sollten Sie vor dem Commit ansehen?"
+        ]
+      },
+      "invoice": {
+        "file": "Rechnung",
+        "title": "Rechnung 036",
+        "fee": [
+          "Gesamtbetrag",
+          "48.000,00 €",
+          "58.000,00 €"
+        ],
+        "rows": [
+          [
+            "Datum",
+            "12. März 2027"
+          ],
+          [
+            "Fällig am",
+            "11. April 2027"
+          ],
+          [
+            "Leistung",
+            "Kataloggestaltung"
+          ]
+        ]
+      },
+      "quote": {
+        "file": "Angebot",
+        "title": "Angebot 024",
+        "scope": "Leistungsumfang",
+        "work": "Kataloggestaltung",
+        "fee": [
+          "Projekthonorar:",
+          "48.000,00 €",
+          "56.000,00 €"
+        ],
+        "currency": "Währung: EUR",
+        "date": [
+          "Liefertermin:",
+          "12. März 2027",
+          "19. März 2027"
+        ],
+        "delivery": "Lieferformate: PDF, SVG",
+        "lines": [
+          "Farbe und Typografie",
+          "Digitalproof inklusive",
+          "Referenz: 024"
+        ],
+        "removed": "Versand inklusive",
+        "added": "Eine weitere Korrekturschleife inklusive"
+      },
+      "list": {
+        "same": [
+          [
+            "vertrag.txt",
+            "Vertrag 024",
+            "Beginn: 12. März 2027"
+          ],
+          [
+            "notizen.txt",
+            "Der Digitalproof ist freigegeben."
+          ]
+        ],
+        "changed": [
+          "preise.csv",
+          "Position;Betrag",
+          "Katalog;48000",
+          "Versand;1200",
+          "Versand;1500"
+        ]
+      }
+    },
+    "report": {
+      "back": "Zurück zum vorherigen Ergebnis",
+      "open": "Ergebnis anzeigen",
+      "list": "Zurück zur Liste",
+      "another": "Neue Prüfung",
+      "save": "Bericht speichern",
+      "txt": "Bericht (TXT)",
+      "json": "Bericht (JSON)",
+      "print": "Drucken oder als PDF speichern",
+      "svg": "Siegel (SVG)",
+      "png": "Siegel (PNG)",
+      "sealOf": "Siegel von {name}",
+      "created": "Erstellt am {date}"
+    },
+    "file": {
+      "title": "Dateibericht",
+      "name": "Datei",
+      "size": "Größe",
+      "format": "Typ",
+      "text": "Text, {encoding}",
+      "assumed": "Dieser Text ist nicht in UTF-8 gespeichert. Er wurde als {encoding} gelesen, deshalb können einige Buchstaben falsch aussehen.",
+      "unknown": "Binärdatei",
+      "lines": "Zeilen",
+      "noLines": "Kein Text",
+      "pages": "Seiten",
+      "page": "Seite {n}",
+      "perPage": "Zeilen pro Seite",
+      "json": "JSON",
+      "jsonStates": {
+        "valid": "Gültig",
+        "invalid": "Ungültig",
+        "not_json": "Kein JSON",
+        "depth_limit": "Zu tief verschachtelt",
+        "size_limit": "Nicht geprüft"
+      },
+      "types": [
+        "Objekt",
+        "Array",
+        "Zeichenkette",
+        "Zahl",
+        "Wahrheitswert",
+        "null"
+      ],
+      "position": "Zeile {line}, Spalte {column}",
+      "fix": "{place}: {hint}",
+      "coverage": "Seiten mit Text: {n} von {total}.",
+      "largeText": "Diese Datei ist größer als 64 MiB. Die Zeilen wurden gezählt, JSON-Syntax und Konfliktmarkierungen aber nicht geprüft.",
+      "largePdf": "Dieses PDF ist größer als 64 MiB. Der SHA-256-Wert wurde berechnet, die Zeilen wurden nicht gezählt.",
+      "pdf": {
+        "ok": "Die Zeilenzahl ist geschätzt. Text in Bildern wird nicht mitgezählt.",
+        "no_text": [
+          "Kein Text",
+          "Dieses PDF enthält keinen lesbaren Text. Gescannte Seiten müssen zuerst in Text umgewandelt werden (OCR)."
+        ],
+        "locked": [
+          "Passwortgeschützt",
+          "Wählen Sie eine Kopie des PDFs ohne Passwort, damit Verify die Zeilen zählen kann."
+        ],
+        "limit": [
+          "Zu groß",
+          "Dieses PDF ist zu groß, um ganz gelesen zu werden. Die Zeilenzahl wäre unvollständig und wird deshalb nicht angezeigt."
+        ],
+        "unreadable": [
+          "Nicht lesbar",
+          "Der Text dieses PDFs ließ sich nicht lesen. Vielleicht ist die Datei beschädigt. Versuchen Sie es mit einer anderen Kopie."
+        ],
+        "unavailable": [
+          "Nicht verfügbar",
+          "Das Modul zum Lesen von PDFs ließ sich nicht starten. Laden Sie die Seite neu und versuchen Sie es noch einmal."
+        ]
+      },
+      "findings": {
+        "empty": [
+          "Die Datei ist leer",
+          "Wenn das nicht so sein soll, wurde vielleicht der Download abgebrochen oder die Datei nicht richtig gespeichert."
+        ],
+        "signature": [
+          "Dateiendung und Inhalt passen nicht zusammen",
+          "Wenn Sie die Datei heruntergeladen haben, wiederholen Sie den Download. Wenn Sie die Datei selbst gespeichert haben, speichern Sie sie noch einmal im richtigen Format."
+        ],
+        "json": [
+          "Das JSON ist ungültig",
+          "Prüfen Sie die JSON-Syntax der Datei."
+        ],
+        "conflict": [
+          "Diese Datei enthält vielleicht einen ungelösten Merge-Konflikt",
+          "Suchen Sie Zeilen, die mit <<<<<<<, ======= oder >>>>>>> beginnen. Behalten Sie den Text, den Sie brauchen, und löschen Sie diese Zeilen."
+        ],
+        "sensitive": [
+          "Die Datei enthält vielleicht Zugangsdaten",
+          "Geben Sie Dateien mit privaten Schlüsseln oder Passwörtern nicht weiter."
+        ]
+      },
+      "hints": {
+        "trailing_comma": "Löschen Sie dieses Komma. Vor einer schließenden Klammer erlaubt JSON keines.",
+        "object_key": "Setzen Sie den Feldnamen in doppelte Anführungszeichen.",
+        "colon": "Setzen Sie einen Doppelpunkt zwischen Feldname und Wert.",
+        "separator": "Hier fehlt ein Komma oder eine schließende Klammer.",
+        "string": "Das schließende Anführungszeichen fehlt, oder ein Sonderzeichen im Text ist falsch geschrieben.",
+        "trailing_content": "Nach dem Ende der Daten steht noch Text. Eine JSON-Datei enthält nur einen einzigen Wert: Mehrere Datensätze gehören in ein Array.",
+        "value": "Hier muss ein gültiger JSON-Wert stehen: Text in doppelten Anführungszeichen, eine Zahl, true, false oder null.",
+        "comment": "JSON erlaubt keine Kommentare. Löschen Sie diesen.",
+        "quotes": "Verwenden Sie hier doppelte gerade Anführungszeichen (\").",
+        "invisible": "Hier steht ein unsichtbares Zeichen, das JSON nicht erlaubt. Löschen Sie es.",
+        "extra_comma": "Löschen Sie dieses Komma.",
+        "cut": "Die Datei endet hier, aber die Daten sind unvollständig. Eine schließende Klammer oder ein Anführungszeichen fehlt, oder die Datei wurde abgeschnitten."
+      },
+      "pasted": "Beim Einfügen speichert der Browser ein Bild neu. Deshalb kann die Originaldatei einen anderen Wert haben. Um sicherzugehen, wählen Sie die Originaldatei.",
+      "compare": "Mit anderer Datei vergleichen",
+      "link": "Link zum Prüfen kopieren",
+      "linkNote": "Kopieren Sie den Link und schicken Sie ihn zusammen mit der Datei. Wer ihn öffnet, kann prüfen, ob genau diese Datei angekommen ist. Der Link enthält Namen, Größe und SHA-256-Wert der Datei, nicht die Datei selbst.",
+      "alone": "Ob sich diese Datei geändert hat, zeigt ein Vergleich. Fügen Sie unten die Prüfsumme von der Download-Seite ein oder vergleichen Sie die Datei mit einer anderen.",
+      "later": "Um die Datei später noch einmal zu prüfen, speichern Sie den Bericht als TXT. Dann genügt es, die Datei und den Bericht zusammen auszuwählen.",
+      "notice": "Eine Übereinstimmung zeigt, dass sich die Datei nicht geändert hat. Sie zeigt nicht, dass die Datei sicher ist."
+    },
+    "check": {
+      "label": "Erwartete Prüfsumme",
+      "field": "Prüfsumme von der Download-Seite einfügen",
+      "actual": "Prüfsumme dieser Datei",
+      "forget": "Erwartete Prüfsumme entfernen",
+      "fromLink": "Diese Prüfsumme stammt aus dem Link.",
+      "fromList": "Diese Prüfsumme stammt aus {name}.",
+      "computing": "Berechnung läuft: {algorithm}",
+      "trying": "Keine Übereinstimmung mit {algorithm}. Nächster Versuch: {others}",
+      "match": "Stimmt überein",
+      "matchText": "Ihre Datei ist genau die Datei, zu der diese Prüfsumme gehört.",
+      "unchanged": "Ihre Datei hat sich nicht geändert, seit der Bericht gespeichert wurde.",
+      "weakMatch": "Der {algorithm}-Wert dieser Datei stimmt mit dem angegebenen Wert überein.",
+      "trust": "Das Ergebnis ist nur so vertrauenswürdig wie die Quelle der Prüfsumme.",
+      "renamed": "Der Inhalt ist derselbe wie bei „{name}“ in der Liste. Nur der Name ist anders.",
+      "several": {
+        "one": "Die eingefügte Prüfsumme gehört zu dieser Datei.",
+        "other": "Eine der {n} eingefügten Prüfsummen gehört zu dieser Datei. Eine genügt."
+      },
+      "none": {
+        "one": "Die eingefügte Prüfsumme gehört nicht zu dieser Datei.",
+        "other": "Keine der {n} eingefügten Prüfsummen gehört zu dieser Datei."
+      },
+      "weak": "Mit {algorithm} lassen sich versehentliche Schäden erkennen, eine absichtliche Änderung kann aber unbemerkt bleiben. Nennt der Anbieter auch einen SHA-256-Wert, nehmen Sie diesen.",
+      "mismatch": "Stimmt nicht überein",
+      "mismatchText": "Diese Prüfsumme gehört nicht zu Ihrer Datei. Öffnen Sie die Datei vorerst nicht.",
+      "linkText": "Die gewählte Datei ist nicht die, für die dieser Link erstellt wurde. Öffnen Sie die Datei vorerst nicht.",
+      "changed": "Ihre Datei wurde nach dem Speichern des Berichts geändert oder beschädigt. Wenn Sie die Datei nicht selbst geändert haben, öffnen Sie sie nicht. Laden Sie sie noch einmal herunter oder holen Sie eine Kopie aus dem Backup.",
+      "listChanged": "Ihre Datei wurde nach dem Erstellen der Liste geändert oder beschädigt. Wenn Sie die Datei nicht selbst geändert haben, öffnen Sie sie nicht. Laden Sie sie noch einmal herunter oder holen Sie eine Kopie aus dem Backup.",
+      "otherFile": "Der Bericht wurde für „{name}“ gespeichert. Die gewählte Datei hat einen anderen Inhalt.",
+      "listFor": "In der Liste gehört diese Prüfsumme zu „{name}“. Prüfen Sie, ob Sie die richtige Datei gewählt haben.",
+      "notCompared": "Ihre Datei wurde noch nicht verglichen.",
+      "steps": [
+        "Prüfen Sie, ob Sie die richtige Prüfsumme kopiert haben. Jede Version und jedes System (Windows, Mac, Linux) hat eine eigene.",
+        "Laden Sie die Datei noch einmal herunter und wählen Sie sie hier. Die Prüfsumme müssen Sie nicht noch einmal einfügen.",
+        "Stimmt die Prüfsumme immer noch nicht überein, öffnen Sie die Datei nicht. Fragen Sie den Anbieter."
+      ],
+      "linkSteps": [
+        "Der Link wurde für „{name}“ erstellt. Prüfen Sie, ob Sie die richtige Datei gewählt haben.",
+        "Laden Sie die Datei noch einmal herunter und wählen Sie sie hier.",
+        "Stimmt sie immer noch nicht überein, fragen Sie die Person, die Ihnen den Link geschickt hat."
+      ],
+      "near": {
+        "one": "Nur {n} Stelle ist anders. Wahrscheinlich enthält die erwartete Prüfsumme einen Tippfehler. Bei einer anderen Datei wären fast alle Stellen anders.",
+        "other": "Nur {n} Stellen sind anders. Wahrscheinlich enthält die erwartete Prüfsumme einen Tippfehler. Bei einer anderen Datei wären fast alle Stellen anders."
+      },
+      "size": "Die Datei ist {actual} groß, es sollten aber {expected} sein.",
+      "short": "Vielleicht wurde der Download abgebrochen.",
+      "unlisted": "Nicht in der Liste",
+      "unlistedText": "„{name}“ steht nicht in der Liste, und keine Datei der Liste hat denselben Inhalt.",
+      "damaged": "Die Prüfsumme in der Liste ist unvollständig",
+      "again": "Neuen Download wählen",
+      "other": "Andere Datei wählen",
+      "repaste": "Prüfsumme neu einfügen",
+      "otherList": "Andere Liste wählen"
+    },
+    "versions": {
+      "before": "Ältere Version",
+      "after": "Neuere Version",
+      "identical": "Die beiden Dateien sind identisch",
+      "identicalText": "Name und Datum können verschieden sein, der Inhalt ist derselbe.",
+      "different": "Die Dateien sind verschieden",
+      "found": {
+        "one": "{n} Unterschied",
+        "other": "{n} Unterschiede"
+      },
+      "sameData": "Gleiche Daten, verschiedene Dateien",
+      "sameText": "Gleicher Text, verschiedene Dateien",
+      "samePdf": "Gleicher lesbarer Text, verschiedene Dateien",
+      "invisible": "Alle Zeilen sind gleich. Der Unterschied ist unsichtbar: Er liegt zum Beispiel in den Zeilenenden oder in der Zeichenkodierung.",
+      "onlyEndings": "Alle Zeilen sind gleich. Nur die unsichtbaren Zeilenenden sind anders: vorher {before}, jetzt {after}. Das passiert oft, wenn eine Datei zwischen Windows und Mac wechselt.",
+      "onlyMoved": "Nur die Reihenfolge hat sich geändert. Der Inhalt ist gleich.",
+      "endings": "Die Zeilenenden sind anders: vorher {before}, jetzt {after}.",
+      "pages": "Die Seitenzahl ist anders: vorher {before}, jetzt {after}.",
+      "blank": "leere Zeile",
+      "hidden": "␣ steht für ein Leerzeichen. \\u{…} ist der Code eines Zeichens, das unsichtbar ist oder wie ein anderes aussieht.",
+      "rest": "Ab Nr. {n} wurden nur die Texte kopiert. Wie stark sich Beträge und Termine geändert haben, sehen Sie auf der Seite, ebenso die Zeichencodes.",
+      "cut": "Dieser Text ist zu lang, um hier alle Änderungen zu zeigen. „Unterschiede kopieren“ kopiert den alten und den neuen Text vollständig.",
+      "swap": "Versionen tauschen",
+      "instead": "SHA-256-Liste für beide erstellen",
+      "another": "Neuer Vergleich",
+      "copy": "Unterschiede kopieren",
+      "reasons": {
+        "empty": "„{name}“ ist leer (0 Byte). Laden Sie die Datei noch einmal herunter oder bitten Sie um eine neue Kopie.",
+        "limit": "Die Dateien sind zu groß für einen Vergleich Zeile für Zeile. Die Grenze liegt bei 8 MiB Text und 100.000 Zeilen pro Version.",
+        "mixed": "Die Dateien haben verschiedene Formate und lassen sich deshalb nicht Zeile für Zeile vergleichen. Speichern Sie beide im selben Format, zum Beispiel als PDF, und versuchen Sie es erneut.",
+        "binary": "Diese Dateien enthalten keinen Text. Deshalb wurden ihre Bytes verglichen.",
+        "oneBinary": "Eine der Dateien enthält keinen Text. Deshalb wurden die Bytes verglichen.",
+        "partial": "Einige Teile enthalten keinen lesbaren Text. Das Ergebnis gilt nur für die lesbaren Teile.",
+        "repeated": "Das JSON enthält mehrere Felder mit demselben Namen. Deshalb wurden die Zeilen verglichen, nicht die Felder.",
+        "raw": "Dieses JSON ist zu groß für einen Vergleich Feld für Feld. Deshalb wurden seine Zeilen verglichen."
+      },
+      "unread": {
+        "locked": [
+          "„{name}“ ist mit einem Passwort geschützt. Speichern Sie eine Kopie ohne Passwort und vergleichen Sie noch einmal.",
+          "Beide Dateien sind mit einem Passwort geschützt. Speichern Sie Kopien ohne Passwort und vergleichen Sie noch einmal."
+        ],
+        "old": [
+          "„{name}“ hat nicht das aktuelle {format}-Format. Speichern Sie die Datei als {ending} und vergleichen Sie noch einmal.",
+          "Keine der beiden Dateien hat das aktuelle {format}-Format. Speichern Sie beide als {ending} und vergleichen Sie noch einmal."
+        ],
+        "no_text": [
+          "„{name}“ enthält keinen lesbaren Text. Gescannte Seiten müssen zuerst in Text umgewandelt werden (OCR).",
+          "Keine der beiden Dateien enthält lesbaren Text. Gescannte Seiten müssen zuerst in Text umgewandelt werden (OCR)."
+        ],
+        "unreadable": [
+          "Der Text von „{name}“ ließ sich nicht lesen. Vielleicht ist die Datei beschädigt. Versuchen Sie es mit einer anderen Kopie.",
+          "Der Text beider Dateien ließ sich nicht lesen. Vielleicht sind sie beschädigt. Versuchen Sie es mit anderen Kopien."
+        ],
+        "limit": [
+          "„{name}“ ist zu groß. Die Grenze liegt bei 64 MiB, 1.000 Seiten und 25 Sekunden Lesezeit.",
+          "Beide PDFs sind zu groß. Die Grenze liegt bei 64 MiB, 1.000 Seiten und 25 Sekunden Lesezeit pro PDF."
+        ],
+        "large": [
+          "„{name}“ ist zu groß. Die Grenze liegt bei 64 MiB, für die Datei und für ihren entpackten Inhalt.",
+          "Beide Dateien sind zu groß. Die Grenze liegt jeweils bei 64 MiB, für die Datei und für ihren entpackten Inhalt."
+        ]
+      },
+      "covers": {
+        "pdf": "Verglichen werden Text, Formularfelder, Kommentare, Links und Anhänge, nicht aber Bilder, gescannte Seiten, Layout und Signaturen. Die Zeilennummern sind nur ungefähre Angaben.",
+        "word": "Verglichen werden Text, Tabellen, Kommentare, Links, Fußnoten, Kopf- und Fußzeilen, nicht aber Bilder, Formatierung und automatische Nummerierung. Nachverfolgte Änderungen gelten als angenommen.",
+        "excel": "Verglichen werden Zellwerte, Textfelder, Kommentare, Links, Kopf- und Fußzeilen, nicht aber Formeln, Formatierung, Bilder und Diagramme.",
+        "powerpoint": "Verglichen werden Folientext, Links und Sprechernotizen, nicht aber Bilder, Diagramme, Kommentare und Layout.",
+        "json": "Die Reihenfolge der Felder, Leerraum und Escape-Sequenzen (\\u0061 = a) gelten nicht als Unterschied, die Reihenfolge der Elemente eines Arrays dagegen schon."
+      },
+      "approximate": "Die Seitenzahlen sind nur ungefähre Angaben.",
+      "line": "Zeile {n}",
+      "paragraph": "Absatz {n}",
+      "row": "Zeile {n}",
+      "slide": "Folie {n}",
+      "notes": {
+        "comment": "Kommentar",
+        "link": "Link",
+        "attachment": "Anhang",
+        "struck": "Durchgestrichen",
+        "header": "Kopfzeile",
+        "footer": "Fußzeile",
+        "footnote": "Fußnote",
+        "speaker": "Sprechernotizen",
+        "sheet": "Blattname",
+        "box": "Textfeld"
+      },
+      "kinds": {
+        "changed": "Geändert",
+        "added": "Neu",
+        "removed": "Gelöscht",
+        "moved": "Verschoben"
+      },
+      "filters": {
+        "changed": "Geändert",
+        "added": "Neu",
+        "removed": "Gelöscht",
+        "moved": "Verschoben"
+      },
+      "absent": {
+        "before": "In der älteren Version nicht vorhanden",
+        "after": "In der neueren Version nicht vorhanden"
+      },
+      "elsewhere": {
+        "before": "Derselbe Text steht in der älteren Version an anderer Stelle: {place}",
+        "after": "Derselbe Text steht in der neueren Version an anderer Stelle: {place}"
+      },
+      "movedTo": "Verschoben nach",
+      "search": "Unterschiede durchsuchen",
+      "digests": "SHA-256-Werte",
+      "bytes": {
+        "title": "Wo unterscheiden sich die Dateien?",
+        "busy": "Bytes werden verglichen",
+        "cut": "Die neuere Datei ist nur der Anfang der älteren: {start} sind gleich, die letzten {removed} fehlen. Vielleicht wurde das Kopieren abgebrochen.",
+        "appended": "Die neuere Datei enthält die ganze ältere Datei und am Ende {added} mehr.",
+        "aligned": {
+          "one": "Gleiche Größe, nur {n} Byte ist anders: Byte {at} (Offset {offset}).",
+          "other": "Gleiche Größe, {n} Byte sind anders. Das erste ist Byte {at} (Offset {offset})."
+        },
+        "middle": "Der Anfang ({start}) und das Ende ({end}) sind unverändert. Dazwischen hat sich der Inhalt geändert: vorher {removed}, jetzt {added}.",
+        "apart": "Die Dateien unterscheiden sich am Anfang und am Ende.",
+        "start": "Nur der Anfang ist gleich ({start}). Der Rest hat sich geändert: vorher {removed}, jetzt {added}.",
+        "end": "Nur das Ende ist gleich ({end}). Der Rest hat sich geändert: vorher {removed}, jetzt {added}."
+      },
+      "notice": "Ein gespeicherter Bericht zeigt, wie viele Unterschiede es gibt, aber nicht welche. Er enthält Dateinamen, Größen und SHA-256-Werte, aber keinen Text aus den Dateien.",
+      "noticePlain": "Ein gespeicherter Bericht enthält Dateinamen, Größen und SHA-256-Werte, aber keinen Text aus den Dateien."
+    },
+    "list": {
+      "made": {
+        "one": "SHA-256-Liste mit {n} Datei",
+        "other": "SHA-256-Liste mit {n} Dateien"
+      },
+      "own": "SHA-256-Wert der Liste",
+      "ownText": "Bewahren Sie diesen Wert an einem anderen Ort auf. Er zeigt später, ob die Liste selbst geändert wurde.",
+      "madeText": "Speichern Sie die Liste und bewahren Sie sie bei Ihren Dateien auf. Es ist eine kleine Datei namens SHA256SUMS. Wählen Sie später die Dateien zusammen mit der Liste, um zu sehen, welche sich geändert haben.",
+      "wrong": "Eine Datei, die abweicht, wurde nach dem Erstellen der Liste geändert oder beschädigt. Wenn Sie die Datei nicht selbst geändert haben, öffnen Sie sie nicht. Laden Sie sie noch einmal herunter oder holen Sie eine Kopie aus dem Backup.",
+      "stop": "Anhalten",
+      "resume": "Fortsetzen",
+      "stopped": {
+        "one": "Angehalten. {n} Datei ist fertig.",
+        "other": "Angehalten. {n} Dateien sind fertig."
+      },
+      "allMatch": {
+        "one": "Die Datei stimmt mit der Liste überein",
+        "other": "Alle Dateien stimmen überein"
+      },
+      "matching": {
+        "one": "{n} Datei stimmt überein",
+        "other": "{n} Dateien stimmen überein"
+      },
+      "rest": {
+        "one": "{n} weitere Datei der Liste wurde nicht ausgewählt und deshalb nicht geprüft.",
+        "other": "{n} weitere Dateien der Liste wurden nicht ausgewählt und deshalb nicht geprüft."
+      },
+      "restNamed": {
+        "one": "{names} steht in der Liste, wurde aber nicht ausgewählt und deshalb nicht geprüft.",
+        "other": "{names} stehen in der Liste, wurden aber nicht ausgewählt und deshalb nicht geprüft."
+      },
+      "problems": {
+        "mismatch": {
+          "one": "{n} Datei weicht ab",
+          "other": "{n} Dateien weichen ab"
+        },
+        "missing": {
+          "one": "{n} Datei fehlt",
+          "other": "{n} Dateien fehlen"
+        },
+        "unreadable": {
+          "one": "{n} Datei ist nicht lesbar",
+          "other": "{n} Dateien sind nicht lesbar"
+        },
+        "damaged": {
+          "one": "{n} Prüfsumme ist unvollständig",
+          "other": "{n} Prüfsummen sind unvollständig"
+        },
+        "not_listed": {
+          "one": "{n} Datei steht nicht in der Liste",
+          "other": "{n} Dateien stehen nicht in der Liste"
+        }
+      },
+      "found": "„{name}“ stimmt überein",
+      "notFound": {
+        "one": "Diese Datei stimmt nicht überein",
+        "other": "Keine dieser {n} Dateien stimmt überein"
+      },
+      "against": "Verglichen mit {name}.",
+      "pasted": "Verglichen mit der eingefügten Liste.",
+      "total": "{files}, insgesamt {size}.",
+      "states": {
+        "match": "Stimmt überein",
+        "mismatch": "Weicht ab",
+        "damaged": "Wert unvollständig",
+        "missing": "Fehlt",
+        "not_listed": "Nicht in der Liste",
+        "unreadable": "Nicht lesbar",
+        "waiting": "Wartet"
+      },
+      "renamed": "in der Liste als „{name}“",
+      "save": "Liste speichern",
+      "again": "Dateien neu wählen",
+      "compare": "Beide Dateien vergleichen",
+      "earlier": "Mit früherer Liste vergleichen",
+      "notice": "Die Liste hält den jetzigen SHA-256-Wert jeder Datei fest. Sie zeigt nicht, ob die Dateien sicher sind.",
+      "noticeChecked": "„Stimmt überein“ heißt: Die Datei ist dieselbe wie in der Liste. Die Liste sollte aus einer Quelle stammen, der Sie vertrauen."
+    },
+    "changes": {
+      "titles": {
+        "files": "Dateivergleich",
+        "folder": "Ordnervergleich",
+        "git": "Git-Status"
+      },
+      "found": {
+        "one": "{n} Datei ist anders",
+        "other": "{n} Dateien sind anders"
+      },
+      "uncommitted": {
+        "one": "{n} Datei ist noch nicht committet",
+        "other": "{n} Dateien sind noch nicht committet"
+      },
+      "none": {
+        "git": "Keine Änderungen in dieser Ausgabe",
+        "files": "Kein einziger Unterschied",
+        "contents": "Der Inhalt ist gleich"
+      },
+      "places": {
+        "one": "Nur der Name oder der Speicherort von {n} Datei ist anders.",
+        "other": "Nur der Name oder der Speicherort von {n} Dateien ist anders."
+      },
+      "kinds": {
+        "untracked": [
+          "Unversioniert",
+          "Unversioniert"
+        ],
+        "conflict": [
+          "Konflikt",
+          "Konflikt"
+        ],
+        "renamed": [
+          "Umbenannt",
+          "Umbenannt"
+        ]
+      },
+      "staged": [
+        "vorgemerkt",
+        "teilweise vorgemerkt"
+      ],
+      "uncertain": "ungewiss",
+      "filtered": "Dateien mit dem Vermerk „ungewiss“ sind vielleicht unverändert. Sie laufen durch einen Git-Filter wie Git LFS, und Verify startet keine Filter. Wenn Sie dem Projekt vertrauen, führen Sie „git status“ aus. Dort stehen nur Dateien, die sich wirklich geändert haben.",
+      "renames": "Eine umbenannte Datei steht zweimal in der Liste: unter dem alten Namen als „{removed}“, unter dem neuen als „{added}“.",
+      "was": "Vorher: {name}",
+      "noFindings": "Hier fällt nichts Besonderes auf.",
+      "only": {
+        "staged": "Hier stehen nur vorgemerkte Änderungen und Konflikte.",
+        "working": "Hier stehen nur Änderungen, die noch nicht vorgemerkt sind, und Konflikte."
+      },
+      "suggestions": "Genauer ansehen",
+      "search": "Dateipfade durchsuchen",
+      "lines": "Geänderte Zeilen anzeigen",
+      "notice": "Die Hinweise beruhen nur auf den Dateipfaden. Sie sagen nicht, ob der Inhalt richtig oder sicher ist.",
+      "noticeGit": "Es wurden keine Tests ausgeführt, und der Code wurde nicht auf Richtigkeit oder Sicherheit geprüft. Sehen Sie die Dateipfade durch, bevor Sie den Bericht weitergeben.",
+      "findings": {
+        "conflict": [
+          "Es gibt einen Merge-Konflikt",
+          "Lösen Sie ihn vor dem Commit auf."
+        ],
+        "test_removed": [
+          "Eine Testdatei wurde gelöscht oder umbenannt",
+          "Wenn Sie die Datei nur umbenannt haben, ist nichts zu tun. Wenn Sie sie gelöscht haben, prüfen Sie, ob der Test noch gebraucht wird."
+        ],
+        "sensitive": [
+          "Dateien, die vielleicht Zugangsdaten enthalten",
+          "Prüfen Sie vor dem Weitergeben, ob sie Passwörter, Schlüssel oder Zugriffsrechte enthalten."
+        ],
+        "manifest": [
+          "Eine Abhängigkeitsdatei hat sich geändert",
+          "Wenn Pakete dazugekommen sind, prüfen Sie sie und ihre Lizenzen."
+        ],
+        "lock_only": [
+          "Eine Lock-Datei hat sich geändert",
+          "Die Datei mit der Paketliste ist dagegen unverändert. Finden Sie heraus, warum sich die Lock-Datei geändert hat."
+        ],
+        "no_test_change": [
+          "Code geändert, Tests nicht",
+          "Führen Sie die zugehörigen Tests aus und prüfen Sie, ob ein neuer nötig ist."
+        ],
+        "partial": [
+          "Dateien, die nur teilweise vorgemerkt sind",
+          "Nur der vorgemerkte Teil kommt in den Commit. Prüfen Sie, ob Sie das so wollen."
+        ],
+        "test_changed": [
+          "Eine Testdatei hat sich geändert",
+          "Sehen Sie sich den geänderten Test an und führen Sie ihn aus."
+        ],
+        "untracked": [
+          "Neue Dateien, die Git noch nicht kennt",
+          "Entscheiden Sie, welche Sie hinzufügen und welche Git ignorieren soll."
+        ]
+      }
+    }
+  }
+}

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 264" role="img" aria-label="Verify">
 <defs>
  <linearGradient id="pigment" gradientUnits="userSpaceOnUse" x1="54" y1="24" x2="171" y2="310">
-  <stop stop-color="#e2f8df"/>
-  <stop offset=".54" stop-color="#a9eac8"/>
-  <stop offset="1" stop-color="#6ac89d"/>
+  <stop stop-color="#fbf6ea"/>
+  <stop offset=".54" stop-color="#ede6da"/>
+  <stop offset="1" stop-color="#cbbd9f"/>
  </linearGradient>
 </defs>
 <g fill="url(#pigment)">

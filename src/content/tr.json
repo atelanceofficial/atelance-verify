@@ -1,0 +1,827 @@
+{
+  "meta": {
+    "title": "Atelance Verify: SHA-256 doğrulama ve dosya karşılaştırma",
+    "description": "İndirdiğin dosyayı SHA-256 ile doğrula. İki PDF, Word, Excel veya metin dosyası arasında neyin değiştiğini satır satır gör. Dosyaların cihazından çıkmaz.",
+    "image": "Altın çerçeveli, zümrüt yeşili mineli Verify mührü"
+  },
+  "nav": {
+    "skip": "İçeriğe geç",
+    "menu": "Menü",
+    "language": "Dil",
+    "features": "Neler yapar",
+    "privacy": "Gizlilik",
+    "start": "Yazılımcılar için"
+  },
+  "hero": {
+    "title": "Dosyan *değişti mi?*",
+    "lead": "İndirdiğin dosyanın aslıyla aynı olup olmadığını kontrol et. İki sürüm arasında neyin değiştiğini satır satır gör. Dosyaların cihazından çıkmaz.",
+    "choose": "Dosya seç",
+    "examples": "Örnekler",
+    "free": "Ücretsiz. Hesap gerekmez.",
+    "word": "Bir sözcük yaz, mührünü gör",
+    "replay": "İmzayı yeniden çiz",
+    "pause": "Çizimi duraklat",
+    "resume": "Çizime devam et"
+  },
+  "link": {
+    "title": "Doğru *dosya mı?*",
+    "unnamed": "Bu bağlantı bir dosyayı kontrol etmek içindir. Dosyanın kendisi bağlantıda yoktur. Sendeki dosyayı seç, doğru dosya olup olmadığını gör.",
+    "trust": "Bağlantıdaki değeri Atelance değil, bağlantıyı hazırlayan kişi verdi. Bu kişiye güvenmiyorsan değeri yayıncının kendi sayfasından kopyalayıp aşağıya yapıştır."
+  },
+  "bench": {
+    "title": "Dosyalarını kontrol et",
+    "script": "Verify başlayamadı. JavaScript’in açık, tarayıcının güncel olması gerekiyor. Sayfayı yenile ya da başka bir tarayıcı dene.",
+    "tabs": {
+      "verify": "Doğrula",
+      "compare": "Karşılaştır",
+      "git": "Git deposu"
+    },
+    "pick": "Seç ya da buraya sürükle",
+    "tap": "Seçmek için dokun",
+    "remove": "Kaldır",
+    "cancel": "İptal et",
+    "clear": "Temizle",
+    "copyCommand": "Komutu kopyala",
+    "verify": {
+      "title": "Dosyanı seç, *mührünü gör.*",
+      "text": "Verify, dosyanın SHA-256 değerini hesaplar: 64 rakam ve harften oluşan bir parmak izi. Mühür bu değerden çizilir. Dosyada tek bir bayt değişse değer de mühür de değişir. Dosyan cihazından çıkmaz.",
+      "folder": "Klasör seç",
+      "drop": "ya da bu sayfaya sürükle"
+    },
+    "compare": {
+      "title": "İki sürümü *yan yana koy.*",
+      "source": "Neyi karşılaştıracaksın?",
+      "files": "Dosyalar",
+      "folders": "Klasörler",
+      "text": "Metin",
+      "before": "Önceki sürüm",
+      "after": "Yeni sürüm",
+      "beforeFolder": "Önceki sürüm",
+      "afterFolder": "Yeni sürüm",
+      "swap": "Yerlerini değiştir",
+      "kinds": "PDF, Word, Excel, PowerPoint ve metin dosyaları satır satır, JSON alan alan, diğerleri bayt bayt karşılaştırılır.",
+      "hint": "İkisini de seçince karşılaştırma başlar.",
+      "run": "Karşılaştır",
+      "sample": "Örnek teklifleri gör"
+    },
+    "git": {
+      "title": "Commit öncesi *son bakış.*",
+      "text": "Yazılımcılar için: Komutu proje klasöründe çalıştır ve çıktının tamamını yapıştır. Verify, hangi dosyaların değiştiğini ve hangilerine özellikle bakman gerektiğini gösterir.",
+      "input": "Git çıktısı veya Verify raporu (JSON)",
+      "run": "İncele",
+      "open": "Dosya aç",
+      "codes": "Durum kodları ne demek?",
+      "codesText": "Git, her dosya adının önüne iki karakter yazar. İlki `git add` ile hazırladığın, ikincisi henüz hazırlamadığın değişikliği gösterir. Boşluk, değişiklik yok demektir. Verify, boşluğu nokta olarak gösterir."
+    }
+  },
+  "change": {
+    "title": "Bir rakam değişir, *mühür değişir.*",
+    "text": "Bu iki faturada yalnızca bir rakam farklı. Ama SHA-256 değerlerinin {total} hanesinden {n} tanesi değişti, mühürleri de birbirine hiç benzemiyor.",
+    "open": "İkisini karşılaştır",
+    "note": "Mühür, yalnızca SHA-256 değerinden çizilen bir resimdir. Elektronik imza veya elektronik mühür değildir. Verify resimleri değil, değerlerin 64 hanesinin tamamını karşılaştırır."
+  },
+  "features": {
+    "title": "Verify ne yapar?",
+    "verify": {
+      "title": "Dosyayı doğrular",
+      "text": "İndirme sayfasındaki değeri yapıştır. Verify, türünü kendisi tanır (SHA-256, MD5 ve diğerleri) ve dosyanınkiyle hane hane karşılaştırır.",
+      "sample": "{n} hanenin tamamı aynı.",
+      "open": "Örnek eşleşmeyi gör"
+    },
+    "compare": {
+      "title": "Sürümleri karşılaştırır",
+      "text": "İki PDF, Word, Excel veya metin dosyası arasında hangi satırların değiştiğini gösterir. Tutar ya da tarih değiştiyse aradaki farkı da hesaplar.",
+      "open": "Örnek teklifleri gör"
+    },
+    "inspect": {
+      "title": "Hatayı bulur",
+      "text": "JSON dosyası bozuksa hatanın satırını, sütununu ve nasıl düzeltileceğini gösterir. PDF’nin sayfalarını ve metin dosyasının satırlarını da sayar.",
+      "open": "Örnek hatayı gör"
+    },
+    "list": {
+      "title": "Kaydını tutar",
+      "text": "Sonucu PDF, TXT veya JSON rapor olarak kaydeder. Birkaç dosya seçersen değerlerini `SHA256SUMS` adlı bir listede toplar. İleride dosyaları ve listeyi birlikte seçince hangi dosyanın değiştiğini görürsün.",
+      "open": "Örnek listeyi gör"
+    }
+  },
+  "privacy": {
+    "title": "Dosyan cihazında *kalır.*",
+    "text": "Bu sayfada dosya gönderen hiçbir kod yok. Tarayıcın da aşağıdaki kuralı uygular: Sayfadaki kod arka planda başka hiçbir siteye bağlanamaz, form da gönderilemez.",
+    "kept": {
+      "title": "Kaydettiğin raporda var",
+      "items": [
+        "Dosya ve klasör adları, boyutlar ve türler",
+        "SHA-256 değerleri, senin verdiğin değerler, sonuç ve bulunan hatalar",
+        "Tarih ile satır, sayfa ve fark sayıları"
+      ]
+    },
+    "left": {
+      "title": "Raporda yok",
+      "items": [
+        "Dosyaların metni veya metinden alıntılar",
+        "JSON alanlarının adları ve değerleri",
+        "Arama kutusuna yazdıkların"
+      ]
+    },
+    "closing": "Hesap, çerez ve izleme kodu yok. Sitenin bütün kodu [GitHub’da](source) açık.",
+    "offline": "Kendin dene: İnternet bağlantını kesip bir dosya seç. Verify yine çalışır."
+  },
+  "start": {
+    "title": "Git değişikliklerini *terminalde incele.*",
+    "text": "Yazılımcılar için: Bu aracı commit’ten önce çalıştır. Rapor, Git deponda nelerin değiştiğini ve hangi dosyalara özellikle bakman gerektiğini gösterir. En çok da bir yapay zekâ aracı aynı anda birçok dosyayı değiştirdiğinde işe yarar.",
+    "install": {
+      "title": "Python ve Git’i kur",
+      "text": "Python 3.10 ve Git 2.20 veya daha yeni sürümleri yeterli."
+    },
+    "download": {
+      "title": "Verify’ı indir",
+      "text": "ZIP dosyasını aç. Çıkan klasörde terminali başlat.",
+      "link": "ZIP olarak indir"
+    },
+    "run": {
+      "title": "Komutu çalıştır",
+      "text": "`/path/to/project` yerine projenin yolunu yaz. Terminal `python` komutunu bulamazsa `python3` veya `py` yaz. Rapor aynı klasöre `review.html` adıyla kaydedilir. Tarayıcında açabilirsin."
+    },
+    "note": "Sonraki rapora başka bir ad ver, çünkü araç var olan bir dosyanın üzerine yazmaz. Testlerini çalıştırmaz, kodun doğru veya güvenli olduğunu da söylemez. Bütün seçenekler [kullanım kılavuzunda](readme).",
+    "sample": "Örnek raporu aç"
+  },
+  "footer": {
+    "text": "Site {version}. Ücretsizdir, kaynak kodu Apache 2.0 lisansıyla açıktır.",
+    "links": "Bağlantılar",
+    "feedback": "Geri bildirim",
+    "security": "Güvenlik"
+  },
+  "missing": {
+    "meta": "Sayfa bulunamadı | Atelance Verify",
+    "title": "Bu adreste *bir şey yok.*",
+    "text": "Bağlantı eskimiş ya da yanlış yazılmış olabilir.",
+    "home": "Verify’ı aç"
+  },
+  "app": {
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Seçildi, elle kopyala",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "close": "Kapat",
+    "nothing": "Sonuç bulunamadı.",
+    "all": "Tümü",
+    "show": "Gösterilecekler",
+    "pair": "{label}: {value}",
+    "quoted": "“{name}”",
+    "leftOut": "Atlananlar: {names}.",
+    "system": "sistem dosyaları",
+    "bytes": {
+      "one": "{n} bayt",
+      "other": "{n} bayt"
+    },
+    "files": {
+      "one": "{n} dosya",
+      "other": "{n} dosya"
+    },
+    "link": "Bu bağlantı “{name}” dosyasını kontrol etmek içindir. Dosyanın kendisi bağlantıda yoktur. Sendeki dosyayı seç, doğru dosya olup olmadığını gör.",
+    "word": "Mührün SHA-256 değeri: {hex}",
+    "expect": {
+      "ready": "{algorithm} değeri tanındı. Şimdi dosyayı seç.",
+      "several": {
+        "one": "{n} değer tanındı. Şimdi dosyayı seç, eşleşip eşleşmediğini gör.",
+        "other": "{n} değer tanındı. Şimdi dosyayı seç, hangisiyle eşleştiğini gör."
+      },
+      "list": {
+        "one": "Listede {n} dosyanın değeri var. Şimdi kontrol edeceğin dosyaları seç.",
+        "other": "Listede {n} dosyanın değeri var. Şimdi kontrol edeceğin dosyaları seç."
+      },
+      "asFile": "Dosya olarak aç",
+      "signed": "Bu liste PGP ile imzalanmış. Verify, değerleri karşılaştırır ama imzayı kontrol etmez.",
+      "damaged": "Bu listedeki bazı değerlerin haneleri eksik. Listeyi yayıncıdan yeniden al.",
+      "broken": "Bu bağlantı eksik veya bozuk. Baştan sona yeniden kopyala ya da gönderen kişiden yeniden iste.",
+      "report": "Bu rapor kopyası eksik veya değiştirilmiş. Asıl rapor dosyasını seç ya da yayıncının verdiği değeri kullan.",
+      "refused": "Bu metinde doğru değerin hangisi olduğu belli değil. Değeri indirme sayfasından kopyala.",
+      "digits": {
+        "one": "Bu değer {n} haneli. SHA-256 değeri 64 hanelidir. Değeri baştan sona yeniden kopyala.",
+        "other": "Bu değer {n} haneli. SHA-256 değeri 64 hanelidir. Değeri baştan sona yeniden kopyala."
+      },
+      "algorithm": "Verify, {algorithm} değerini hesaplayamaz. Yayıncı SHA-256 veya SHA-512 değeri de veriyorsa onu yapıştır.",
+      "unknown": "Bu metinde kontrol edilecek bir değer yok. Değeri indirme sayfasından baştan sona kopyala. SHA-256 değeri 64 hanelidir.",
+      "help": "İndirme bağlantısının yanında yazan uzun rakam ve harf dizisi: SHA-256, checksum veya hash. Yoksa boş bırak.",
+      "slot": "Senin dosyan"
+    },
+    "compare": {
+      "first": "Önceki ve yeni sürümü seç. İkisini de seçince karşılaştırma başlar.",
+      "before": "Şimdi önceki sürümü seç.",
+      "after": "Şimdi yeni sürümü seç.",
+      "lines": {
+        "one": "{n} satır",
+        "other": "{n} satır"
+      }
+    },
+    "progress": {
+      "reading": "“{name}” okunuyor",
+      "opening": "Dosyalar okunuyor",
+      "left": "yaklaşık {time} kaldı",
+      "page": "sayfa {n} / {total}",
+      "files": "{n} / {total} dosya tamam"
+    },
+    "messages": {
+      "unreadable": "“{name}” okunamadı. Dosya taşınmış, silinmiş ya da buluttan henüz inmemiş olabilir.",
+      "unreadableAny": "Dosyalar okunamadı. Yeniden seçmeyi dene.",
+      "versions": "Karşılaştırma tamamlanamadı. Sayfayı yenileyip yeniden dene.",
+      "kept": "Önceki sonuç hâlâ burada.",
+      "retry": "Yeniden dene",
+      "cancelled": "İptal edildi.",
+      "busy": "Bir kontrol sürüyor. Bitmesini bekle ya da onu durdur.",
+      "aside": "“{name}” kullanılmadı, çünkü daha önce bir değer vermiştin.",
+      "asideList": "“{name}” kullanılmadı, çünkü daha önce başka bir liste vermiştin.",
+      "useList": "Bu listeyle karşılaştır",
+      "emptyFolder": "Bu klasörde okunacak dosya yok.",
+      "tooMany": "Burada 10.000’den fazla dosya var. Daha küçük bir klasör seç.",
+      "noFolders": "Bu tarayıcıda klasör seçilemiyor. Klasörü açıp içindeki dosyaların hepsini birlikte seç.",
+      "folders": "Klasörler karşılaştırılamadı. İki klasörde de .git ve node_modules dışında en az bir dosya olmalı.",
+      "foldersLimit": "Klasör karşılaştırmasının sınırı toplam 512 MiB ve 10.000 dosyadır. Daha büyük klasörler için Doğrula sekmesinde SHA-256 listesi oluştur.",
+      "duplicate": "Sürümlerden birinde aynı adlı iki dosya var. Birini çıkarıp yeniden dene.",
+      "git": "Bu metin, buradaki komutun çıktısına benzemiyor. Komutu proje klasöründe çalıştır ve çıktının tamamını yapıştır.",
+      "gitLimit": "Git çıktısı çok büyük. Sınır 8 MiB ve 10.000 dosya yoludur.",
+      "gitEmpty": "Önce Git çıktısını yapıştır. Komut hiçbir şey yazmadıysa değişiklik yok demektir.",
+      "textLimit": "Metin çok uzun. Her alana en fazla 1 MiB sığar.",
+      "textEmpty": "İki alana da metin yapıştır.",
+      "example": "Örnek açılamadı. İnternet bağlantını kontrol edip yeniden dene.",
+      "ready": "Sonuç hazır."
+    },
+    "drop": {
+      "open": "Bırak, mührünü gör",
+      "check": "Bırak, beklenen değerle karşılaştır",
+      "list": "Bırak, listeyle karşılaştır",
+      "fresh": "Tek başına aç",
+      "against": "{name} ile karşılaştır",
+      "both": "Bırak, ikisini karşılaştır"
+    },
+    "examples": {
+      "label": "Örnek",
+      "title": "Bir örnek seç",
+      "copyLink": "Örnek bağlantısını kopyala",
+      "kinds": {
+        "verify": [
+          "İndirilen bir dosya",
+          "Gerçekten yayıncının dosyası mı?"
+        ],
+        "compare": [
+          "İki fiyat teklifi (PDF)",
+          "Fiyat ve teslim tarihi nasıl değişti?"
+        ],
+        "error": [
+          "Bozuk bir JSON dosyası",
+          "Hata hangi satırda?"
+        ],
+        "list": [
+          "Bir dosya listesi",
+          "Üç dosyadan hangisi değişti?"
+        ],
+        "fields": [
+          "İki sipariş (JSON)",
+          "Hangi alanlar farklı?"
+        ],
+        "git": [
+          "Git değişiklikleri",
+          "Commit’ten önce hangi dosyalara bakmalısın?"
+        ]
+      },
+      "invoice": {
+        "file": "Fatura",
+        "title": "Fatura 036",
+        "fee": [
+          "Toplam",
+          "48.000,00 TL",
+          "58.000,00 TL"
+        ],
+        "rows": [
+          [
+            "Tarih",
+            "12 Mart 2027"
+          ],
+          [
+            "Son ödeme",
+            "11 Nisan 2027"
+          ],
+          [
+            "Hizmet",
+            "Katalog tasarımı"
+          ]
+        ]
+      },
+      "quote": {
+        "file": "Teklif",
+        "title": "Teklif 024",
+        "scope": "Kapsam",
+        "work": "Katalog projesi",
+        "fee": [
+          "Proje bedeli:",
+          "48.000,00 TL",
+          "56.000,00 TL"
+        ],
+        "currency": "Para birimi: TRY",
+        "date": [
+          "Teslim tarihi:",
+          "12 Mart 2027",
+          "19 Mart 2027"
+        ],
+        "delivery": "Teslim: PDF, SVG",
+        "lines": [
+          "Renk ve tipografi",
+          "Dijital prova dahil",
+          "Referans: 024"
+        ],
+        "removed": "Kargo dahil",
+        "added": "Bir ek revizyon dahil"
+      },
+      "list": {
+        "same": [
+          [
+            "sozlesme.txt",
+            "Sözleşme 024",
+            "Başlangıç: 12 Mart 2027"
+          ],
+          [
+            "notlar.txt",
+            "Dijital prova onaylandı."
+          ]
+        ],
+        "changed": [
+          "fiyatlar.csv",
+          "kalem;tutar",
+          "katalog;48000",
+          "kargo;1200",
+          "kargo;1500"
+        ]
+      }
+    },
+    "report": {
+      "back": "Önceki sonuca dön",
+      "open": "Sonucu göster",
+      "list": "Listeye dön",
+      "another": "Yeni kontrol",
+      "save": "Raporu kaydet",
+      "txt": "Rapor (TXT)",
+      "json": "Rapor (JSON)",
+      "print": "Yazdır veya PDF olarak kaydet",
+      "svg": "Mühür (SVG)",
+      "png": "Mühür (PNG)",
+      "sealOf": "{name} dosyasının mührü",
+      "created": "Oluşturuldu: {date}"
+    },
+    "file": {
+      "title": "Dosya raporu",
+      "name": "Dosya",
+      "size": "Boyut",
+      "format": "Tür",
+      "text": "Metin, {encoding}",
+      "assumed": "Bu metin UTF-8 ile kaydedilmemiş. {encoding} olarak okundu, bazı harfler yanlış görünebilir.",
+      "unknown": "Metin olmayan dosya",
+      "lines": "Satır sayısı",
+      "noLines": "Metin değil",
+      "pages": "Sayfa sayısı",
+      "page": "Sayfa {n}",
+      "perPage": "Sayfa başına satır",
+      "json": "JSON",
+      "jsonStates": {
+        "valid": "Geçerli",
+        "invalid": "Geçersiz",
+        "not_json": "JSON değil",
+        "depth_limit": "İç içe yapı çok derin",
+        "size_limit": "Kontrol edilmedi"
+      },
+      "types": [
+        "Nesne",
+        "Dizi",
+        "Metin",
+        "Sayı",
+        "Mantıksal",
+        "null"
+      ],
+      "position": "Satır {line}, sütun {column}",
+      "fix": "{place}. {hint}",
+      "coverage": "Metin içeren sayfa: {n} / {total}.",
+      "largeText": "Dosya 64 MiB’tan büyük. Satırları sayıldı, JSON biçimi ve çakışma işaretleri kontrol edilmedi.",
+      "largePdf": "PDF 64 MiB’tan büyük. SHA-256 değeri hesaplandı, satırları sayılmadı.",
+      "pdf": {
+        "ok": "Satır sayısı yaklaşıktır. Görsellerdeki yazılar hesaba katılmaz.",
+        "no_text": [
+          "Metin yok",
+          "Bu PDF’de okunabilir metin yok. Taranmış sayfaların önce metne çevrilmesi (OCR) gerekir."
+        ],
+        "locked": [
+          "Parolalı",
+          "Satırları saymak için PDF’nin parolasız bir kopyasını seç."
+        ],
+        "limit": [
+          "Çok büyük",
+          "Bu PDF, baştan sona okunamayacak kadar büyük. Satır sayısı eksik kalacağı için gösterilmiyor."
+        ],
+        "unreadable": [
+          "Okunamadı",
+          "PDF’nin metni okunamadı. Dosya bozuk olabilir. Başka bir kopyasını dene."
+        ],
+        "unavailable": [
+          "Erişilemiyor",
+          "PDF okuyucu başlatılamadı. Sayfayı yenileyip yeniden dene."
+        ]
+      },
+      "findings": {
+        "empty": [
+          "Dosya boş",
+          "Boş olmaması gerekiyorsa indirme veya kaydetme yarıda kalmış olabilir."
+        ],
+        "signature": [
+          "Uzantısı içeriğiyle uyuşmuyor",
+          "Dosyayı indirdiysen yeniden indir. Kendin kaydettiysen doğru türü seçip yeniden kaydet."
+        ],
+        "json": [
+          "JSON biçimi geçersiz",
+          "Dosyadaki JSON yazımını kontrol et."
+        ],
+        "conflict": [
+          "Çözülmemiş bir birleştirme çakışması olabilir",
+          "<<<<<<<, ======= veya >>>>>>> ile başlayan satırları bul. Kalması gereken metni bırak, bu satırları sil."
+        ],
+        "sensitive": [
+          "Gizli bilgi içerebilir",
+          "Özel anahtar ve parola taşıyan dosyaları kimseyle paylaşma."
+        ]
+      },
+      "hints": {
+        "trailing_comma": "Bu virgülü sil. JSON’da kapanış ayracından önce virgül olmaz.",
+        "object_key": "Alan adını çift tırnak içine al.",
+        "colon": "Alan adı ile değeri arasına iki nokta koy.",
+        "separator": "Burada virgül veya kapanış ayracı eksik.",
+        "string": "Kapanış tırnağı eksik ya da metindeki özel bir karakter yanlış yazılmış.",
+        "trailing_content": "Verinin bittiği yerden sonra başka metin var. JSON dosyasında tek bir değer olur: Birden çok kayıt varsa hepsini bir dizi içine al.",
+        "value": "Burada geçerli bir JSON değeri olmalı: çift tırnak içinde metin, sayı, true, false veya null.",
+        "comment": "JSON’da yorum kullanılamaz. Bu yorumu sil.",
+        "quotes": "Burada düz çift tırnak (\") kullan.",
+        "invisible": "Burada JSON’un izin vermediği görünmez bir karakter var. Onu sil.",
+        "extra_comma": "Bu virgülü sil.",
+        "cut": "Dosya burada bitiyor ama veri tamamlanmamış. Kapanış ayracı veya tırnağı eksik ya da dosya yarım kalmış."
+      },
+      "pasted": "Tarayıcı, panodaki görseli yeniden kaydeder. Bu yüzden değer, özgün dosyanınkinden farklı olabilir. Kesin sonuç için dosyanın kendisini seç.",
+      "compare": "Başka bir dosyayla karşılaştır",
+      "link": "Kontrol bağlantısını kopyala",
+      "linkNote": "Kontrol bağlantısını dosyayla birlikte gönder. Alan kişi, eline geçen dosyanın aynı olup olmadığını görür. Bağlantıda dosyanın adı, boyutu ve SHA-256 değeri vardır, dosyanın kendisi yoktur.",
+      "alone": "Bu dosyanın değişip değişmediğini görmek için indirme sayfasındaki değeri aşağıya yapıştır ya da dosyayı başka bir dosyayla karşılaştır.",
+      "later": "İleride yeniden kontrol etmek istersen raporu TXT olarak kaydet. Sonra dosyayı ve raporu birlikte seçmen yeter.",
+      "notice": "Eşleşme, dosyanın değişmediğini gösterir. Güvenli olduğunu göstermez."
+    },
+    "check": {
+      "label": "Beklenen değer",
+      "field": "İndirme sayfasındaki değeri yapıştır",
+      "actual": "Bu dosyanın değeri",
+      "forget": "Beklenen değeri sil",
+      "fromLink": "Bu değer bağlantıdan geldi.",
+      "fromList": "Bu değer {name} dosyasından geldi.",
+      "computing": "{algorithm} hesaplanıyor",
+      "trying": "{algorithm} ile eşleşme yok. Şimdi {others} deneniyor",
+      "match": "Eşleşiyor",
+      "matchText": "Dosyan, bu değerin hesaplandığı dosyayla birebir aynı.",
+      "unchanged": "Dosyan, rapor kaydedildiğinden beri değişmemiş.",
+      "weakMatch": "Dosyanın {algorithm} değeri, verilen değerle aynı.",
+      "trust": "Sonuca ancak değeri aldığın kaynak kadar güvenebilirsin.",
+      "renamed": "İçeriği listedeki “{name}” ile aynı. Yalnızca adı farklı.",
+      "several": {
+        "one": "Yapıştırdığın değer bu dosyaya ait.",
+        "other": "Yapıştırdığın {n} değerden biri bu dosyaya ait. Biri yeterli."
+      },
+      "none": {
+        "one": "Yapıştırdığın değer bu dosyaya ait değil.",
+        "other": "Yapıştırdığın {n} değerin hiçbiri bu dosyaya ait değil."
+      },
+      "weak": "{algorithm} yanlışlıkla oluşan bozulmayı gösterir ama kasıtlı bir değişikliği gözden kaçırabilir. Yayıncı SHA-256 değeri de veriyorsa onu kullan.",
+      "mismatch": "Eşleşmiyor",
+      "mismatchText": "Dosyan, bu değerin hesaplandığı dosya değil. Şimdilik açma.",
+      "linkText": "Seçtiğin dosya, bu bağlantının hazırlandığı dosya değil. Dosyayı şimdilik açma.",
+      "changed": "Dosyan, rapor kaydedildikten sonra değişmiş veya bozulmuş. Değişikliği sen yapmadıysan dosyayı açma, yeniden indir ya da yedeğinden geri yükle.",
+      "listChanged": "Dosyan, liste hazırlandıktan sonra değişmiş veya bozulmuş. Değişikliği sen yapmadıysan dosyayı açma, yeniden indir ya da yedeğinden geri yükle.",
+      "otherFile": "Rapor “{name}” dosyası için kaydedilmiş. Seçtiğin dosyanın içeriği farklı.",
+      "listFor": "Listede bu değer “{name}” dosyasına ait. Doğru dosyayı seçtiğini kontrol et.",
+      "notCompared": "Dosyan henüz karşılaştırılmadı.",
+      "steps": [
+        "Doğru değeri kopyaladığını kontrol et. Her sürümün ve her işletim sisteminin (Windows, Mac, Linux) kendi değeri vardır.",
+        "Dosyayı yeniden indirip burada seç. Değeri yeniden yapıştırman gerekmez.",
+        "Yine eşleşmiyorsa dosyayı açma, yayıncıya sor."
+      ],
+      "linkSteps": [
+        "Bağlantı “{name}” dosyası için hazırlandı. Doğru dosyayı seçtiğini kontrol et.",
+        "Dosyayı yeniden indirip burada seç.",
+        "Yine eşleşmiyorsa bağlantıyı gönderen kişiye sor."
+      ],
+      "near": {
+        "one": "Yalnızca {n} hane farklı. Beklenen değer büyük olasılıkla yanlış yazılmış. Dosya farklı olsaydı neredeyse bütün haneler farklı olurdu.",
+        "other": "Yalnızca {n} hane farklı. Beklenen değer büyük olasılıkla yanlış yazılmış. Dosya farklı olsaydı neredeyse bütün haneler farklı olurdu."
+      },
+      "size": "Dosyanın boyutu {actual}, oysa {expected} olmalı.",
+      "short": "İndirme yarıda kalmış olabilir.",
+      "unlisted": "Listede yok",
+      "unlistedText": "“{name}” listede yok ve içeriği listedeki hiçbir dosyayla aynı değil.",
+      "damaged": "Listedeki değerin haneleri eksik",
+      "again": "Yeniden indirdiğin dosyayı seç",
+      "other": "Başka bir dosya seç",
+      "repaste": "Değeri yeniden yapıştır",
+      "otherList": "Başka bir liste seç"
+    },
+    "versions": {
+      "before": "Önceki",
+      "after": "Yeni",
+      "identical": "İki dosya birebir aynı",
+      "identicalText": "Adları veya tarihleri farklı olsa bile içerikleri aynı.",
+      "different": "Dosyalar farklı",
+      "found": {
+        "one": "{n} fark var",
+        "other": "{n} fark var"
+      },
+      "sameData": "Veriler aynı, dosyalar farklı",
+      "sameText": "Metin aynı, dosyalar farklı",
+      "samePdf": "Okunabilen metin aynı, dosyalar farklı",
+      "invisible": "Bütün satırlar aynı. Dosyalar yalnızca görünmeyen ayrıntılarda farklı: satır sonlarında veya karakter kodlamasında.",
+      "onlyEndings": "Bütün satırlar aynı. Yalnızca görünmeyen satır sonları farklı: önce {before}, şimdi {after}. Bir dosya Windows ile Mac arasında taşınınca bu sık olur.",
+      "onlyMoved": "Yalnızca sıralama değişmiş. İçerik aynı.",
+      "endings": "Satır sonları farklı: önce {before}, şimdi {after}.",
+      "pages": "Sayfa sayısı farklı: önce {before}, şimdi {after}.",
+      "blank": "boş satır",
+      "hidden": "␣ bir boşluktur. \\u{…} ise görünmeyen ya da başka bir karaktere benzeyen karakterin kodudur.",
+      "rest": "{n}. farktan itibaren yalnızca metinler kopyalandı. Tutar ve tarih farklarını, ayrıca karakter kodlarını sayfada görebilirsin.",
+      "cut": "Metin çok uzun olduğu için buradaki değişikliklerin hepsi gösterilmiyor. “Farkları kopyala” önceki ve yeni metni eksiksiz kopyalar.",
+      "swap": "Yerlerini değiştir",
+      "instead": "İkisi için SHA-256 listesi yap",
+      "another": "Yeni karşılaştırma",
+      "copy": "Farkları kopyala",
+      "reasons": {
+        "empty": "“{name}” boş (0 bayt). Dosyayı yeniden indir ya da gönderen kişiden yeniden iste.",
+        "limit": "Dosyalar satır satır karşılaştırılamayacak kadar büyük. Sınır, sürüm başına 8 MiB metin ve 100.000 satırdır.",
+        "mixed": "Dosyaların türü farklı, bu yüzden satır satır karşılaştırılamadı. İkisini de aynı türde, örneğin PDF olarak kaydedip yeniden dene.",
+        "binary": "Bu dosyalar metin değil. Bu yüzden baytları karşılaştırıldı.",
+        "oneBinary": "Dosyalardan biri metin değil. Bu yüzden baytları karşılaştırıldı.",
+        "partial": "Bazı yerlerde okunabilir metin yok. Sonuç yalnızca okunabilen kısmı kapsar.",
+        "repeated": "JSON’da aynı adlı birden fazla alan var. Bu yüzden alanlar değil, satırlar karşılaştırıldı.",
+        "raw": "Bu JSON, alan alan karşılaştırılamayacak kadar büyük. Bu yüzden satırları karşılaştırıldı."
+      },
+      "unread": {
+        "locked": [
+          "“{name}” parolalı. Parolasız bir kopyasını kaydedip yeniden karşılaştır.",
+          "İki dosya da parolalı. Parolasız kopyalarını kaydedip yeniden karşılaştır."
+        ],
+        "old": [
+          "“{name}” güncel {format} biçiminde değil. Dosyayı {ending} olarak kaydedip yeniden karşılaştır.",
+          "İki dosya da güncel {format} biçiminde değil. İkisini de {ending} olarak kaydedip yeniden karşılaştır."
+        ],
+        "no_text": [
+          "“{name}” dosyasında okunabilir metin yok. Taranmış sayfaların önce metne çevrilmesi (OCR) gerekir.",
+          "İki dosyada da okunabilir metin yok. Taranmış sayfaların önce metne çevrilmesi (OCR) gerekir."
+        ],
+        "unreadable": [
+          "“{name}” dosyasının metni okunamadı. Dosya bozuk olabilir. Başka bir kopyasını dene.",
+          "İki dosyanın da metni okunamadı. Dosyalar bozuk olabilir. Başka kopyalarını dene."
+        ],
+        "limit": [
+          "“{name}” çok büyük. Sınır 64 MiB, 1.000 sayfa ve 25 saniyelik okuma süresidir.",
+          "İki PDF de çok büyük. Her biri için sınır 64 MiB, 1.000 sayfa ve 25 saniyelik okuma süresidir."
+        ],
+        "large": [
+          "“{name}” çok büyük. Sınır, hem dosya hem de açılmış içeriği için 64 MiB’tır.",
+          "İki dosya da çok büyük. Her biri için sınır 64 MiB’tır. Bu sınır, dosyanın açılmış içeriği için de geçerlidir."
+        ]
+      },
+      "covers": {
+        "pdf": "Metin, form alanları, yorumlar, bağlantılar ve ekler karşılaştırılır. Görseller, taranmış sayfalar, sayfa düzeni ve imzalar incelenmez. Satır konumları yaklaşıktır.",
+        "word": "Metin, tablolar, yorumlar, bağlantılar, dipnotlar, üst ve alt bilgiler karşılaştırılır. Görseller, biçimlendirme ve otomatik numaralar incelenmez. İzlenen değişiklikler kabul edilmiş sayılır.",
+        "excel": "Hücrelerdeki değerler, metin kutuları, yorumlar, bağlantılar, üst ve alt bilgiler karşılaştırılır. Formüller, biçimlendirme, görseller ve grafikler incelenmez.",
+        "powerpoint": "Slaytlardaki metin, bağlantılar ve konuşmacı notları karşılaştırılır. Görseller, grafikler, yorumlar ve sayfa düzeni incelenmez.",
+        "json": "Alanların sırası, boşluklar ve kaçış kodları (a yerine \\u0061) fark sayılmaz. Dizilerdeki ögelerin sırası fark sayılır."
+      },
+      "approximate": "Sayfa numaraları yaklaşıktır.",
+      "line": "Satır {n}",
+      "paragraph": "Paragraf {n}",
+      "row": "Satır {n}",
+      "slide": "Slayt {n}",
+      "notes": {
+        "comment": "Yorum",
+        "link": "Bağlantı",
+        "attachment": "Ek",
+        "struck": "Üstü çizili",
+        "header": "Üst bilgi",
+        "footer": "Alt bilgi",
+        "footnote": "Dipnot",
+        "speaker": "Konuşmacı notları",
+        "sheet": "Sayfa adı",
+        "box": "Metin kutusu"
+      },
+      "kinds": {
+        "changed": "Değişti",
+        "added": "Eklendi",
+        "removed": "Silindi",
+        "moved": "Yeri değişti"
+      },
+      "filters": {
+        "changed": "Değişen",
+        "added": "Eklenen",
+        "removed": "Silinen",
+        "moved": "Yeri değişen"
+      },
+      "absent": {
+        "before": "Önceki sürümde yok",
+        "after": "Yeni sürümde yok"
+      },
+      "elsewhere": {
+        "before": "Aynı metin önceki sürümde başka bir yerde var: {place}",
+        "after": "Aynı metin yeni sürümde başka bir yerde var: {place}"
+      },
+      "movedTo": "Yeni yeri",
+      "search": "Farklarda ara",
+      "digests": "SHA-256 değerleri",
+      "bytes": {
+        "title": "Farklar nerede?",
+        "busy": "Baytlar karşılaştırılıyor",
+        "cut": "Yeni dosya, öncekinin yalnızca baş kısmından oluşuyor: {start} aynı, sondaki {removed} yok. Kopyalama yarıda kalmış olabilir.",
+        "appended": "Yeni dosya, öncekinin tamamını içeriyor. Sonuna {added} eklenmiş.",
+        "aligned": {
+          "one": "Boyutlar aynı, yalnızca {n} bayt farklı: {at} numaralı bayt (ofset {offset}).",
+          "other": "Boyutlar aynı, {n} bayt farklı. İlk fark {at} numaralı baytta (ofset {offset})."
+        },
+        "middle": "Baştaki {start} ve sondaki {end} değişmemiş. Aradaki bölüm farklı: önce {removed}, şimdi {added}.",
+        "apart": "Dosyaların hem başı hem sonu farklı.",
+        "start": "Yalnızca baş kısım aynı ({start}). Gerisi değişmiş: önce {removed}, şimdi {added}.",
+        "end": "Yalnızca son kısım aynı ({end}). Gerisi değişmiş: önce {removed}, şimdi {added}."
+      },
+      "notice": "Kaydedilen rapor kaç fark olduğunu gösterir, farkların kendisini göstermez. İçinde dosya adları, boyutları ve SHA-256 değerleri vardır, dosyaların metni yoktur.",
+      "noticePlain": "Kaydedilen raporda dosya adları, boyutları ve SHA-256 değerleri vardır, dosyaların metni yoktur."
+    },
+    "list": {
+      "made": {
+        "one": "{n} dosyanın SHA-256 listesi",
+        "other": "{n} dosyanın SHA-256 listesi"
+      },
+      "own": "Listenin SHA-256 değeri",
+      "ownText": "Bu değeri başka bir yere not et. İleride listenin kendisinin değişip değişmediğini bununla anlarsın.",
+      "madeText": "Listeyi kaydet ve dosyaların yanında sakla. Adı SHA256SUMS olan küçük bir dosyadır. İleride dosyaları ve listeyi birlikte seç, hangi dosyaların değiştiğini görürsün.",
+      "wrong": "Eşleşmeyen dosya, liste hazırlandıktan sonra değişmiş veya bozulmuş. Değişikliği sen yapmadıysan dosyayı açma, yeniden indir ya da yedeğinden geri yükle.",
+      "stop": "Durdur",
+      "resume": "Devam et",
+      "stopped": {
+        "one": "Durduruldu. {n} dosya tamamlandı.",
+        "other": "Durduruldu. {n} dosya tamamlandı."
+      },
+      "allMatch": {
+        "one": "Dosya listeyle eşleşiyor",
+        "other": "Bütün dosyalar eşleşiyor"
+      },
+      "matching": {
+        "one": "{n} dosya eşleşiyor",
+        "other": "{n} dosya eşleşiyor"
+      },
+      "rest": {
+        "one": "Listedeki {n} dosya seçilmedi, bu yüzden kontrol edilmedi.",
+        "other": "Listedeki diğer {n} dosya seçilmedi, bu yüzden kontrol edilmedi."
+      },
+      "restNamed": {
+        "one": "{names} listede var ama seçilmedi, bu yüzden kontrol edilmedi.",
+        "other": "{names} listede var ama seçilmedi, bu yüzden kontrol edilmedi."
+      },
+      "problems": {
+        "mismatch": {
+          "one": "{n} dosya eşleşmiyor",
+          "other": "{n} dosya eşleşmiyor"
+        },
+        "missing": {
+          "one": "{n} dosya eksik",
+          "other": "{n} dosya eksik"
+        },
+        "unreadable": {
+          "one": "{n} dosya okunamadı",
+          "other": "{n} dosya okunamadı"
+        },
+        "damaged": {
+          "one": "{n} değer eksik haneli",
+          "other": "{n} değer eksik haneli"
+        },
+        "not_listed": {
+          "one": "{n} dosya listede yok",
+          "other": "{n} dosya listede yok"
+        }
+      },
+      "found": "“{name}” eşleşiyor",
+      "notFound": {
+        "one": "Bu dosya eşleşmiyor",
+        "other": "Bu {n} dosyanın hiçbiri eşleşmiyor"
+      },
+      "against": "{name} ile karşılaştırıldı.",
+      "pasted": "Yapıştırdığın listeyle karşılaştırıldı.",
+      "total": "{files}, toplam {size}.",
+      "states": {
+        "match": "Eşleşiyor",
+        "mismatch": "Eşleşmiyor",
+        "damaged": "Haneler eksik",
+        "missing": "Eksik",
+        "not_listed": "Listede yok",
+        "unreadable": "Okunamadı",
+        "waiting": "Bekliyor"
+      },
+      "renamed": "listede “{name}”",
+      "save": "Listeyi kaydet",
+      "again": "Dosyaları yeniden seç",
+      "compare": "Bu iki dosyayı karşılaştır",
+      "earlier": "Önceki listeyle karşılaştır",
+      "notice": "Liste, dosyaların şu anki SHA-256 değerlerini kaydeder. Dosyaların güvenli olduğunu göstermez.",
+      "noticeChecked": "“Eşleşiyor”, dosyanın listedekiyle aynı olduğunu gösterir. Listenin güvendiğin bir kaynaktan geldiğinden emin ol."
+    },
+    "changes": {
+      "titles": {
+        "files": "Dosya farkları",
+        "folder": "Klasör farkları",
+        "git": "Git durumu"
+      },
+      "found": {
+        "one": "{n} dosya farklı",
+        "other": "{n} dosya farklı"
+      },
+      "uncommitted": {
+        "one": "Commit edilmemiş {n} dosya var",
+        "other": "Commit edilmemiş {n} dosya var"
+      },
+      "none": {
+        "git": "Bu çıktıda değişiklik yok",
+        "files": "Hiçbir fark yok",
+        "contents": "İçerikler aynı"
+      },
+      "places": {
+        "one": "Yalnızca {n} dosyanın adı veya yeri değişmiş.",
+        "other": "Yalnızca {n} dosyanın adı veya yeri değişmiş."
+      },
+      "kinds": {
+        "untracked": [
+          "İzlenmiyor",
+          "İzlenmeyen"
+        ],
+        "conflict": [
+          "Çakışma var",
+          "Çakışan"
+        ],
+        "renamed": [
+          "Adı değişti",
+          "Adı değişen"
+        ]
+      },
+      "staged": [
+        "commit için hazır",
+        "bir kısmı commit için hazır"
+      ],
+      "uncertain": "kesin değil",
+      "filtered": "“Kesin değil” yazan dosyalar değişmemiş olabilir. Git LFS gibi bir Git filtresinden geçiyorlar, Verify ise filtreleri çalıştırmaz. Projeye güveniyorsan “git status” çalıştır. O yalnızca gerçekten değişen dosyaları gösterir.",
+      "renames": "Adı değişen dosya iki kez görünür: eski adıyla “{removed}”, yeni adıyla “{added}”.",
+      "was": "Önceden: {name}",
+      "noFindings": "Özellikle bakman gereken bir şey bulunmadı.",
+      "only": {
+        "staged": "Yalnızca commit için hazırlananlar ve çakışmalar listelenir.",
+        "working": "Yalnızca henüz hazırlanmayanlar ve çakışmalar listelenir."
+      },
+      "suggestions": "Bakman gerekenler",
+      "search": "Dosya yolunda ara",
+      "lines": "Değişen satırları göster",
+      "notice": "Öneriler yalnızca dosya yollarına dayanır. İçeriğin doğru veya güvenli olduğunu göstermez.",
+      "noticeGit": "Testler çalıştırılmadı, kodun doğruluğu ve güvenliği kontrol edilmedi. Raporu paylaşmadan önce içindeki dosya yollarını kontrol et.",
+      "findings": {
+        "conflict": [
+          "Birleştirme çakışması var",
+          "Commit’ten önce çakışmayı çöz."
+        ],
+        "test_removed": [
+          "Test dosyası silinmiş veya adı değişmiş",
+          "Yalnızca adını değiştirdiysen sorun yok. Sildiysen bu teste hâlâ ihtiyaç var mı, kontrol et."
+        ],
+        "sensitive": [
+          "Gizli bilgi içerebilecek dosyalar",
+          "Paylaşmadan önce içlerinde parola, anahtar veya erişim ayarı var mı, kontrol et."
+        ],
+        "manifest": [
+          "Bağımlılık dosyası değişmiş",
+          "Yeni paket eklendiyse paketi ve lisansını kontrol et."
+        ],
+        "lock_only": [
+          "Kilit dosyası değişmiş",
+          "Paketleri listeleyen dosya ise değişmemiş. Kilit dosyasının neden değiştiğine bak."
+        ],
+        "no_test_change": [
+          "Kod değişmiş, testler değişmemiş",
+          "İlgili testleri çalıştır, yeni bir test gerekip gerekmediğine bak."
+        ],
+        "partial": [
+          "Yalnızca bir kısmı hazırlanmış dosyalar",
+          "Commit’e yalnızca hazırlanan kısım girer. İstediğinin bu olduğunu kontrol et."
+        ],
+        "test_changed": [
+          "Test dosyası değişmiş",
+          "Değişen testi incele ve çalıştır."
+        ],
+        "untracked": [
+          "Git’in izlemediği yeni dosyalar",
+          "Hangilerini ekleyeceğine, hangilerini yok sayacağına karar ver."
+        ]
+      }
+    }
+  }
+}

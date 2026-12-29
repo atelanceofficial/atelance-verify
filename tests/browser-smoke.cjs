@@ -3272,6 +3272,9 @@ parts.seal = async (visit, { launch }) => {
         return fence;
       };
       prototype.getSyncParameter = function (fence) { return performance.now() >= due.get(fence) ? this.SIGNALED : this.UNSIGNALED; };
+      // SwiftShader has to pass for a card here, because the page compiles nothing for a program that stands in for one.
+      const { getParameter } = prototype;
+      prototype.getParameter = function (name) { return name === this.RENDERER ? "A card" : getParameter.call(this, name); };
     });
     await tab.go("/");
     await page.waitForFunction(() => document.querySelector("#hero-seal canvas"));
@@ -3360,6 +3363,17 @@ parts.seal = async (visit, { launch }) => {
       assert.deepEqual(await page.evaluate(() => [document.querySelectorAll("canvas").length, getComputedStyle(document.querySelector("#hero-seal picture")).visibility]), [0, "visible"]);
       await tab.tidy("with a slow card");
     }
+    // A program that says its name is asked for nothing else: compiling the seal alone can keep it busy for ten seconds and more.
+    const honest = await visit("/", { width: 1280, height: 900, browser });
+    await honest.page.addInitScript(() => {
+      const { prototype } = WebGL2RenderingContext, { linkProgram } = prototype;
+      window.linked = 0;
+      prototype.linkProgram = function (program) { window.linked++; return linkProgram.call(this, program); };
+    });
+    await honest.go("/");
+    await wait(1500);
+    assert.deepEqual(await honest.page.evaluate(() => [window.linked, document.querySelectorAll("canvas").length, getComputedStyle(document.querySelector("#hero-seal picture")).visibility]), [0, 0, "visible"]);
+    await honest.tidy("with a program in place of a card");
   } finally {
     await browser.close();
   }

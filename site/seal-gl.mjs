@@ -341,13 +341,25 @@ async function quick() {
   uniforms = null;
   return false;
 }
+/*
+ * Programs that stand in for a graphics card. Chrome on a computer without one no longer refuses the context, and compiling
+ * the seal there blocks its graphics process for so long that the next page doesn't open. So the name has to be asked first.
+ * Firefox gives it as RENDERER, the others only through the extension.
+ */
+const STAND_IN = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+function standIn() {
+  const name = String(gl.getParameter(gl.RENDERER));
+  if (STAND_IN.test(name)) return true;
+  const told = /^webkit webgl$/i.test(name) && gl.getExtension("WEBGL_debug_renderer_info");
+  return Boolean(told) && STAND_IN.test(gl.getParameter(told.UNMASKED_RENDERER_WEBGL));
+}
 // Where the browser itself speaks of software rendering, that counts as no WebGL at all. With options, somebody has decided.
 export function start(options) {
   return (ready ||= (async () => {
     surface = document.createElement("canvas");
     surface.width = surface.height = 1;
     gl = surface.getContext("webgl2", { antialias: false, depth: false, failIfMajorPerformanceCaveat: true, ...options });
-    if (!gl) return false;
+    if (!gl || (!options && standIn())) return false;
     const prepare = async () => (await build()) && (Boolean(options) || quick());
     surface.addEventListener("webglcontextlost", (event) => {
       event.preventDefault();

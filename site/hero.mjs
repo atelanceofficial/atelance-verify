@@ -1,7 +1,7 @@
 /* The start page: a seal that can be tried out, the signature below it and the exhibits further down. */
 import { readChecksums } from "./checksum.mjs?v=36480407";
 import { hashBytes } from "./reader.mjs?v=b4d49a61";
-import { mountSeal, tally } from "./report.mjs?v=3bfe6a4a";
+import { mountSeal, tally } from "./report.mjs?v=213d48bc";
 import { $, el, fill, t, vector } from "./ui.mjs?v=6735d729";
 
 /*

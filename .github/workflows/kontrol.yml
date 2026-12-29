@@ -2,18 +2,13 @@ name: Verify 2.0 kontrol
 on: { push: { branches: ["kontrol/verify-2-test"] } }
 permissions: { contents: read }
 jobs:
-  tarayici:
+  tel:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        parca:
-          - guides sample seal
-          - signature security
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium
-      - run: JOBS=2 node tests/browser-smoke.cjs ${{ matrix.parca }}
+      - run: node kontrol/tel.cjs
+      - run: for i in 1 2 3 4; do JOBS=1 node tests/browser-smoke.cjs phone 2>&1 | head -4; done

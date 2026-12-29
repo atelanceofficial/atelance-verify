@@ -6,12 +6,12 @@
  * single script while the worker is being installed, and pages come through navigation preload, which is a
  * request the browser makes itself. src/offline.mjs fills in the four values below.
  */
-const KIT = "/offline/kit-55d0fb7a.js";
+const KIT = "/offline/kit-06295f56.js";
 const PAGES = new Set(["/","/tr/","/de/","/fr/","/es/","/zh/","/ar/"]);
 const FILES = new Set([
   "/align.mjs?v=4f78e06a",
   "/amounts.mjs?v=4ddd5260",
-  "/app.mjs?v=0fec9f5e",
+  "/app.mjs?v=eeb055ab",
   "/arrive.js?v=326b104b",
   "/blank.avif?v=5dc3e6e9",
   "/byte-map.mjs?v=ced8b391",
@@ -31,7 +31,7 @@ const FILES = new Set([
   "/fonts/jost.woff2?v=41d4c5d5",
   "/fonts/noto-serif-sc.woff2?v=cf93c1ae",
   "/fonts/vazirmatn.woff2?v=d666f486",
-  "/hero.mjs?v=b6f97bb1",
+  "/hero.mjs?v=1e6ee42e",
   "/icon.svg?v=266ee492",
   "/icons.mjs?v=15604eb3",
   "/intake.mjs?v=214f6005",
@@ -53,7 +53,7 @@ const FILES = new Set([
   "/seal.avif?v=ff83f62e",
   "/seal.mjs?v=c6fca518",
   "/signature.svg?v=a3ac8463",
-  "/style.css?v=207ea298",
+  "/style.css?v=2a6b52c6",
   "/symbols.mjs?v=3446a288",
   "/text-worker.js?v=4fa2be8f",
   "/trusted.mjs?v=e1aad62b",

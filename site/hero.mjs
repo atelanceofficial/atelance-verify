@@ -27,6 +27,9 @@ const STROKES = [
   ["dot", "M309 84Q312 74 321 70", 12, 75, 71, ".38,.06,.53,1"],
 ];
 
+/* The colours of signature.svg. An outline that is used on its own leaves the colour of its group behind. */
+const INK = [[0, "#fbf6ea"], [.54, "#ede6da"], [1, "#cbbd9f"]];
+
 function signature() {
   const art = document.querySelector(".art"), image = art.querySelector("img"), control = $("motion");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -49,13 +52,15 @@ function signature() {
     for (const animation of animations) animation.cancel();
     animations = [];
     art.querySelector(".trace")?.remove();
+    art.classList.remove("writing");
     paused = false;
     update();
   }
   function write() {
     ready = false;
     const width = image.getAttribute("width"), height = image.getAttribute("height");
-    const defs = vector("defs", {}), trace = vector("svg", { class: "trace", viewBox: `0 0 ${width} ${height}` }, defs);
+    const ink = vector("linearGradient", { id: "ink", gradientUnits: "userSpaceOnUse", x1: 54, y1: 24, x2: 171, y2: 310 }, ...INK.map(([offset, colour]) => vector("stop", { offset, "stop-color": colour })));
+    const defs = vector("defs", {}, ink), trace = vector("svg", { class: "trace", viewBox: `0 0 ${width} ${height}`, fill: "url(#ink)" }, defs);
     art.prepend(trace);
     let delay = 0;
     for (const [id, d, nib, duration, lift, curve] of STROKES) {
@@ -68,12 +73,15 @@ function signature() {
     }
     animations.at(-1).onfinish = finish;
     update();
-    // The outlines can load later than the image. The pen waits until there is something to uncover.
+    // The outlines can load later than the image. The pen waits until there is something to uncover,
+    // and a signature that can already be seen stays as it is until then.
+    if (!image.complete) art.classList.add("writing");
     const first = trace.querySelector("use"), deadline = performance.now() + 1500;
     const start = () => {
       if (!trace.isConnected) return;
       if (first.getBBox().width) {
         ready = true;
+        art.classList.add("writing");
         update();
       } else if (performance.now() > deadline) finish();
       else requestAnimationFrame(start);

@@ -186,7 +186,8 @@ html:not([data-arrived]) .arrival, [data-arrived] :is(.usual, .word) { display: 
 .sign { position: relative; margin-top: 12px; }
 .art { position: relative; z-index: 2; pointer-events: none; width: 172px; aspect-ratio: 568 / 264; margin: 0 0 -25px -10px; }
 .art img, .trace { position: absolute; inset: 0; width: 100%; height: 100%; }
-.art:has(.trace) img { visibility: hidden; }
+/* The finished word stays as a faint line under the pen, so it is never gone. */
+.art.writing img { opacity: .2; transition: opacity .2s; }
 .sign::before { content: ""; position: absolute; inset-inline: 0; top: 55px; border-top: 1px solid var(--ctl); }
 #hero-digest { max-width: none; margin-top: 38px; font-size: 13px; line-height: 1.7; color: var(--soft); }
 .caption { position: absolute; top: 11px; right: 0; font-size: 15px; color: var(--dim); }

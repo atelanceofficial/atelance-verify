@@ -459,7 +459,7 @@ parts.signature = async (visit, { browser, base }) => {
   });
   await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => "pen" in window);
-  const art = page.locator(".art img"), shown = () => art.evaluate((image) => getComputedStyle(image).visibility);
+  const art = page.locator(".art img"), shown = () => art.evaluate((image) => Number(getComputedStyle(image).opacity));
   assert.equal(await page.evaluate(() => window.pen), 0);
   release();
   // stopped at once, so a slow computer looks at the same picture as a fast one
@@ -469,12 +469,37 @@ parts.signature = async (visit, { browser, base }) => {
     return writing;
   });
   await page.evaluate(() => document.fonts.ready);
-  assert.equal(await shown(), "hidden");
+  await page.waitForFunction(() => Number(getComputedStyle(document.querySelector(".art img")).opacity) === 0.2);
+  // The ink can be seen: with every stroke drawn and nothing below it, the trace looks like the finished drawing.
+  const look = async (which) => {
+    await page.evaluate((which) => {
+      const [image, trace] = [".art img", ".trace"].map((selector) => document.querySelector(selector));
+      image.style.transition = "none";
+      image.style.opacity = which === "image" ? 1 : 0;
+      trace.style.opacity = which === "trace" ? 1 : 0;
+      for (const pen of trace.querySelectorAll("mask path")) for (const stroke of pen.getAnimations()) stroke.currentTime = stroke.effect.getComputedTiming().endTime - 0.01;
+    }, which);
+    const { x, y, width, height } = await art.boundingBox();
+    const picture = (await page.screenshot({ clip: { x, y, width, height } })).toString("base64");
+    return page.evaluate(async (data) => {
+      const image = await createImageBitmap(new Blob([Uint8Array.from(atob(data), (sign) => sign.charCodeAt(0))])), pen = new OffscreenCanvas(image.width, image.height).getContext("2d");
+      pen.drawImage(image, 0, 0);
+      const { data: dots } = pen.getImageData(0, 0, image.width, image.height), sum = [0, 0, 0];
+      for (let i = 0; i < dots.length; i++) if (i % 4 < 3) sum[i % 4] += dots[i];
+      return sum.map((all) => all / (dots.length / 4));
+    }, picture);
+  };
+  const nothing = await look("nothing"), finished = await look("image"), written = await look("trace");
+  finished.forEach((value, i) => {
+    assert(value - nothing[i] > 5, "the finished signature can be seen");
+    assert(Math.abs(written[i] - value) < (value - nothing[i]) * 0.06, `the pen writes in the colour of the signature: ${written} instead of ${finished}`);
+  });
+  await art.evaluate((image) => image.removeAttribute("style"));
   if (!FIREFOX) {
     const place = await art.boundingBox();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.locator(".trace").waitFor({ state: "detached" });
-    assert.equal(await shown(), "visible");
+    assert.equal(await shown(), 1);
     assert.deepEqual(await art.boundingBox(), place);
   }
   await context.close();

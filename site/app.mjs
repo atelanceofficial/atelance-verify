@@ -10,7 +10,7 @@
 import { addFiles, fileOf, leaders, namesOne, pairWithList, readLink, sameName } from "./checksum.mjs?v=36480407";
 import { exampleFile, exampleInvoice, exampleList, exampleVersions } from "./demo-file.mjs?v=ef000ff8";
 import { algorithmsFor, decidedBy, expectation, fromLink, fromLists, judgeRow, lineOf, rowPool, sought } from "./expect.mjs?v=273302d6";
-import { startHero } from "./hero.mjs?v=b6f97bb1";
+import { startHero } from "./hero.mjs?v=1e6ee42e";
 import { leftOut, listOf, order, plan, separateLists, takeFiles, takeTransfer, textOf } from "./intake.mjs?v=214f6005";
 import { compare, compareSets, digests, hashBytes, inspect, legacy, release, sha256 } from "./reader.mjs?v=b4d49a61";
 import { mountSeal, tally } from "./report.mjs?v=3bfe6a4a";

@@ -1,6 +1,6 @@
 /* A folder, a set of files or a Git status: which paths changed, and what is worth a second look. */
 import { natural } from "./intake.mjs?v=214f6005";
-import { chips, heading, letterhead, note, omitted, pager, record, saveMenu, search } from "./report.mjs?v=3bfe6a4a";
+import { chips, heading, letterhead, note, omitted, pager, record, saveMenu, search } from "./report.mjs?v=213d48bc";
 import { button, copies, count, dots, el, fill, fold, icon, isolate, pair, path, sentence, t, tell, visible } from "./ui.mjs?v=6735d729";
 
 const E = VerifyEngine, c = t.changes;

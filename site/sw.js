@@ -6,12 +6,12 @@
  * single script while the worker is being installed, and pages come through navigation preload, which is a
  * request the browser makes itself. src/offline.mjs fills in the four values below.
  */
-const KIT = "/offline/kit-06295f56.js";
+const KIT = "/offline/kit-7a97e13b.js";
 const PAGES = new Set(["/","/tr/","/de/","/fr/","/es/","/zh/","/ar/"]);
 const FILES = new Set([
   "/align.mjs?v=4f78e06a",
   "/amounts.mjs?v=4ddd5260",
-  "/app.mjs?v=eeb055ab",
+  "/app.mjs?v=73e63661",
   "/arrive.js?v=326b104b",
   "/blank.avif?v=5dc3e6e9",
   "/byte-map.mjs?v=ced8b391",
@@ -31,7 +31,7 @@ const FILES = new Set([
   "/fonts/jost.woff2?v=41d4c5d5",
   "/fonts/noto-serif-sc.woff2?v=cf93c1ae",
   "/fonts/vazirmatn.woff2?v=d666f486",
-  "/hero.mjs?v=1e6ee42e",
+  "/hero.mjs?v=c6bbe866",
   "/icon.svg?v=266ee492",
   "/icons.mjs?v=15604eb3",
   "/intake.mjs?v=214f6005",
@@ -41,15 +41,15 @@ const FILES = new Set([
   "/pdf-worker.mjs?v=5904aafc",
   "/reader.mjs?v=b4d49a61",
   "/refusal.mjs?v=21515d80",
-  "/report-changes.mjs?v=b5bc67c4",
-  "/report-file.mjs?v=e86e008e",
-  "/report-list.mjs?v=f27bf0bf",
-  "/report-versions.mjs?v=27367b32",
-  "/report.mjs?v=3bfe6a4a",
+  "/report-changes.mjs?v=5bebe4a0",
+  "/report-file.mjs?v=1ccff7f6",
+  "/report-list.mjs?v=4d2b17cc",
+  "/report-versions.mjs?v=6b955d6a",
+  "/report.mjs?v=213d48bc",
   "/review-engine.js?v=cd01d4e2",
   "/saved-report.mjs?v=4e42492e",
   "/seal-720.avif?v=07d0ac15",
-  "/seal-gl.mjs?v=1516ca4d",
+  "/seal-gl.mjs?v=cea8027f",
   "/seal.avif?v=ff83f62e",
   "/seal.mjs?v=c6fca518",
   "/signature.svg?v=a3ac8463",

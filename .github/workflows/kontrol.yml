@@ -2,22 +2,16 @@ name: Verify 2.0 kontrol
 on: { push: { branches: ["kontrol/verify-2-test"] } }
 permissions: { contents: read }
 jobs:
-  canli:
+  muhur:
+    strategy: { fail-fast: false, matrix: { motor: [webkit, chromium], kod: [eski, yeni] } }
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          for u in / /tr/ /sw.js /demo-tr.html /yok; do echo "== $u"; curl -sSI "https://verify.atelance.com$u" | grep -iv '^\(report-to\|nel\|cf-ray\|date\)'; done
-          echo "== http"; curl -sSI http://verify.atelance.com/ | head -5
-          curl -sS https://verify.atelance.com/ -o l.html; git fetch -q --depth 1 origin 922b5ec3c8faece6d65880ad478794238f7e3b70
-          n=0; k=0
-          for f in $(git ls-tree -r --name-only 922b5ec3c8faece6d65880ad478794238f7e3b70 site | grep -v _headers); do
-            y=${f#site/}; y=${y%index.html}; [ "$y" = 404.html ] && continue
-            a=$(git show 922b5ec3c8faece6d65880ad478794238f7e3b70:$f | sha256sum | cut -c1-64); b=$(curl -sSL "https://verify.atelance.com/$y" | sha256sum | cut -c1-64)
-            n=$((n+1)); [ $a = $b ] || { k=$((k+1)); echo "FARKLI $f"; }
-          done; echo "dosya $n farkli $k"
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm install --no-save playwright && npx playwright install --with-deps chromium webkit >/dev/null
-      - run: node kontrol/canli.cjs
+      - run: npm install --no-save playwright && npx playwright install --with-deps ${{ matrix.motor }} >/dev/null
+      - if: matrix.kod == 'eski'
+        run: rm -rf site && git checkout 922b5ec3c8faece6d65880ad478794238f7e3b70 -- site
+      - run: node kontrol/muhur.cjs ${{ matrix.motor }} ${{ matrix.kod }}

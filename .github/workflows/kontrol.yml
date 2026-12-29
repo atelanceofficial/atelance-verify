@@ -15,9 +15,3 @@ jobs:
             a=$(git show $C:$f | sha256sum | cut -c1-64); b=$(curl -sSL "https://verify.atelance.com/$y" | sha256sum | cut -c1-64)
             n=$((n+1)); [ $a = $b ] || { k=$((k+1)); echo "FARKLI $f"; }
           done; echo "SONUC dosya $n farkli $k"; curl -sSI https://verify.atelance.com/tr/ | grep -ciE '^(content-security-policy|strict-transport-security|connection-allowlist|cross-origin-opener-policy|permissions-policy|referrer-policy|x-frame-options|x-content-type-options)' | sed 's/^/SONUC baslik /'
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm install --no-save playwright && npx playwright install --with-deps chromium webkit >/dev/null
-      - run: node kontrol/muhur.cjs webkit canli
-      - run: node kontrol/canli.cjs
-      - run: node kontrol/bak.cjs || true

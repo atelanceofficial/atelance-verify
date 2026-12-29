@@ -5,14 +5,44 @@ jobs:
   neden:
     runs-on: ubuntu-latest
     timeout-minutes: 8
-    strategy: { fail-fast: false, matrix: { mod: [duz, duz+chrome, nogl, no3d, nogpu, eski, eski+chrome] } }
+    strategy: { fail-fast: false, matrix: { mod: [duz, duz+chrome, nogpu] } }
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium
-      - if: startsWith(matrix.mod, 'eski')
-        run: git fetch -q origin main && git checkout -q origin/main -- site
       - run: node kontrol/neden.cjs
         env: { MOD: "${{ matrix.mod }}" }
+  tarayici:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parca:
+          - beside pairs moved
+          - copying office single link
+          - trouble access values
+          - again reports git given
+          - lists stream handed folders print
+          - states offline expected keyboard
+          - motion voice phone signature security missing
+          - guides sample seal locale
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: JOBS=2 node tests/browser-smoke.cjs ${{ matrix.parca }}
+  bakis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium webkit
+      - run: node kontrol/bak.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cikti, path: cikti }

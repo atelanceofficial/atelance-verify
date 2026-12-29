@@ -1,17 +1,23 @@
 name: Verify 2.0 kontrol
 on: { push: { branches: ["kontrol/verify-2-test"] } }
 permissions: { contents: read }
+env: { BASE: "https://verify.atelance.com" }
 jobs:
-  muhur:
-    strategy: { fail-fast: false, matrix: { motor: [webkit, chromium], kod: [eski, yeni] } }
+  canli:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
+      - run: |
+          C=0d4ae3ffbc3d80a79a5ca748459709a58a24b7c9; git fetch -q --depth 1 origin $C; n=0; k=0
+          for f in $(git ls-tree -r --name-only $C site | grep -v _headers); do
+            y=${f#site/}; y=${y%index.html}; [ "$y" = 404.html ] && continue
+            a=$(git show $C:$f | sha256sum | cut -c1-64); b=$(curl -sSL "https://verify.atelance.com/$y" | sha256sum | cut -c1-64)
+            n=$((n+1)); [ $a = $b ] || { k=$((k+1)); echo "FARKLI $f"; }
+          done; echo "SONUC dosya $n farkli $k"; curl -sSI https://verify.atelance.com/tr/ | grep -ciE '^(content-security-policy|strict-transport-security|connection-allowlist|cross-origin-opener-policy|permissions-policy|referrer-policy|x-frame-options|x-content-type-options)' | sed 's/^/SONUC baslik /'
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm install --no-save playwright && npx playwright install --with-deps ${{ matrix.motor }} >/dev/null
-      - if: matrix.kod == 'eski'
-        run: rm -rf site && git checkout 922b5ec3c8faece6d65880ad478794238f7e3b70 -- site
-      - run: node kontrol/muhur.cjs ${{ matrix.motor }} ${{ matrix.kod }}
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium webkit >/dev/null
+      - run: node kontrol/muhur.cjs webkit canli
+      - run: node kontrol/canli.cjs
+      - run: node kontrol/bak.cjs || true

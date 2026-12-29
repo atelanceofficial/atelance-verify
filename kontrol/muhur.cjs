@@ -2,7 +2,7 @@
 const pw = require("playwright"), { serve } = require("../tests/site-server.cjs");
 const motor = process.argv[2];
 (async () => {
-  const s = await serve(), t = await pw[motor].launch(motor === "chromium" ? { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] } : {});
+  const s = process.env.BASE ? { base: process.env.BASE, close() {} } : await serve(), t = await pw[motor].launch(motor === "chromium" ? { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] } : {});
   const secenek = { ...pw.devices["iPhone 13"] }; delete secenek.defaultBrowserType;
   const p = await (await t.newContext(secenek)).newPage(); p.setDefaultTimeout(400000);
   p.on("pageerror", (e) => console.log("HATA", e.message));
